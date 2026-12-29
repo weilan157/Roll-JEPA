@@ -1,0 +1,11 @@
+Fine-tune data-amount experiment (LIBERO base = epoch 44, 3 epochs, lr 2e-5, batch 64, seed 8)
+Evaluation: 10 trials/task, 40 tasks (4 suites) => 400 trials per checkpoint.
+
+demos/task (total demos) | goal | spatial | object | long | overall (400)
+k=1  ( 40)               | 95.0 | 100.0   | 100.0  | 90.0 | 96.25%
+k=3  (120)               | 96.0 | 100.0   |  99.0  | 91.0 | 96.50%
+k=5  (200)               | 92.0 | 100.0   |  99.0  | 91.0 | 95.50%
+k=10 (400)               | 94.0 |  98.0   |  98.0  | 91.0 | 95.25%
+base epoch-44 (no FT)    | 95.0 |  97.0   |  99.0  | 92.0 | 95.75%
+
+Reference: official full-data epoch-44 run = 1934/2000 = 96.70% (50 trials/task).

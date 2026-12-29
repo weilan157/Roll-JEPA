@@ -1,0 +1,21 @@
+{
+  "task_suite": "libero_goal",
+  "checkpoint": "experiments/finetune_data_amount/runs/ft_k1/checkpoint_finetune_epoch_3.pt",
+  "num_workers": 1,
+  "use_proprio": true,
+  "complete": true,
+  "total_episodes": 2,
+  "expected_episodes": 2,
+  "total_successes": 2,
+  "total_skipped_episodes": 0,
+  "skipped_chunks": [],
+  "success_rate": 1.0,
+  "tasks": {
+    "open_the_middle_drawer_of_the_cabinet": {
+      "task_description": "open the middle drawer of the cabinet",
+      "successes": 2,
+      "episodes": 2,
+      "success_rate": 1.0
+    }
+  }
+}

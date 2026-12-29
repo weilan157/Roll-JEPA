@@ -39,3 +39,6 @@ Thumbs.db
 /data/
 /.conda/
 MUJOCO_LOG.TXT
+
+# Local experiment subset symlinks (regenerate with subset_dataset.py)
+experiments/finetune_data_amount/data/
