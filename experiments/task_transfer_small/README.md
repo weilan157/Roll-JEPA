@@ -22,26 +22,29 @@
 > 遗忘**（少量数据微调一个套件后，其他套件是否保持），而不是「真正未见任务」的
 > 泛化。真正未见任务见 `experiments/unseen_task_eval/`。
 
-## 结果（`tt_obj_k5_heads`：object 套件 50 条示范微调 3 epoch）
+## 结果（v2：严格冻结 backbone，object 套件 50 条随机示范微调 3 epoch）
 
-| 套件 | epoch44 基线 | + object k5 heads 微调 | Δ |
+| 套件 | epoch44 基线 | v2 严格冻结 heads | Δ |
 |---|---:|---:|---:|
-| libero_goal | 95.0% (95/100) | 92.0% (92/100) | -3 |
-| libero_spatial | 97.0% (97/100) | 98.0% (98/100) | +1 |
-| libero_object（微调套件） | 99.0% (99/100) | 98.0% (98/100) | -1 |
-| libero_10 | 92.0% (92/100) | 90.0% (90/100) | -2 |
-| **总体 (400)** | **95.75% (383/400)** | **94.50% (378/400)** | **-5** |
+| libero_goal | 95.0% (95/100) | 97.0% (97/100) | +2 |
+| libero_spatial | 97.0% (97/100) | 97.0% (97/100) | 0 |
+| libero_object（微调套件） | 99.0% (99/100) | 99.0% (99/100) | 0 |
+| libero_10 | 92.0% (92/100) | 89.0% (89/100) | -3 |
+| **总体 (400)** | **95.75% (383/400)** | **95.50% (382/400)** | **-1** |
 
 **要点**
 
-- 只用 **50 条示范**微调 object 套件，4 个套件的总分只从 95.75% 变到 94.50%
-  （-1.25pp，400 trials 下相当于 5 次成功）。
-- 每个套件的变化都在 ±3pp 以内：spatial +1，goal -3，object -1，libero_10 -2。
-  按 100 trials 的二项噪声，单项差异（±3 次）不足以区分真实涨跌，不能据此说跨套件
-  迁移变好或变差；整体结论是 **少量数据微调一个套件不会明显破坏其他套件**。
-- 微调套件本身（object）98% 与基线 99% 持平（1 次之差），说明 5 条示范×10 任务的
-  更新量很小（loss 0.0782 → 0.0629），不足以显著改变策略。
-- 训练 loss：0.078183 → 0.066570 → 0.062893（epoch 1→2→3）。
+- 只用 50 条随机抽样示范微调 object 套件，4 套件总分 383/400 → 382/400
+  （-1.25pp），各套件变化在 -3 到 +2 之间，均在 100 trials 的噪声范围内。
+- 结论不变：**少量数据微调一个套件不会明显破坏其他套件，也没有明显正向迁移**。
+  该实验是已见任务上的跨套件迁移/遗忘，不涉及新任务 embedding。
+- **冻结修复**：旧代码 `model.train()` 在 `backbone.eval()` 之后调用，导致 ResNet-18
+  BatchNorm 的 `running_mean/running_var/num_batches_tracked` 被更新（60 个 BN buffer
+  全部变化，参数未变）。修复后 backbone 的 60 个参数和 60 个 BN buffer 均保持不变
+  （见 `backbone_compare.json`）。
+- 旧 run `tt_obj_k5_heads`（文件名前 5 条 + BN 统计量被更新）结果：goal 92,
+  spatial 98, object 98, libero_10 90（总 94.50%），仅保留作对比，不代表严格冻结。
+- v2 训练 loss：0.058051 → 0.053769 → 0.051635（epoch 1→2→3，随机子集重抽）。
 
 ## 流程
 
@@ -75,9 +78,12 @@ python experiments/task_transfer_small/eval_transfer.py \
 - `build_small_suite_dataset.py` — 生成单套件 k 条示范的 symlink 子集
 - `transfer_config.py` — 全局 task id 重映射（`TaskIdRemapDataset`）
 - `finetune_small_suite.py` — 从 epoch44 微调；`--train_mode {all, heads, embedding}`
+  （heads 严格冻结 backbone 参数与 BN 统计量）
 - `eval_transfer.py` — 4 套件迁移评估包装（生成 `config_eval_all.yaml`）
+- `compare_backbone_buffers.py` — 对比 checkpoint 的 backbone 参数与 BN buffer
 - `RESULT.md` — 原始结果与逐套件表
-- `runs/tt_obj_k5_heads/` — 微调权重、`config_finetune.yaml`、`finetune_meta.json`
+- `backbone_compare.json` — 旧 run 与 v2 的 backbone 冻结验证
+- `runs/tt_obj_k5_heads_v2/` — v2 微调权重、`config_finetune.yaml`、`finetune_meta.json`
   （不入库，`.gitignore`）
 - `data/` — symlink 数据集（不入库，`.gitignore`）
 

@@ -13,13 +13,16 @@ other suites and pass --task_suites=<suite> in the config.
 We do NOT modify the original dataset or any training code.
 """
 import argparse
+import json
 from pathlib import Path
 
 SUITES = ("libero_goal", "libero_spatial", "libero_object", "libero_10")
 DEFAULT_SRC = Path("/home/weiqi/datasets/roll-jepa/libero_dataset_hdf5_224")
 
 
-def build(src_root: Path, out_root: Path, suite: str, k: int) -> dict:
+def build(src_root: Path, out_root: Path, suite: str, k: int, seed=None):
+    import json
+    import random
     import torch
     ck = torch.load("/home/weiqi/Roll-JEPA/checkpoints/roll_jepa_40tasks/checkpoint_epoch_44.pt",
                     map_location="cpu", weights_only=False)
@@ -28,13 +31,20 @@ def build(src_root: Path, out_root: Path, suite: str, k: int) -> dict:
 
     suite_dir = src_root / f"{suite}_hdf5_224"
     counts = {}
+    selected_names = {}
     for task_dir in sorted(p for p in suite_dir.iterdir() if p.is_dir()):
         if task_dir.name not in global_to_id:
             raise ValueError(f"task {task_dir.name} not in checkpoint task_names")
         data_dir = task_dir / "demo_clean" / "data"
-        files = sorted(data_dir.glob("*.hdf5"))[:k]
+        all_files = sorted(data_dir.glob("*.hdf5"))
+        if seed is None:
+            files = all_files[:k]
+        else:
+            rng = random.Random(f"{seed}:{task_dir.name}")
+            files = sorted(rng.sample(all_files, min(k, len(all_files))))
         if not files:
             continue
+        selected_names[task_dir.name] = [f.name for f in files]
         dst_data = out_root / suite_dir.name / task_dir.name / "demo_clean" / "data"
         dst_instr = out_root / suite_dir.name / task_dir.name / "demo_clean" / "instructions"
         dst_data.mkdir(parents=True, exist_ok=True)
@@ -49,7 +59,7 @@ def build(src_root: Path, out_root: Path, suite: str, k: int) -> dict:
                 if not target.exists():
                     target.symlink_to(instr.resolve())
         counts[f"{suite}/{task_dir.name}"] = len(files)
-    return counts
+    return counts, selected_names
 
 
 def main():
@@ -58,9 +68,19 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--suite", choices=SUITES, required=True)
     ap.add_argument("--k", type=int, required=True)
+    ap.add_argument("--seed", type=int, default=None,
+                    help="If set, randomly sample k demos per task (deterministic per task); "
+                         "if omitted, take the first k files sorted by name")
     args = ap.parse_args()
-    counts = build(args.src, args.out, args.suite, args.k)
-    print(f"suite={args.suite} k={args.k}: {len(counts)} tasks, "
+    counts, selected = build(args.src, args.out, args.suite, args.k, args.seed)
+    if args.seed is not None:
+        manifest = {
+            "suite": args.suite, "k": args.k, "seed": args.seed,
+            "source": str(args.src), "tasks": selected,
+        }
+        (args.out / f"selected_demos_seed{args.seed}.json").write_text(
+            json.dumps(manifest, indent=2))
+    print(f"suite={args.suite} k={args.k} seed={args.seed}: {len(counts)} tasks, "
           f"{sum(counts.values())} episodes -> {args.out}")
 
 

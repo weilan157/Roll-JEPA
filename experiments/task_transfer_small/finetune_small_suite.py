@@ -112,12 +112,18 @@ def main():
             p.requires_grad = ("online_encoder.backbone" not in n)
             if "online_encoder.backbone" in n:
                 p.requires_grad = False
-        model.online_encoder.backbone.eval()
         params = [p for p in model.parameters() if p.requires_grad]
     else:  # all
         for p in model.parameters():
             p.requires_grad = True
         params = [p for p in model.parameters() if p.requires_grad]
+
+    # Record the frozen-backbone BN buffers before training so the run log
+    # proves whether the backbone (including BN statistics) stayed unchanged.
+    bn_before = {
+        k: v.detach().clone() for k, v in model.named_buffers()
+        if "online_encoder.backbone" in k
+    }
 
     optimizer = torch.optim.AdamW(params, lr=args.lr,
                                   betas=tuple(cfg.training.betas),
@@ -134,9 +140,17 @@ def main():
           f"samples={len(ds)} mode={args.train_mode} lr={args.lr} "
           f"epochs={args.epochs} device={device} bf16={use_bf16}", flush=True)
     for epoch in range(args.epochs):
-        if args.train_mode == "heads":
-            model.online_encoder.backbone.eval()
         model.train()
+        if args.train_mode == "heads":
+            # model.train() re-enables BN updates for ALL submodules, including
+            # the frozen ResNet-18.  Switch the backbone to eval AFTER
+            # model.train() so its running_mean/running_var/num_batches_tracked
+            # stay frozen for the whole epoch.
+            model.online_encoder.backbone.eval()
+        elif args.train_mode == "embedding":
+            # Only the task embedding is trained; keep the rest of the model
+            # in eval mode (dropout off, BN statistics frozen).
+            model.eval()
         total, n = 0.0, 0
         for batch in loader:
             optimizer.zero_grad(set_to_none=True)
@@ -154,12 +168,18 @@ def main():
                         (epoch + 1) * len(loader), global_task_names,
                         backbone_unfreeze_epoch=cfg.model.vision_encoder.get("unfreeze_epoch", 1))
 
+    bn_unchanged = all(
+        torch.equal(bn_before[k], v)
+        for k, v in model.named_buffers() if k in bn_before
+    )
     meta = {
         "run_name": args.run_name, "suite": args.suite,
         "small_root": args.small_root, "train_mode": args.train_mode,
         "lr": args.lr, "epochs": args.epochs, "batch_size": args.batch_size,
         "samples": len(ds),
         "base_checkpoint": str(args.base_checkpoint),
+        "backbone_bn_buffers_unchanged": bool(bn_unchanged),
+        "backbone_bn_buffers_tracked": len(bn_before),
         "finished_at": datetime.now().isoformat(timespec="seconds"),
     }
     (run_dir / "finetune_meta.json").write_text(json.dumps(meta, indent=2))

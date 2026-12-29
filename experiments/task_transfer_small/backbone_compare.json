@@ -1,0 +1,40 @@
+{
+  "base": "checkpoints/roll_jepa_40tasks/checkpoint_epoch_44.pt",
+  "checkpoints": {
+    "experiments/task_transfer_small/runs/tt_obj_k5_heads/checkpoint_finetune_epoch_3.pt": {
+      "params": {
+        "total": 60,
+        "changed": 0,
+        "changed_keys": []
+      },
+      "buffers": {
+        "total": 60,
+        "changed": 60,
+        "changed_keys": [
+          "online_encoder.backbone.bn1.running_mean",
+          "online_encoder.backbone.bn1.running_var",
+          "online_encoder.backbone.bn1.num_batches_tracked",
+          "online_encoder.backbone.layer1.0.bn1.running_mean",
+          "online_encoder.backbone.layer1.0.bn1.running_var",
+          "online_encoder.backbone.layer1.0.bn1.num_batches_tracked",
+          "online_encoder.backbone.layer1.0.bn2.running_mean",
+          "online_encoder.backbone.layer1.0.bn2.running_var",
+          "online_encoder.backbone.layer1.0.bn2.num_batches_tracked",
+          "online_encoder.backbone.layer1.1.bn1.running_mean"
+        ]
+      }
+    },
+    "experiments/task_transfer_small/runs/tt_obj_k5_heads_v2/checkpoint_finetune_epoch_3.pt": {
+      "params": {
+        "total": 60,
+        "changed": 0,
+        "changed_keys": []
+      },
+      "buffers": {
+        "total": 60,
+        "changed": 0,
+        "changed_keys": []
+      }
+    }
+  }
+}
