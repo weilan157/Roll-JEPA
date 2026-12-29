@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "task_index": 70,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_heads__LR6/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "dd603dab2e8c5a5da8343a3675b38799fd015587707bc367641ffbf654fa4d28",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-29T18:03:20",
+  "total_successes": 10,
+  "total_episodes": 10
+}

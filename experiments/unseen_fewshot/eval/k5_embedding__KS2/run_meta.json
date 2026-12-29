@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+  "task_index": 11,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_embedding__KS2/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "1d0a27ce18fac38a385e0d65222967d60ccce3e00191f6527da54ed2ddab08a6",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-29T17:39:05",
+  "total_successes": 0,
+  "total_episodes": 0
+}
