@@ -1,0 +1,16 @@
+{
+  "task_suite": "libero_90",
+  "checkpoint": "checkpoints/roll_jepa_40tasks/checkpoint_epoch_44.pt",
+  "checkpoint_sha256": "e5806f8695caf6619040957edfda15f187c383817f74d69c5cb831cad427ea71",
+  "config": "checkpoints/roll_jepa_40tasks/config_roll_jepa.yaml",
+  "seed": 8,
+  "fixed_task_id": 0,
+  "num_trials": 1,
+  "num_workers": 3,
+  "max_tasks": 3,
+  "max_steps": 0,
+  "started_at": "2026-12-29T15:01:03",
+  "finished_at": "2026-12-29T15:01:50",
+  "total_episodes": 3,
+  "total_successes": 0
+}
