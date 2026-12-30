@@ -107,6 +107,35 @@ def test_fusion_loss_rejects_out_of_range_task_id(tmp_path):
         fusion_jepa_loss(model, encoder, batch, config, table)
 
 
+def test_adapter_centric_trainable_modes(tmp_path):
+    _, model = make_tiny_model(tmp_path)
+    encoder = StructuredConditionEncoder(16, max_steps=4)
+    parameters = select_trainable_parameters(model, encoder, "adapter")
+    assert parameters
+    assert all(not p.requires_grad for p in encoder.parameters())
+    assert model.online_encoder.adapter.query_tokens.requires_grad
+    assert not model.action_mlp[1].weight.requires_grad
+    assert not model.future_feature_mlp[1].weight.requires_grad
+    assert not model.task_projection.weight.requires_grad
+    assert not model.online_encoder.backbone.conv1.weight.requires_grad
+
+    parameters = select_trainable_parameters(model, encoder, "interface_adapter")
+    assert all(p.requires_grad for p in encoder.parameters())
+    assert model.online_encoder.adapter.query_tokens.requires_grad
+    assert not model.action_mlp[1].weight.requires_grad
+    assert not model.task_projection.weight.requires_grad
+    assert sum(p.numel() for p in parameters) == sum(
+        p.numel() for p in encoder.parameters()
+    ) + sum(p.numel() for p in model.online_encoder.adapter.parameters())
+
+    parameters = select_trainable_parameters(model, encoder, "adapter_action")
+    assert all(not p.requires_grad for p in encoder.parameters())
+    assert model.online_encoder.adapter.query_tokens.requires_grad
+    assert model.action_mlp[1].weight.requires_grad
+    assert not model.task_projection.weight.requires_grad
+    assert parameters
+
+
 def test_full_fusion_checkpoint_roundtrip(tmp_path):
     config, model = make_tiny_model(tmp_path)
     conditions = sample_conditions()

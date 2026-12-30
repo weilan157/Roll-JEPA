@@ -54,6 +54,16 @@ the semantic checklist reaches **14/16 coarse** and **12/16 strict**. See the
 π1-inspired zero-shot study did not reliably improve the 1/10 result; see the
 [π1 zero-shot report](experiments/qwen35_fusion/ZERO_SHOT_PI1.md).
 
+A few-shot ablation on the same five tasks (k=1/3/5, 20+ configurations with
+5-trial screening and 10-trial validation) reaches **50/50 (100%) at k=3** and
+**48/50 (96%) at k=5** with interface + adapter adaptation, and **45/50 (90%)
+at k=1** with nearest-training-prototype initialisation plus adapter-only
+training for 10 epochs (43/50 = 86% with the Qwen condition and
+interface + adapter + action training). Adapter-only at 3 epochs reaches only
+6/25 at k=1; adaptation budget, adapter training and condition initialisation
+are the dominant factors, while replay and extra action/future heads did not
+help. See the [few-shot ablation report](experiments/qwen35_fusion/FEWSHOT_ABLATION.md).
+
 <details>
 <summary><b>View the detailed results poster</b></summary>
 

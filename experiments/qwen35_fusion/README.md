@@ -134,10 +134,16 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [LIBERO90_EVAL.md](LIBERO90_EVAL.md) | LIBERO-90 语义理解与动作泛化评测报告 |
 | [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md) | π1 启发的零样本条件/动作实验与结论 |
 | [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) | 后续架构优化评审与优先级路线 |
+| [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md) | k=1/3/5 少样本泛化消融报告（模块/初始化/预算/回放） |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
 | [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
 | [render_libero_suite_subset.py](render_libero_suite_subset.py) | 为动作原生训练渲染 40 任务小子集 |
+| [build_fewshot_views.py](build_fewshot_views.py) | 构建 k-shot 视图、回放任务与合并标签 |
+| [make_prototype_interface.py](make_prototype_interface.py) | 构建 mean/nearest 原型条件编码器（初始化对照） |
+| [run_fewshot_ablation.py](run_fewshot_ablation.py) | 少样本消融矩阵训练/评测执行器 |
+| [eval_fewshot_checkpoints.py](eval_fewshot_checkpoints.py) | 对已有少样本 checkpoint 做 10-trial 复验 |
+| [summarize_fewshot_results.py](summarize_fewshot_results.py) | 汇总消融结果 JSON 并打印 Markdown 表 |
 | [smoke_test.py](smoke_test.py) | 真实 Qwen + 真实权重端到端烟测 |
 | [roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) | epoch-45 策略的本地可加载配置 |
 | [tests/](tests/) | 固定种子 CPU 单测（含真实 checkpoint 加载） |
@@ -303,18 +309,53 @@ cp /path/to/roll_jepa_epoch_45.pt checkpoints/llm_qwen35_fusion/roll_jepa_epoch_
   --output checkpoints/llm_qwen35_fusion/fusion_checkpoint.pt
 ```
 
-可训练组（视觉 ResNet-18 backbone 始终冻结）：
+可训练组（视觉 ResNet-18 backbone 始终冻结）。带 `interface` 前缀的模式会同时
+微调条件接口；没有该前缀的模式（`adapter` / `action` / `adapter_action`）冻结
+条件接口，只适配基座模块，用于少样本模块消融：
 
-| `--trainable` | 额外解冻的原因子模块 |
+| `--trainable` | 可训练子模块 |
 | --- | --- |
+| `adapter` | 仅视觉 `online_encoder.adapter`（条件接口冻结） |
+| `action` | 仅 `action_mlp/action_output_norm/action_output`（条件接口冻结） |
+| `adapter_action` | 视觉 adapter + 动作头（条件接口冻结） |
 | `interface` | 仅条件接口 |
+| `interface_adapter` | 条件接口 + 视觉 adapter |
 | `interface_action` | 接口 + `action_mlp/action_output_norm/action_output` |
-| `interface_adapter_action` | 再加视觉 adapter |
-| `interface_heads` | 再加 future-feature 分支与 `task_projection` |
+| `interface_adapter_action` | 接口 + 动作头 + 视觉 adapter |
+| `interface_heads` | 接口 + 动作头 + 视觉 adapter + future-feature 分支 + `task_projection` |
 | `interface_all` | 所有 Roll-JEPA 参数 |
 
 建议先用蒸馏权重跑 `interface_action` 或 `interface_heads`，并用小学习率。每一步
-只对动作和 future-feature 监督，Qwen 不在优化器里。
+只对动作和 future-feature 监督，Qwen 不在优化器里。少样本消融表明，在 `k=1/3/5`
+下通常只训练 `adapter`（或 `interface_adapter`）最稳；完整结果见
+[FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md)。
+
+### 少样本泛化：消融结论（k=1 / 3 / 5）
+
+在 5 个未见 LIBERO-90 任务上做了 20 余个配置的少样本消融（每配置 5 trials 筛查，
+头部配置 10 trials 复验；详见 [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md)）：
+
+- **k=3 / k=5**：`interface_adapter` 筛查均为 25/25（100%，5 trials）；
+  10-trial 复验为 k=3 **50/50（100%）**、k=5 **48/50（96%）**。只训 `adapter`
+  在 k=3/k=5 均为 24/25（96%）；去掉 adapter 的模式（`interface`、
+  `interface_action`、`action`）只有 40–76%。再训练 action head / future /
+  task_projection 没有增益（k=5 为 92% vs 100%）。
+- **k=1**：10-trial 复验最高为**最近邻训练任务原型初始化 + 只训 `adapter` +
+  10 epochs：45/50（90%）**；Qwen 条件 + `interface_adapter_action` +
+  10 epochs + `interface_lr=1e-4` 为 **43/50（86%）**；Qwen 条件 + 只训 adapter +
+  10 epochs 为 41/50（82%）；均值原型 + adapter + 10 epochs 为 39/50（78%）。
+  只训 adapter、3 epochs 仅 6/25（24%）；旧
+  3-epoch 均值原型基线为 32%（10 trials）。**适配步数与条件初始化**是 k=1
+  的两个主要因素。
+- **回放** 40 个训练任务（1 demo/任务）在 k=1 未带来增益（64% vs 68%）。
+- 早期 pipeline 的均值原型 + adapter-only k-scan 为 k=1 32%、k=3 90%、k=5 100%
+  （10 trials/task）。
+
+推荐：k≥3 用 `interface_adapter`（3 epochs, batch 8, lr 2e-5）；k=1 首选用
+“Qwen 语义检索最近训练任务原型 + adapter（10 epochs）”，若无可靠近邻原型则用
+`interface_adapter_action` + 10 epochs（或 3 epochs + `interface_lr=1e-4`）。
+单示范对相对位置任务（LR6）仍只有 6/10（最近邻原型）或 4/10（Qwen + 接口），
+3 条示范才稳定到 10/10。
 
 ## 异步接入
 
@@ -364,3 +405,9 @@ while not done:
    和字段 dropout 在 5 个未见任务的 10-episode 筛查中仍为 1/10；相同语义条件的
    训练任务原型也能 0/2 失败。细节、失败诊断和扩大规模的具体路线见
    [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md)。
+7. **少样本消融只在 5 个未见任务、单训练 seed、固定 5 trials（筛选）/10 trials（复验）
+   下完成**：这些任务偏简单（早期 25 任务上 heads 的 k=5 只有 85.2%，5 任务上为 94%），
+   因此绝对成功率不能外推到全部 90 个未见任务；相对排序比绝对值更可信。回放只测了
+   一种实现（40 训练任务 × 1 demo、3 epochs），未测多 seed、跨任务子集、多视角输入、
+   flow-matching/value expert 或 token-level cross-attention。见
+   [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md)。

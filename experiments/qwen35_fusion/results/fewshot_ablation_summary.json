@@ -1,0 +1,1250 @@
+{
+  "date": "2026-12-31",
+  "tasks": {
+    "ks10_close": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+    "ks2_open": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+    "ks3_stove": "KITCHEN_SCENE3_turn_on_the_stove",
+    "ks5_close": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+    "lr6_pudding": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate"
+  },
+  "parameter_counts": {
+    "vision_adapter": 5522560,
+    "action_head": 3016318,
+    "future_branch": 3299072,
+    "task_projection": 147840,
+    "condition_interface": 193824,
+    "resnet18_backbone_frozen": 11186132
+  },
+  "screening_protocol": {
+    "trials_per_task": 5,
+    "max_steps": 500,
+    "train_seed": 8,
+    "eval_seed": 8,
+    "epochs": 3,
+    "batch_size": 8,
+    "lr": 2e-05,
+    "labels": "libero90_qwen_labels_v2.json",
+    "base_checkpoint": "checkpoints/llm_qwen35_fusion/roll_jepa_epoch_45.pt",
+    "base_interface": "checkpoints/llm_qwen35_fusion/fusion_interface.pt"
+  },
+  "prior_mean_init_baseline": {
+    "source": "experiments/unseen_fewshot/RESULT_ADAPTER.md (Experiment 2)",
+    "description": "adapter-only + mean-of-40 base task embeddings; 3 epochs, batch 8, lr 2e-5, seed 8, 10 trials/task",
+    "k": {
+      "1": {
+        "ks10_close": 0,
+        "ks2_open": 0,
+        "ks3_stove": 10,
+        "ks5_close": 6,
+        "lr6_pudding": 0
+      },
+      "3": {
+        "ks10_close": 10,
+        "ks2_open": 9,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 6
+      },
+      "5": {
+        "ks10_close": 10,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 10
+      },
+      "10": {
+        "ks10_close": 10,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 9
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "k1_adapter",
+      "k": 1,
+      "trainable": "adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 6,
+      "episodes": 25,
+      "success_rate": 0.24,
+      "per_task": {
+        "ks10_close": 1,
+        "ks2_open": 0,
+        "ks3_stove": 5,
+        "ks5_close": 0,
+        "lr6_pudding": 0
+      },
+      "config": {
+        "name": "k1_adapter",
+        "k": 1,
+        "trainable": "adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_adapter_e10",
+      "k": 1,
+      "trainable": "adapter",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 20,
+      "episodes": 25,
+      "success_rate": 0.8,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 0
+      },
+      "config": {
+        "name": "k1_adapter_e10",
+        "k": 1,
+        "trainable": "adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_adapter_mean_e10",
+      "k": 1,
+      "trainable": "adapter",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 19,
+      "episodes": 25,
+      "success_rate": 0.76,
+      "per_task": {
+        "ks10_close": 4,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 0
+      },
+      "config": {
+        "name": "k1_adapter_mean_e10",
+        "k": 1,
+        "trainable": "adapter",
+        "interface": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/prototype_interfaces/mean/fusion_interface.pt",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_adapter_nearest_e10",
+      "k": 1,
+      "trainable": "adapter",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 22,
+      "episodes": 25,
+      "success_rate": 0.88,
+      "per_task": {
+        "ks10_close": 4,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 3
+      },
+      "config": {
+        "name": "k1_adapter_nearest_e10",
+        "k": 1,
+        "trainable": "adapter",
+        "interface_by_task": {
+          "ks10_close": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/prototype_interfaces/nearest/ks10_close.pt",
+          "ks2_open": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/prototype_interfaces/nearest/ks2_open.pt",
+          "ks3_stove": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/prototype_interfaces/nearest/ks3_stove.pt",
+          "ks5_close": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/prototype_interfaces/nearest/ks5_close.pt",
+          "lr6_pudding": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/prototype_interfaces/nearest/lr6_pudding.pt"
+        },
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_ia_e10",
+      "k": 1,
+      "trainable": "interface_adapter",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 21,
+      "episodes": 25,
+      "success_rate": 0.84,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_ia_e10",
+        "k": 1,
+        "trainable": "interface_adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_ia_ilr1e-4",
+      "k": 1,
+      "trainable": "interface_adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": 0.0001,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 15,
+      "episodes": 25,
+      "success_rate": 0.6,
+      "per_task": {
+        "ks10_close": 1,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_ia_ilr1e-4",
+        "k": 1,
+        "trainable": "interface_adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05,
+        "interface_lr": 0.0001
+      }
+    },
+    {
+      "name": "k1_iaa_e10",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 21,
+      "episodes": 25,
+      "success_rate": 0.84,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_iaa_e10",
+        "k": 1,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_iaa_e10_ilr1e-4",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": 0.0001,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 22,
+      "episodes": 25,
+      "success_rate": 0.88,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 2
+      },
+      "config": {
+        "name": "k1_iaa_e10_ilr1e-4",
+        "k": 1,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05,
+        "interface_lr": 0.0001
+      }
+    },
+    {
+      "name": "k1_iaa_e20",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 20,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 20,
+      "episodes": 25,
+      "success_rate": 0.8,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_iaa_e20",
+        "k": 1,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 20,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_iaa_ilr1e-4",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": 0.0001,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 19,
+      "episodes": 25,
+      "success_rate": 0.76,
+      "per_task": {
+        "ks10_close": 2,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 2
+      },
+      "config": {
+        "name": "k1_iaa_ilr1e-4",
+        "k": 1,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05,
+        "interface_lr": 0.0001
+      }
+    },
+    {
+      "name": "k1_iaa_ilr2e-4",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": 0.0002,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 18,
+      "episodes": 25,
+      "success_rate": 0.72,
+      "per_task": {
+        "ks10_close": 1,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 3
+      },
+      "config": {
+        "name": "k1_iaa_ilr2e-4",
+        "k": 1,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05,
+        "interface_lr": 0.0002
+      }
+    },
+    {
+      "name": "k1_iaa_replay",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 3,
+      "batch_size": 16,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": "views/replay_k1",
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 16,
+      "episodes": 25,
+      "success_rate": 0.64,
+      "per_task": {
+        "ks10_close": 3,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 0
+      },
+      "config": {
+        "name": "k1_iaa_replay",
+        "k": 1,
+        "views": "views/replay_k1",
+        "trainable": "interface_adapter_action",
+        "labels": "/home/weiqi/Roll-JEPA/experiments/qwen35_fusion/runs/fewshot_ablation/labels_40plus90_v2.json",
+        "batch_size": 16,
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_ih_e10",
+      "k": 1,
+      "trainable": "interface_heads",
+      "epochs": 10,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 21,
+      "episodes": 25,
+      "success_rate": 0.84,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_ih_e10",
+        "k": 1,
+        "trainable": "interface_heads",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 10,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_interface_adapter",
+      "k": 1,
+      "trainable": "interface_adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 15,
+      "episodes": 25,
+      "success_rate": 0.6,
+      "per_task": {
+        "ks10_close": 1,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_interface_adapter",
+        "k": 1,
+        "trainable": "interface_adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_interface_adapter_action",
+      "k": 1,
+      "trainable": "interface_adapter_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 17,
+      "episodes": 25,
+      "success_rate": 0.68,
+      "per_task": {
+        "ks10_close": 2,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k1_interface_adapter_action",
+        "k": 1,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k1_interface_heads",
+      "k": 1,
+      "trainable": "interface_heads",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 17,
+      "episodes": 25,
+      "success_rate": 0.68,
+      "per_task": {
+        "ks10_close": 2,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 0
+      },
+      "config": {
+        "name": "k1_interface_heads",
+        "k": 1,
+        "trainable": "interface_heads",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k3_adapter",
+      "k": 3,
+      "trainable": "adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 24,
+      "episodes": 25,
+      "success_rate": 0.96,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 4
+      },
+      "config": {
+        "name": "k3_adapter",
+        "k": 3,
+        "trainable": "adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k3_interface",
+      "k": 3,
+      "trainable": "interface",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 10,
+      "episodes": 25,
+      "success_rate": 0.4,
+      "per_task": {
+        "ks10_close": 0,
+        "ks2_open": 0,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k3_interface",
+        "k": 3,
+        "trainable": "interface",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k3_interface_adapter",
+      "k": 3,
+      "trainable": "interface_adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 25,
+      "episodes": 25,
+      "success_rate": 1.0,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 5
+      },
+      "config": {
+        "name": "k3_interface_adapter",
+        "k": 3,
+        "trainable": "interface_adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k3_interface_adapter_action",
+      "k": 3,
+      "trainable": "interface_adapter_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 24,
+      "episodes": 25,
+      "success_rate": 0.96,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 5
+      },
+      "config": {
+        "name": "k3_interface_adapter_action",
+        "k": 3,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k3_interface_heads",
+      "k": 3,
+      "trainable": "interface_heads",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 25,
+      "episodes": 25,
+      "success_rate": 1.0,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 5
+      },
+      "config": {
+        "name": "k3_interface_heads",
+        "k": 3,
+        "trainable": "interface_heads",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_action",
+      "k": 5,
+      "trainable": "action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 15,
+      "episodes": 25,
+      "success_rate": 0.6,
+      "per_task": {
+        "ks10_close": 2,
+        "ks2_open": 2,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 1
+      },
+      "config": {
+        "name": "k5_action",
+        "k": 5,
+        "trainable": "action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_adapter",
+      "k": 5,
+      "trainable": "adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 24,
+      "episodes": 25,
+      "success_rate": 0.96,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 4
+      },
+      "config": {
+        "name": "k5_adapter",
+        "k": 5,
+        "trainable": "adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_adapter_action",
+      "k": 5,
+      "trainable": "adapter_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 21,
+      "episodes": 25,
+      "success_rate": 0.84,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 3,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 3
+      },
+      "config": {
+        "name": "k5_adapter_action",
+        "k": 5,
+        "trainable": "adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_interface",
+      "k": 5,
+      "trainable": "interface",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 12,
+      "episodes": 25,
+      "success_rate": 0.48,
+      "per_task": {
+        "ks10_close": 0,
+        "ks2_open": 3,
+        "ks3_stove": 5,
+        "ks5_close": 0,
+        "lr6_pudding": 4
+      },
+      "config": {
+        "name": "k5_interface",
+        "k": 5,
+        "trainable": "interface",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_interface_action",
+      "k": 5,
+      "trainable": "interface_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 19,
+      "episodes": 25,
+      "success_rate": 0.76,
+      "per_task": {
+        "ks10_close": 4,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 4,
+        "lr6_pudding": 2
+      },
+      "config": {
+        "name": "k5_interface_action",
+        "k": 5,
+        "trainable": "interface_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_interface_adapter",
+      "k": 5,
+      "trainable": "interface_adapter",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 25,
+      "episodes": 25,
+      "success_rate": 1.0,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 5,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 5
+      },
+      "config": {
+        "name": "k5_interface_adapter",
+        "k": 5,
+        "trainable": "interface_adapter",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_interface_adapter_action",
+      "k": 5,
+      "trainable": "interface_adapter_action",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 23,
+      "episodes": 25,
+      "success_rate": 0.92,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 4
+      },
+      "config": {
+        "name": "k5_interface_adapter_action",
+        "k": 5,
+        "trainable": "interface_adapter_action",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    },
+    {
+      "name": "k5_interface_heads",
+      "k": 5,
+      "trainable": "interface_heads",
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "interface_lr": null,
+      "views": null,
+      "trials_per_task": 5,
+      "max_steps": 500,
+      "successes": 23,
+      "episodes": 25,
+      "success_rate": 0.92,
+      "per_task": {
+        "ks10_close": 5,
+        "ks2_open": 4,
+        "ks3_stove": 5,
+        "ks5_close": 5,
+        "lr6_pudding": 4
+      },
+      "config": {
+        "name": "k5_interface_heads",
+        "k": 5,
+        "trainable": "interface_heads",
+        "trials": 5,
+        "max_steps": 500,
+        "epochs": 3,
+        "lr": 2e-05
+      }
+    }
+  ],
+  "validation_10trials": {
+    "val_k1_adapter_e10": {
+      "config_name": "k1_adapter_e10",
+      "trials_per_task": 10,
+      "successes": 41,
+      "episodes": 50,
+      "success_rate": 0.82,
+      "per_task": {
+        "ks10_close": 10,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 1
+      }
+    },
+    "val_k1_adapter_mean_e10": {
+      "config_name": "k1_adapter_mean_e10",
+      "trials_per_task": 10,
+      "successes": 39,
+      "episodes": 50,
+      "success_rate": 0.78,
+      "per_task": {
+        "ks10_close": 9,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 0
+      }
+    },
+    "val_k1_adapter_nearest_e10": {
+      "config_name": "k1_adapter_nearest_e10",
+      "trials_per_task": 10,
+      "successes": 45,
+      "episodes": 50,
+      "success_rate": 0.9,
+      "per_task": {
+        "ks10_close": 9,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 6
+      }
+    },
+    "val_k1_iaa_e10_ilr1e-4": {
+      "config_name": "k1_iaa_e10_ilr1e-4",
+      "trials_per_task": 10,
+      "successes": 43,
+      "episodes": 50,
+      "success_rate": 0.86,
+      "per_task": {
+        "ks10_close": 10,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 9,
+        "lr6_pudding": 4
+      }
+    },
+    "val_k3_interface_adapter": {
+      "config_name": "k3_interface_adapter",
+      "trials_per_task": 10,
+      "successes": 50,
+      "episodes": 50,
+      "success_rate": 1.0,
+      "per_task": {
+        "ks10_close": 10,
+        "ks2_open": 10,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 10
+      }
+    },
+    "val_k5_interface_adapter": {
+      "config_name": "k5_interface_adapter",
+      "trials_per_task": 10,
+      "successes": 48,
+      "episodes": 50,
+      "success_rate": 0.96,
+      "per_task": {
+        "ks10_close": 10,
+        "ks2_open": 9,
+        "ks3_stove": 10,
+        "ks5_close": 10,
+        "lr6_pudding": 9
+      }
+    }
+  },
+  "embedding_shift": {
+    "reference": "base fusion_interface.pt",
+    "configs": {
+      "k1_adapter": {
+        "cos_to_base_mean": 1.0,
+        "l2_shift_mean": 0.0,
+        "cos_per_task": {
+          "ks10_close": 1.0,
+          "ks2_open": 1.0,
+          "ks3_stove": 1.0,
+          "ks5_close": 1.0,
+          "lr6_pudding": 1.0
+        },
+        "l2_per_task": {
+          "ks10_close": 0.0,
+          "ks2_open": 0.0,
+          "ks3_stove": 0.0,
+          "ks5_close": 0.0,
+          "lr6_pudding": 0.0
+        }
+      },
+      "k1_interface_adapter": {
+        "cos_to_base_mean": 0.9882,
+        "l2_shift_mean": 2.1105,
+        "cos_per_task": {
+          "ks10_close": 0.991,
+          "ks2_open": 0.99,
+          "ks3_stove": 0.9904,
+          "ks5_close": 0.98,
+          "lr6_pudding": 0.9897
+        },
+        "l2_per_task": {
+          "ks10_close": 1.5521,
+          "ks2_open": 1.5942,
+          "ks3_stove": 3.022,
+          "ks5_close": 2.3021,
+          "lr6_pudding": 2.0822
+        }
+      },
+      "k1_interface_heads": {
+        "cos_to_base_mean": 0.9927,
+        "l2_shift_mean": 1.6177,
+        "cos_per_task": {
+          "ks10_close": 0.9949,
+          "ks2_open": 0.9947,
+          "ks3_stove": 0.995,
+          "ks5_close": 0.986,
+          "lr6_pudding": 0.993
+        },
+        "l2_per_task": {
+          "ks10_close": 1.1684,
+          "ks2_open": 1.1623,
+          "ks3_stove": 2.0952,
+          "ks5_close": 1.9401,
+          "lr6_pudding": 1.7224
+        }
+      },
+      "k1_interface_adapter_action": {
+        "cos_to_base_mean": 0.9921,
+        "l2_shift_mean": 1.6867,
+        "cos_per_task": {
+          "ks10_close": 0.9942,
+          "ks2_open": 0.994,
+          "ks3_stove": 0.9946,
+          "ks5_close": 0.9852,
+          "lr6_pudding": 0.9927
+        },
+        "l2_per_task": {
+          "ks10_close": 1.2516,
+          "ks2_open": 1.2333,
+          "ks3_stove": 2.2042,
+          "ks5_close": 1.9893,
+          "lr6_pudding": 1.7551
+        }
+      },
+      "k3_adapter": {
+        "cos_to_base_mean": 1.0,
+        "l2_shift_mean": 0.0,
+        "cos_per_task": {
+          "ks10_close": 1.0,
+          "ks2_open": 1.0,
+          "ks3_stove": 1.0,
+          "ks5_close": 1.0,
+          "lr6_pudding": 1.0
+        },
+        "l2_per_task": {
+          "ks10_close": 0.0,
+          "ks2_open": 0.0,
+          "ks3_stove": 0.0,
+          "ks5_close": 0.0,
+          "lr6_pudding": 0.0
+        }
+      },
+      "k3_interface_adapter": {
+        "cos_to_base_mean": 0.9679,
+        "l2_shift_mean": 3.3494,
+        "cos_per_task": {
+          "ks10_close": 0.9636,
+          "ks2_open": 0.9784,
+          "ks3_stove": 0.9817,
+          "ks5_close": 0.9547,
+          "lr6_pudding": 0.9612
+        },
+        "l2_per_task": {
+          "ks10_close": 3.1027,
+          "ks2_open": 2.2972,
+          "ks3_stove": 3.8881,
+          "ks5_close": 3.4471,
+          "lr6_pudding": 4.0122
+        }
+      },
+      "k5_adapter": {
+        "cos_to_base_mean": 1.0,
+        "l2_shift_mean": 0.0,
+        "cos_per_task": {
+          "ks10_close": 1.0,
+          "ks2_open": 1.0,
+          "ks3_stove": 1.0,
+          "ks5_close": 1.0,
+          "lr6_pudding": 1.0
+        },
+        "l2_per_task": {
+          "ks10_close": 0.0,
+          "ks2_open": 0.0,
+          "ks3_stove": 0.0,
+          "ks5_close": 0.0,
+          "lr6_pudding": 0.0
+        }
+      },
+      "k5_interface_adapter": {
+        "cos_to_base_mean": 0.9576,
+        "l2_shift_mean": 3.8208,
+        "cos_per_task": {
+          "ks10_close": 0.9532,
+          "ks2_open": 0.9692,
+          "ks3_stove": 0.976,
+          "ks5_close": 0.9356,
+          "lr6_pudding": 0.9542
+        },
+        "l2_per_task": {
+          "ks10_close": 3.51,
+          "ks2_open": 2.7552,
+          "ks3_stove": 4.3957,
+          "ks5_close": 4.0883,
+          "lr6_pudding": 4.3548
+        }
+      }
+    }
+  },
+  "prototype_mapping": {
+    "mean_rows": 40,
+    "nearest": {
+      "ks10_close": {
+        "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+        "nearest_index": 31,
+        "nearest_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+        "similarity": 0.751
+      },
+      "ks2_open": {
+        "task": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+        "nearest_index": 1,
+        "nearest_name": "open_the_top_drawer_and_put_the_bowl_inside",
+        "similarity": 1.0
+      },
+      "ks3_stove": {
+        "task": "KITCHEN_SCENE3_turn_on_the_stove",
+        "nearest_index": 9,
+        "nearest_name": "turn_on_the_stove",
+        "similarity": 1.0
+      },
+      "ks5_close": {
+        "task": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+        "nearest_index": 31,
+        "nearest_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+        "similarity": 0.751
+      },
+      "lr6_pudding": {
+        "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "nearest_index": 38,
+        "nearest_name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "similarity": 1.0
+      }
+    }
+  }
+}

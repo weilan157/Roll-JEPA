@@ -20,10 +20,24 @@ FUSION_INTERFACE_FORMAT = "roll_jepa_qwen35_fusion_interface"
 FUSION_CHECKPOINT_FORMAT = "roll_jepa_qwen35_fusion"
 FUSION_VERSION = 1
 
-# Base-model module prefixes trained in each action-supervised mode. The
-# condition interface is always trainable; the visual backbone is frozen.
+# Base-model module prefixes trained in each action-supervised mode. The visual
+# backbone is frozen in every mode. Modes without an "interface" prefix keep the
+# condition encoder frozen (adapter/action-only ablations).
 TRAINABLE_GROUPS: dict[str, tuple[str, ...] | None] = {
+    "adapter": (
+        "online_encoder.adapter",
+    ),
+    "action": (
+        "action_mlp", "action_output_norm", "action_output",
+    ),
+    "adapter_action": (
+        "action_mlp", "action_output_norm", "action_output",
+        "online_encoder.adapter",
+    ),
     "interface": (),
+    "interface_adapter": (
+        "online_encoder.adapter",
+    ),
     "interface_action": (
         "action_mlp", "action_output_norm", "action_output",
     ),
@@ -40,6 +54,8 @@ TRAINABLE_GROUPS: dict[str, tuple[str, ...] | None] = {
     "interface_all": None,
 }
 
+BASE_ONLY_MODES = frozenset({"adapter", "action", "adapter_action"})
+
 
 def select_trainable_parameters(
     model: torch.nn.Module,
@@ -50,8 +66,9 @@ def select_trainable_parameters(
     if mode not in TRAINABLE_GROUPS:
         raise ValueError(f"Unknown trainable mode {mode!r}; choose from {list(TRAINABLE_GROUPS)}")
     prefixes = TRAINABLE_GROUPS[mode]
+    train_interface = mode not in BASE_ONLY_MODES
     for parameter in encoder.parameters():
-        parameter.requires_grad_(True)
+        parameter.requires_grad_(train_interface)
     for parameter in model.parameters():
         parameter.requires_grad_(False)
     if prefixes is None:
@@ -414,6 +431,7 @@ def save_fusion_checkpoint(
 __all__ = [
     "FUSION_CHECKPOINT_FORMAT",
     "FUSION_INTERFACE_FORMAT",
+    "BASE_ONLY_MODES",
     "TRAINABLE_GROUPS",
     "distill_interface",
     "fusion_jepa_loss",
