@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 2,
+  "total_episodes": 10,
+  "success_rate": 0.2,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 22,
+      "task_name": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+      "task_description": "close the bottom drawer of the cabinet",
+      "episodes": 10,
+      "successes": 2,
+      "success_rate": 0.2
+    }
+  },
+  "task_name": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+  "task_index": 22
+}

@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+  "task_index": 55,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_25t_only_adapter__LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "41720073087138943003d8817318d17ab1d89d6a1475ee95f2c17b290818c38f",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T14:37:46",
+  "total_successes": 10,
+  "total_episodes": 10
+}

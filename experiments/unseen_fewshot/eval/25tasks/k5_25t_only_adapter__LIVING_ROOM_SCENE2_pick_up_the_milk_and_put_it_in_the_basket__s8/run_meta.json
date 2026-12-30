@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket",
+  "task_index": 52,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_25t_only_adapter__LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "a3f24d358622ed4a381e2a41e7de37ec8fc4e53ef0d6d60688e16f90b3009cb2",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T14:33:08",
+  "total_successes": 5,
+  "total_episodes": 10
+}
