@@ -133,6 +133,7 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [evaluate_generalization.py](evaluate_generalization.py) | 留一任务泛化探测（零样本条件接口） |
 | [LIBERO90_EVAL.md](LIBERO90_EVAL.md) | LIBERO-90 语义理解与动作泛化评测报告 |
 | [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md) | π1 启发的零样本条件/动作实验与结论 |
+| [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) | 后续架构优化评审与优先级路线 |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
 | [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
