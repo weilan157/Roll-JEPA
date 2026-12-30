@@ -5,10 +5,13 @@ Steps:
   2. Grow ``task_embedding`` to 41 rows; row 40 is new, initialised as the mean
      of the 40 existing rows (deterministic, seed-independent).
   3. Fine-tune on k demos of the unseen task (all samples mapped to task_id 40):
-       --train_mode embedding : only row 40
-       --train_mode heads     : row 40 + adapter + action MLP + future MLP
-                                (ResNet-18 backbone frozen incl. BN stats)
-       --train_mode all       : everything
+       --train_mode embedding                 : only row 40 (A)
+       --train_mode embedding_action          : A + action MLP/head (B)
+       --train_mode embedding_action_adapter  : B + vision adapter (C)
+       --train_mode embedding_action_adapter_future : C + future feature branch (D)
+       --train_mode heads                     : D + task_projection (E)
+       --train_mode all                       : everything
+     (ResNet-18 backbone is always frozen incl. BN stats in all but `all`.)
   4. Save checkpoints + ``finetune_meta.json``; evaluate later with
      ``eval_unseen.py --fixed_task_id 40``.
 """
@@ -55,6 +58,34 @@ class NewTaskDataset(torch.utils.data.Dataset):
             self.base.close()
 
 
+# Module-name prefixes that belong to each trainable group (ablation A..E).
+TRAIN_MODES = {
+    "embedding": [
+        "task_embedding",
+    ],
+    "embedding_action": [
+        "task_embedding", "action_mlp", "action_output_norm", "action_output",
+    ],
+    "embedding_action_adapter": [
+        "task_embedding", "action_mlp", "action_output_norm", "action_output",
+        "online_encoder.adapter",
+    ],
+    "embedding_action_adapter_future": [
+        "task_embedding", "action_mlp", "action_output_norm", "action_output",
+        "online_encoder.adapter", "future_feature_mlp",
+        "future_feature_output_norm", "future_feature_output",
+        "future_action_projection",
+    ],
+    "heads": [
+        "task_embedding", "action_mlp", "action_output_norm", "action_output",
+        "online_encoder.adapter", "future_feature_mlp",
+        "future_feature_output_norm", "future_feature_output",
+        "future_action_projection", "task_projection",
+    ],
+    "all": None,
+}
+
+
 def expand_task_embedding(model, old_n, new_n, init_mode="mean"):
     old = model.task_embedding.weight.data[:old_n]
     if init_mode == "mean":
@@ -85,8 +116,7 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--num_workers", type=int, default=2)
     ap.add_argument("--seed", type=int, default=8)
-    ap.add_argument("--train_mode", choices=["all", "heads", "embedding"],
-                    default="heads")
+    ap.add_argument("--train_mode", choices=list(TRAIN_MODES), default="heads")
     ap.add_argument("--embed_init", choices=["mean", "last"], default="mean")
     args = ap.parse_args()
 
@@ -163,28 +193,29 @@ def main():
     model.to(device=device, dtype=torch.float32)
     model.train()
 
-    if args.train_mode == "embedding":
-        # Only the NEW row (index 40) is trainable; the old 40 rows stay frozen.
-        # nn.Embedding's backward is internal to the module, so a plain
-        # requires_grad=False on the old rows still lets them move.  Instead,
-        # zero the gradients of the old rows via a full-gradient hook that
-        # only keeps row 40.
-        for p in model.parameters():
-            p.requires_grad = False
-        emb = model.task_embedding.weight
-        emb.requires_grad_(True)
-        emb.register_hook(lambda grad: torch.cat([
-            torch.zeros_like(grad[:NEW_TASK_ID]), grad[NEW_TASK_ID:]], dim=0))
-        params = [emb]
-    elif args.train_mode == "heads":
-        for n, p in model.named_parameters():
-            p.requires_grad = "online_encoder.backbone" not in n
-        params = [p for p in model.parameters() if p.requires_grad]
-    else:
+    # The old 40 embedding rows must stay bit-exact: weight decay on the
+    # whole (41,384) matrix would otherwise shrink them.  Keep a copy and
+    # restore the old rows after every optimizer step.
+    old_embedding = model.task_embedding.weight.data[:NEW_TASK_ID].clone()
+    emb = model.task_embedding.weight
+
+    if args.train_mode == "all":
         for p in model.parameters():
             p.requires_grad = True
-        params = [p for p in model.parameters() if p.requires_grad]
-
+    else:
+        prefixes = TRAIN_MODES[args.train_mode]
+        for n, p in model.named_parameters():
+            p.requires_grad = any(
+                n == pref or n.startswith(pref + ".") for pref in prefixes)
+        if "task_embedding" in prefixes:
+            # New row trainable, but zero the grad of the old 40 rows so the
+            # decay term is the only remaining effect (neutralised below).
+            emb.requires_grad_(True)
+            emb.register_hook(lambda grad: torch.cat([
+                torch.zeros_like(grad[:NEW_TASK_ID]), grad[NEW_TASK_ID:]], dim=0))
+    params = [p for p in model.parameters() if p.requires_grad]
+    if not params:
+        raise SystemExit(f"no trainable parameters for mode {args.train_mode}")
     optimizer = torch.optim.AdamW(params, lr=args.lr,
                                   betas=tuple(cfg.training.betas),
                                   weight_decay=cfg.training.weight_decay,
@@ -203,10 +234,9 @@ def main():
           f"lr={args.lr} epochs={args.epochs} new_task_id={NEW_TASK_ID}", flush=True)
     for epoch in range(args.epochs):
         model.train()
-        if args.train_mode == "heads":
+        if args.train_mode != "all":
+            # Frozen ResNet-18: BN stats must not move either.
             model.online_encoder.backbone.eval()
-        elif args.train_mode == "embedding":
-            model.eval()
         total, n = 0.0, 0
         for batch in loader:
             optimizer.zero_grad(set_to_none=True)
@@ -215,6 +245,10 @@ def main():
             loss.backward()
             torch.nn.utils.clip_grad_norm_(params, cfg.training.grad_clip_norm)
             optimizer.step()
+            if args.train_mode != "all":
+                # Undo decoupled weight decay on the old 40 embedding rows.
+                with torch.no_grad():
+                    model.task_embedding.weight[:NEW_TASK_ID].copy_(old_embedding)
             scheduler.step()
             total += float(loss.detach())
             n += 1
@@ -225,6 +259,8 @@ def main():
             old_names + [task_names[0]],
             backbone_unfreeze_epoch=cfg.model.vision_encoder.get("unfreeze_epoch", 1))
 
+    old_diff = (model.task_embedding.weight.data[:NEW_TASK_ID]
+                - old_embedding).abs().max().item()
     meta = {
         "run_name": args.run_name, "task_name": task_names[0],
         "suite": "libero_90", "small_root": args.small_root,
@@ -232,6 +268,8 @@ def main():
         "lr": args.lr, "epochs": args.epochs, "batch_size": args.batch_size,
         "samples": len(ds), "demos": len(base_ds.episodes),
         "new_task_id": NEW_TASK_ID,
+        "old_embedding_rows_max_diff": float(old_diff),
+        "old_embedding_rows_frozen": bool(old_diff == 0.0),
         "base_checkpoint": str(args.base_checkpoint),
         "finished_at": datetime.now().isoformat(timespec="seconds"),
     }

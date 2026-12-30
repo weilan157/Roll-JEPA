@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE3_turn_on_the_stove",
+  "task_index": 20,
+  "checkpoint": "experiments/unseen_fewshot/runs/abl_embedding_action_adapter_future__KS3__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "04b71e36bb64ee1f9cc1dee0ce8dc45fb5e3b8813821a6a6df75ae41b069bba8",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T10:13:32",
+  "total_successes": 10,
+  "total_episodes": 10
+}
