@@ -39,6 +39,15 @@ In a [closed-loop LIBERO test](benchmarks/libero/README.md#representation-analys
 
 On an AgileX PiPER arm, future prediction improved plug insertion from **58% to 68%** and block stacking from **64% to 76%** over 50 trials per task and policy. [Watch the robot](https://teee000.github.io/Roll-JEPA/#real-world).
 
+## Qwen3.5-2B semantic-conditioning experiment
+
+An experimental branch tests an asynchronous slow/fast interface: a frozen
+Qwen3.5-2B parses instructions into structured plans, a small learnable interface
+maps those plans into Roll-JEPA's task-embedding slot, and the original action
+head remains the fast policy. No end-to-end gradient passes through the LLM.
+See the [experiment guide](experiments/qwen35_fusion/README.md) for the
+architecture, commands, measured latency, and current limitations.
+
 <details>
 <summary><b>View the detailed results poster</b></summary>
 

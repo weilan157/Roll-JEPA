@@ -185,8 +185,25 @@ class CNNBPTTPolicy(nn.Module):
         features = self.online_encoder(pixel_values.flatten(0, 1))
         return features.reshape(batch, cameras * self.embed_dim)
 
-    def _prepare_mlp_input(self, features, state, task_ids):
-        task_features = self.task_projection(self.task_embedding(task_ids))
+    def _prepare_mlp_input(self, features, state, task_ids=None, task_embedding=None):
+        if (task_ids is None) == (task_embedding is None):
+            raise ValueError("Provide exactly one of task_ids or task_embedding")
+        if task_embedding is None:
+            task_embedding = self.task_embedding(task_ids)
+        else:
+            expected_shape = (features.shape[0], self.embed_dim)
+            if tuple(task_embedding.shape) != expected_shape:
+                raise ValueError(
+                    f"Expected task_embedding shape {expected_shape}, "
+                    f"got {tuple(task_embedding.shape)}"
+                )
+            task_embedding = task_embedding.to(
+                device=self.task_embedding.weight.device,
+                dtype=self.task_embedding.weight.dtype,
+            )
+        # An external condition generator can replace the task-ID lookup while
+        # still going through the trained task_projection and action head.
+        task_features = self.task_projection(task_embedding)
         inputs = [features.flatten(1), task_features]
         if self.use_proprio:
             if state is None or state.flatten(1).shape[1] != self.state_dim:
@@ -194,8 +211,10 @@ class CNNBPTTPolicy(nn.Module):
             inputs.append(self.normalize_state(state.flatten(1)).to(dtype=features.dtype))
         return torch.cat(inputs, dim=1)
 
-    def predict_action(self, features, state, task_ids):
-        mlp_input = self._prepare_mlp_input(features, state, task_ids)
+    def predict_action(self, features, state, task_ids=None, task_embedding=None):
+        mlp_input = self._prepare_mlp_input(
+            features, state, task_ids, task_embedding=task_embedding
+        )
         hidden = self.action_output_norm(self.action_mlp(mlp_input))
         return self.action_output(hidden).reshape(
             features.shape[0], self.action_chunk_size, self.action_dim
@@ -231,17 +250,27 @@ class CNNBPTTPolicy(nn.Module):
             predicted_features = self.future_feature_step(predicted_features, step_actions)
         return predicted_features
 
-    def predict(self, features, state, task_ids, action_sequence=None):
+    def predict(
+        self, features, state, task_ids=None, action_sequence=None, task_embedding=None
+    ):
         future_features = None
         if action_sequence is not None:
             future_features = self.predict_future_feature(features, action_sequence)
         return {
-            "action": self.predict_action(features, state, task_ids),
+            "action": self.predict_action(
+                features, state, task_ids, task_embedding=task_embedding
+            ),
             "future_features": future_features,
         }
 
-    def forward(self, pixel_values, state, task_ids, action_sequence=None):
-        return self.predict(self.encode(pixel_values), state, task_ids, action_sequence)
+    def forward(
+        self, pixel_values, state, task_ids=None, action_sequence=None,
+        task_embedding=None,
+    ):
+        return self.predict(
+            self.encode(pixel_values), state, task_ids, action_sequence,
+            task_embedding=task_embedding,
+        )
 
 
 def create_jepa_model(config, task_names, norm_stats_path):

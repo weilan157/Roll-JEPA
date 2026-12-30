@@ -1,0 +1,306 @@
+# Qwen3.5-2B + Roll-JEPA：异步语义条件融合实验
+
+本分支（`experiment/qwen35-2b-fusion`）验证一条**慢速语言前端 + 快速动作策略**的
+最小落地路径：
+
+- **Qwen3.5-2B 冻结**，只做低频的结构化语义解析，不输出嵌入、不做端到端反传。
+- 它输出一个闭集 JSON 计划（最多 4 个原语步骤），字段包括 `skill/source/target/relation/direction/gripper` 和可选的连续 `speed`。
+- 一个 **193,824 参数的可学习条件接口** 把该结构化条件映射到 Roll-JEPA 原来的
+  384 维任务嵌入空间；`task_projection` 与动作头保持原结构。
+- 快系统默认读取最新条件；慢系统在后台线程运行，新的条件到达时只替换尚未提交的动作。
+
+> 当前验证范围：真实权重加载、真实 Qwen3.5-2B 推理、40 个任务离线条目标注、
+> 条件接口蒸馏、真实策略的前向烟测和异步逻辑单测。**没有**运行 LIBERO 闭环评测，
+> 也**没有**在示范数据上微调动作头；因此这里没有成功率结论。本机没有转换后的
+> LIBERO 数据。
+
+## 架构
+
+```text
+慢系统（后台线程，约 0.3–3 s/次）
+  instruction (+ 可选场景图)
+        │
+        ▼
+  Qwen3.5-2B（冻结，BF16）
+        │  JSON：{"steps":[{skill, source, target, relation, direction,
+        │                    gripper, speed}, ...]}
+        ▼
+  StructuredCondition（解析、校验、规则对齐）
+        │
+        ▼
+  StructuredConditionEncoder（可学习，193,824 参数）
+        │  384-d semantic embedding
+        ▼
+  Roll-JEPA task_projection ──► action_mlp ──► 16×7 action chunk
+        ▲
+  wrist RGB + EEF pose（原有快系统输入）
+```
+
+关键点是**不把 Qwen 的隐藏状态直接喂给动作头**。Qwen 只生成结构化标签；标签的
+语义槽位由一个在小规模离线路目标注上训练的小网络嵌入。Qwen 是生成器，不是可微层。
+
+## 关键设计
+
+### 1. 条件接口复用原因子空间
+
+`CNNBPTTPolicy` 原来计算
+`task_projection(task_embedding(task_id))`。新增的可选参数
+`task_embedding=` 只替换 **task-ID 查表**这一步，后面的 `task_projection`、动作
+MLP、future-feature 分支和视觉编码器全部保持原样：
+
+```python
+# 原路径
+model.predict(pixel_values, state, task_ids)
+# 新路径（条件接口输出 384 维向量）
+model.predict(pixel_values, state, task_embedding=condition_embedding)
+```
+
+蒸馏把 `StructuredConditionEncoder(condition)` 对齐到 checkpoint 的原任务行
+`task_embedding.weight[i]`，同时匹配 `task_projection(task_embedding.weight[i])`。
+因此不需要修改动作头的输入维度，回归测试也能逐元素核对：
+`predict_action(..., task_ids=i)` 与
+`predict_action(..., task_embedding=task_embedding(i))` 完全一致。
+
+### 2. 不端到端训练 Qwen
+
+流程被切成两个离线阶段：
+
+1. `generate_labels.py`：Qwen 对每条任务指令逐条生成并校验结构化条件，写出 JSON。
+2. `train_qwen_fusion.py --mode distill`：只用条件 → 任务嵌入的监督训练接口，
+   不需要示范。
+
+动作监督的接口/动作头微调用 `--mode finetune`。训练图中没有 Qwen；后续微调也不会
+更新 Qwen 权重。
+
+### 3. 异步与“已提交动作不变”
+
+`AsyncSemanticConditioner` 是一个单工作线程、**latest-wins** 的条件服务：
+
+- 生成期间再次 `submit` 会替换待处理请求；
+- 旧请求的结果若在更新请求之后才返回，会被丢弃，不会覆盖更新的语义条件；
+- 生成异常时保留上一个有效条件，不让快系统拿到空条件或半成品；
+- 首次有效结果前可使用 `fallback` 条件，版本号为 0。
+
+`ChunkedActionExecutor` 把“已提交动作不变”实现为：
+
+- 队列里最前面的 `commit_horizon` 个动作是已提交前缀，条件变化时保持不动；
+- 新条件到达时调用快规划器，抛出前 `commit_horizon` 个动作，仅用新计划补齐尾部；
+- 短队列不足以切分时不重规划，等队列耗尽后用最新条件规划。
+
+这给出了一个明确、可测试的承诺：**已经提交的动作不会被改写；新语义只影响尚未提交
+的尾部**。它不承诺慢模型延迟为零，也不保证语义陈旧窗口内不会出现短暂偏差。
+
+### 4. 结构化条件而非 LLM 嵌入
+
+每条条件最多 4 步，每步包含：
+
+```json
+{
+  "skill": "place",
+  "source": "black bowl on the stove",
+  "target": "plate",
+  "relation": "on",
+  "direction": "none",
+  "gripper": "open",
+  "speed": null
+}
+```
+
+- 固定闭集：`skill`、`relation`、`direction`、`gripper`。
+- 自由短语：`source`、`target`，词表由训练标签收集，未知短语落到 `<unk>`。
+- 连续量：`speed` 为 `null` 或 `[0,1]`，以归一化值和“是否提供”拼入接口。
+- 接口共享每步槽位的嵌入参数，加位置编码，按步序输出 384 维向量。
+- Qwen 原始输出会经过严格 JSON 解析和少量确定性纠错（`in` 关系、`close it`
+  指代、缺失/多余的 `pick`）。这些规则在 [schema.py](schema.py) 中实现并有单测。
+
+## 文件
+
+| 文件 | 作用 |
+| --- | --- |
+| [schema.py](schema.py) | 条件 schema、JSON 解析、提示词、规则对齐 |
+| [labels.py](labels.py) | 标签文件读写、LIBERO 任务名 → 指令 |
+| [qwen_backend.py](qwen_backend.py) | 冻结 Qwen3.5-2B 推理，文本或图文输入 |
+| [interface.py](interface.py) | `StructuredConditionEncoder` 与对象词表 |
+| [fusion_policy.py](fusion_policy.py) | 条件驱动的 Roll-JEPA 策略包装 |
+| [async_runtime.py](async_runtime.py) | 后台条件服务与已提交动作执行器 |
+| [training.py](training.py) | 接口蒸馏、动作监督损失、接口/融合 checkpoint |
+| [generate_labels.py](generate_labels.py) | 离线生成任务条件标签 |
+| [train_qwen_fusion.py](train_qwen_fusion.py) | 蒸馏或动作监督微调 CLI |
+| [smoke_test.py](smoke_test.py) | 真实 Qwen + 真实权重端到端烟测 |
+| [roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) | epoch-45 策略的本地可加载配置 |
+| [tests/](tests/) | 固定种子 CPU 单测（含真实 checkpoint 加载） |
+
+对原仓库的唯一修改是 [models/policy.py](../../models/policy.py) 中新增的可选
+`task_embedding=` 覆盖；原 `task_ids` 调用方式完全不变。
+
+## 本机已验证结果
+
+环境：WSL2 Ubuntu 26.04，Python 3.12.15，PyTorch 2.15.0+cu132，Transformers 5.24.0，
+NVIDIA GeForce RTX 3080（20 GB 显存）。Qwen3.5-2B 从 ModelScope 下载（`Qwen/Qwen3.5-2B`，
+safetensors 4.55 GB，SHA-256 `aa33250c...80b1`），Roll-JEPA 权重位于
+`checkpoints/llm_qwen35_fusion/roll_jepa_epoch_45.pt`
+（SHA-256 `59e8c1f16d4fc8e7e134b7213390970b7dc9999acd80851458d49a0cec12d49a`）。
+
+### 标签与蒸馏
+
+- 40/40 条任务指令生成出合法条件；40 条条件**互不重复**，覆盖多物体、多步骤、
+  抽屉/炉灶/微波炉等 LIBERO 长任务。
+- Qwen 标注平均延迟 **2022.5 ms/条**（260 max new tokens；提示词约 1k tokens，
+  未安装 `causal-conv1d` / `flash-linear-attention` 优化 kernel）。
+- 接口蒸馏 1500 步、9.7 秒：任务嵌入余弦 **1.0000**，MSE **3.6e-11**；
+  投影后任务特征 MSE **3.0e-12**。这是对 40 个**已见**任务行的拟合结果，
+  不代表未见任务泛化。
+- 真实烟测中 Qwen 输出标准 `pick → place` 两步条件；base 策略的 task-ID 路径与
+  条件接口路径在合成输入上的归一化动作最大差 **9.2e-6**（接口蒸馏残差）。
+
+### 快系统烟测
+
+- 真实 Qwen3.5-2B 单次生成 **2655 ms**（971 prompt tokens，67 generated tokens）。
+- Roll-JEPA 快路径（wrist RGB 编码 + 条件接口 + 动作头）在 CUDA 上：
+  **3.73 ms** 均值、**4.97 ms** p95（batch=1，16×7 动作块，20 次计时）。
+- 动作块形状 `(1, 16, 7)`；这是接线/延迟烟测。
+
+### 单测
+
+```bash
+.venv/bin/python -m pytest experiments/qwen35_fusion/tests -q
+```
+
+覆盖：schema/标签、接口词表与序列化、`CNNBPTTPolicy` 的新旧路径等价、异步
+latest-wins/错误恢复、已提交动作保留、蒸馏不改变原因子参数、动作监督梯度路由、
+真实 epoch-45 checkpoint 严格加载。
+
+## 复现
+
+以下命令在仓库根目录执行。
+
+### 1. 环境
+
+用 Python 3.12 创建独立环境，先安装与驱动匹配的 CUDA 版 PyTorch，再装轻量依赖：
+
+```bash
+uv venv --python 3.12 .venv
+# 示例：按本机 CUDA 选择 PyTorch 轮子后安装
+uv pip install --python .venv/bin/python -r experiments/qwen35_fusion/requirements.txt
+```
+
+本分支测试时的 `torch/torchvision` 来自 WSL 里已有的
+`/home/weiqi/realityview/venv`，通过 `.venv` 中的 `.pth` 复用；全新机器请按
+PyTorch 官方对应 CUDA 版本安装。模型下载（ModelScope）：
+
+```bash
+mkdir -p /home/weiqi/models
+modelscope download Qwen/Qwen3.5-2B --local-dir /home/weiqi/models/Qwen3.5-2B
+```
+
+### 2. 放置权重与旧配置
+
+```bash
+mkdir -p checkpoints/llm_qwen35_fusion
+cp /path/to/roll_jepa_epoch_45.pt checkpoints/llm_qwen35_fusion/roll_jepa_epoch_45.pt
+```
+
+[roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) 只改了两处：把
+`dataset.norm_stats_path` 指向仓库内的 `configs/libero_all_stats_proprio7.json`，
+并把训练 batch 调小。其余模型超参与 public LIBERO 配置一致。此配置中的
+`dataset_dirs` 仍是示例占位路径；做动作头微调前需要改成自己的转换后 LIBERO 数据路径。
+
+### 3. 生成标签、蒸馏接口
+
+```bash
+.venv/bin/python experiments/qwen35_fusion/generate_labels.py \
+  --checkpoint checkpoints/llm_qwen35_fusion/roll_jepa_epoch_45.pt \
+  --model /home/weiqi/models/Qwen3.5-2B --local_files_only \
+  --output experiments/qwen35_fusion/runs/condition_labels.json \
+  --max_new_tokens 260
+
+.venv/bin/python experiments/qwen35_fusion/train_qwen_fusion.py \
+  --mode distill \
+  --labels experiments/qwen35_fusion/runs/condition_labels.json \
+  --steps 1500 --lr 0.001 --log_every 250 --device cuda
+```
+
+生成的标签、接口和报告都在被 `.gitignore` 忽略的 `runs/` 或 `checkpoints/` 下，
+不会把权重或数据写入提交。
+
+### 4. 端到端烟测
+
+```bash
+.venv/bin/python experiments/qwen35_fusion/smoke_test.py \
+  --model /home/weiqi/models/Qwen3.5-2B --local_files_only \
+  --report experiments/qwen35_fusion/runs/smoke_report.json
+```
+
+`--image path.png` 可以把一张场景图一起交给 Qwen（快系统的 wrist 输入在烟测中仍是
+合成的，以免把无关图片当成机器人相机图）。
+
+### 5. 动作监督微调（需要 LIBERO 数据）
+
+先把 [roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) 复制为本地 YAML，修改
+`dataset.dataset_dirs` 与 `dataset.norm_stats_path`，然后运行：
+
+```bash
+.venv/bin/python experiments/qwen35_fusion/train_qwen_fusion.py \
+  --mode finetune \
+  --base_config /path/to/local_libero.yaml \
+  --labels experiments/qwen35_fusion/runs/condition_labels.json \
+  --interface checkpoints/llm_qwen35_fusion/fusion_interface.pt \
+  --trainable interface_heads --epochs 3 --batch_size 8 --lr 2e-5 \
+  --output checkpoints/llm_qwen35_fusion/fusion_checkpoint.pt
+```
+
+可训练组（视觉 ResNet-18 backbone 始终冻结）：
+
+| `--trainable` | 额外解冻的原因子模块 |
+| --- | --- |
+| `interface` | 仅条件接口 |
+| `interface_action` | 接口 + `action_mlp/action_output_norm/action_output` |
+| `interface_adapter_action` | 再加视觉 adapter |
+| `interface_heads` | 再加 future-feature 分支与 `task_projection` |
+| `interface_all` | 所有 Roll-JEPA 参数 |
+
+建议先用蒸馏权重跑 `interface_action` 或 `interface_heads`，并用小学习率。每一步
+只对动作和 future-feature 监督，Qwen 不在优化器里。
+
+## 异步接入
+
+实际控制循环中的用法：
+
+```python
+from experiments.qwen35_fusion.async_runtime import (
+    AsyncSemanticConditioner, ChunkedActionExecutor,
+)
+
+slow = AsyncSemanticConditioner(generator.generate_condition, fallback=initial_condition)
+slow.submit("pick up the milk and place it in the basket")
+
+executor = ChunkedActionExecutor(plan_fn=fast_plan, commit_horizon=1)
+while not done:
+    snapshot = slow.snapshot()          # 永不阻塞
+    action = executor.act(observation, snapshot)
+    obs, done = env.step(action)
+```
+
+`fast_plan(observation, condition)` 应该：
+1. 用条件接口得到 384 维 task embedding；
+2. 调用 `model.predict_action(..., task_embedding=embedding)`；
+3. 返回反归一化后的动作块（或按 `action_execution_horizon` 截断后的块）。
+
+若还没有首个有效条件，`snapshot()` 会返回构造时传入的 `fallback` 版本 0；
+如果没有 fallback，则应由调用方等待首个结果后再开始动作。
+
+## 已知限制与下一步
+
+1. **没有闭环成功率**：本 WSL 没有转换后的 LIBERO 示范，也没有装 LIBERO 仿真环境，
+   所以未进行动作头微调和 `libero_spatial/goal/object/10` 评测。下一步是在有数据的
+   环境运行上节的 `finetune`，再用现有 `eval_roll_jepa.py` 的评测协议接入快路径。
+2. **蒸馏是 40 个已见任务的拟合**：余弦 1.0 只说明接口能重建旧任务行；新任务需要
+   新标签和重新蒸馏/微调，新物体短语还需重建对象词表。
+3. **慢路径延迟**：当前用参考 PyTorch kernel，Qwen 单次约 2–3 秒，未达到 1–5 Hz。
+   需要安装 `causal-conv1d` / `flash-linear-attention`、评估 4-bit 量化或用更短提示词；
+   异步架构只能隐藏延迟，不能消除语义陈旧窗口。
+4. **标签仍需人工抽检**：规则对齐修掉了已知的 `in/on`、`close it` 和多余/缺失
+   `pick`，但 2B 模型对复杂多物体指令仍可能给出粗粒度计划；正式训练前应按任务
+   审核标签文件。
+5. **线程而非独立进程**：当前异步服务是单进程工作线程，GPU 上仍会与快路径争用；
+   部署时建议把 Qwen 放到独立进程/服务，并用版本号与超时做同样的 latest-wins。
