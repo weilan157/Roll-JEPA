@@ -12,7 +12,7 @@ from omegaconf import OmegaConf
 
 from models.losses import action_regression_loss, feature_regression_loss
 
-from .interface import StructuredConditionEncoder
+from .interface import StructuredConditionEncoder, create_condition_encoder
 from .schema import SCHEMA_VERSION, StructuredCondition
 
 
@@ -316,7 +316,7 @@ def load_interface_checkpoint(
             f"Interface schema {payload.get('schema_version')!r} does not match "
             f"{SCHEMA_VERSION!r}"
         )
-    encoder = StructuredConditionEncoder(**payload["interface_config"])
+    encoder = create_condition_encoder(payload["interface_config"])
     missing, unexpected = encoder.load_state_dict(
         payload["interface_state_dict"], strict=True
     )
@@ -365,7 +365,7 @@ def load_fusion_checkpoint(
             f"Base model mismatch: missing={missing[:5]} unexpected={unexpected[:5]}"
         )
     model.to(device=map_location, dtype=torch.float32).eval()
-    encoder = StructuredConditionEncoder(**payload["interface_config"])
+    encoder = create_condition_encoder(payload["interface_config"])
     missing, unexpected = encoder.load_state_dict(payload["interface_state_dict"], strict=True)
     if missing or unexpected:
         raise RuntimeError(

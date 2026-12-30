@@ -3,7 +3,11 @@ from pathlib import Path
 import pytest
 import torch
 
-from ..interface import StructuredConditionEncoder, build_object_vocab
+from ..interface import (
+    AdditiveConditionEncoder,
+    StructuredConditionEncoder,
+    build_object_vocab,
+)
 from ..model_io import load_base_model
 from ..training import (
     distill_interface,
@@ -125,6 +129,30 @@ def test_full_fusion_checkpoint_roundtrip(tmp_path):
     assert loaded_config.model.vision_encoder.pretrained is False
     for key, value in model.state_dict().items():
         torch.testing.assert_close(loaded_model.state_dict()[key], value)
+    with torch.no_grad():
+        torch.testing.assert_close(
+            loaded_encoder.forward_conditions(conditions),
+            encoder.forward_conditions(conditions),
+        )
+
+
+def test_additive_fusion_checkpoint_roundtrip(tmp_path):
+    config, model = make_tiny_model(tmp_path)
+    conditions = sample_conditions()
+    labels = {name: conditions[i] for i, name in enumerate(model.task_names)}
+    encoder = AdditiveConditionEncoder(
+        16, object_vocab=build_object_vocab(conditions), max_steps=4,
+        field_dim=8, field_dropout=0.1,
+    ).eval()
+    path = save_fusion_checkpoint(
+        tmp_path / "additive_fusion.pt", model, encoder, config,
+        task_names=list(model.task_names), labels=labels,
+        base_checkpoint_sha256="test", metadata={"encoder": "additive"},
+    )
+    _, _, loaded_encoder, loaded_labels, payload = load_fusion_checkpoint(path)
+    assert isinstance(loaded_encoder, AdditiveConditionEncoder)
+    assert payload["metadata"] == {"encoder": "additive"}
+    assert loaded_labels == labels
     with torch.no_grad():
         torch.testing.assert_close(
             loaded_encoder.forward_conditions(conditions),

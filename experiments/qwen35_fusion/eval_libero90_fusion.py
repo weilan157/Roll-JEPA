@@ -94,8 +94,14 @@ def main() -> None:
     parser.add_argument("--config", default=None,
                         help="base config for zero-shot base+interface mode")
     parser.add_argument("--norm_stats_path", default=None)
+    parser.add_argument(
+        "--suite", default="libero_90",
+        choices=["libero_90", "libero_goal", "libero_spatial",
+                 "libero_object", "libero_10"],
+        help="LIBERO suite containing --task_names",
+    )
     parser.add_argument("--task_names", nargs="+", required=True,
-                        help="exact LIBERO-90 task names (not scene-prefixed variants)")
+                        help="exact task names from --suite (without _demo suffix)")
     parser.add_argument("--num_trials", type=int, default=5)
     parser.add_argument("--seed", type=int, default=8)
     parser.add_argument("--max_steps", type=int, default=500)
@@ -114,13 +120,13 @@ def main() -> None:
     )
     started = datetime.now(timezone.utc)
     config, model, policy, labels, source_kind = _load_policy(args, device)
-    suite = get_task_suite("libero_90")
+    suite = get_task_suite(args.suite)
     suite_tasks = {
         suite.get_task(index).name: index for index in range(suite.n_tasks)
     }
     for name in args.task_names:
         if name not in suite_tasks:
-            raise SystemExit(f"Task not in libero_90: {name}")
+            raise SystemExit(f"Task not in {args.suite}: {name}")
         if name not in labels:
             raise SystemExit(f"No structured condition label for task: {name}")
     if len(set(args.task_names)) != len(args.task_names):
@@ -262,7 +268,7 @@ def main() -> None:
     total_successes = sum(record["success"] for record in records)
     total_episodes = len(records)
     summary = {
-        "suite": "libero_90",
+        "suite": args.suite,
         "mode": source_kind,
         "checkpoint": str(args.checkpoint),
         "interface": str(args.interface) if args.interface else None,
@@ -301,7 +307,7 @@ def main() -> None:
         json.dumps(run_meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
-        f"DONE libero_90 {source_kind}: {int(total_successes)}/{total_episodes} = "
+        f"DONE {args.suite} {source_kind}: {int(total_successes)}/{total_episodes} = "
         f"{total_successes / max(total_episodes, 1) * 100:.2f}% "
         f"(complete={summary['complete']})",
         flush=True,

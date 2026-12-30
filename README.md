@@ -48,8 +48,11 @@ head remains the fast policy. No end-to-end gradient passes through the LLM.
 See the [experiment guide](experiments/qwen35_fusion/README.md) for the
 architecture, commands, measured latency, and current limitations. On five
 unseen LIBERO-90 tasks, the branch reaches **1/10 zero-shot** and **44/50 after
-five-demonstration adaptation per task**; the semantic checklist passes **13/16
-coarse** and **11/16 strict**. See the [LIBERO-90 report](experiments/qwen35_fusion/LIBERO90_EVAL.md).
+five-demonstration adaptation per task**; after a deterministic parser guardrail,
+the semantic checklist reaches **14/16 coarse** and **12/16 strict**. See the
+[LIBERO-90 report](experiments/qwen35_fusion/LIBERO90_EVAL.md). A subsequent
+π1-inspired zero-shot study did not reliably improve the 1/10 result; see the
+[π1 zero-shot report](experiments/qwen35_fusion/ZERO_SHOT_PI1.md).
 
 <details>
 <summary><b>View the detailed results poster</b></summary>

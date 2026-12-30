@@ -13,8 +13,10 @@
 > 条件接口蒸馏、真实策略的前向烟测、异步逻辑单测，以及独立 LIBERO-90 未见任务上的
 > 语义理解与闭环动作测试。LIBERO-90 的完整协议、逐任务结果和限制见
 > [LIBERO90_EVAL.md](LIBERO90_EVAL.md)：零样本动作泛化很弱（1/10），每任务 5 条
-> 示范适配后为 44/50；语义标注 90/90 可解析，但 16 条人工检查中粗语义 13/16、
-> 严格 11/16。完整 90 任务闭环评测尚未运行。
+> 示范适配后为 44/50；语义标注 90/90 可解析，16 条人工检查中粗语义 13/16、
+> 严格 11/16。完整 90 任务闭环评测尚未运行。后续 π1 启发的零样本优化实验见
+> [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md)：没有获得可靠的零样本动作提升（修正标签后
+> 各学得变体都是 1/10），但标签规则修正把语义检查提升到粗语义 14/16、严格 12/16。
 
 ## 架构
 
@@ -130,9 +132,11 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [train_qwen_fusion.py](train_qwen_fusion.py) | 蒸馏或动作监督微调 CLI |
 | [evaluate_generalization.py](evaluate_generalization.py) | 留一任务泛化探测（零样本条件接口） |
 | [LIBERO90_EVAL.md](LIBERO90_EVAL.md) | LIBERO-90 语义理解与动作泛化评测报告 |
+| [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md) | π1 启发的零样本条件/动作实验与结论 |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
 | [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
+| [render_libero_suite_subset.py](render_libero_suite_subset.py) | 为动作原生训练渲染 40 任务小子集 |
 | [smoke_test.py](smoke_test.py) | 真实 Qwen + 真实权重端到端烟测 |
 | [roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) | epoch-45 策略的本地可加载配置 |
 | [tests/](tests/) | 固定种子 CPU 单测（含真实 checkpoint 加载） |
@@ -355,3 +359,7 @@ while not done:
    仍可能在标签不精确时成功，因此不能把动作成功率当作语义理解正确的证据。
 5. **线程而非独立进程**：当前异步服务是单进程工作线程，GPU 上仍会与快路径争用；
    部署时建议把 Qwen 放到独立进程/服务，并用版本号与超时做同样的 latest-wins。
+6. **π1 启发的零样本实验没有带来可靠提升**：动作原生多任务训练、分解式字段编码器
+   和字段 dropout 在 5 个未见任务的 10-episode 筛查中仍为 1/10；相同语义条件的
+   训练任务原型也能 0/2 失败。细节、失败诊断和扩大规模的具体路线见
+   [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md)。

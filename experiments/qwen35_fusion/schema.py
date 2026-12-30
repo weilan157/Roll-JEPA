@@ -313,6 +313,9 @@ def align_condition_to_instruction(
     - A missing pick before a place/stack step is inserted when the instruction
       uses "put" and the step budget allows it (for example "turn on ... and put
       the pot on it").
+    - If the instruction never mentions opening and the model emits an
+      ``open(X)`` immediately followed by ``close(X)``, the spurious ``open`` is
+      dropped. Closing a drawer/microwave does not require opening it first.
     """
     text = " ".join(str(instruction).strip().lower().split())
     steps = list(condition.steps)
@@ -365,6 +368,18 @@ def align_condition_to_instruction(
             with_picks.append(step)
         if len(with_picks) <= max_steps:
             steps = with_picks
+    if not re.search(r"\bopen(?:s|ing|ed)?\b", text):
+        without_spurious_open = []
+        for index, step in enumerate(steps):
+            if (
+                step.skill == "open"
+                and index + 1 < len(steps)
+                and steps[index + 1].skill == "close"
+                and steps[index + 1].source == step.source
+            ):
+                continue
+            without_spurious_open.append(step)
+        steps = without_spurious_open
     return StructuredCondition(tuple(steps))
 
 

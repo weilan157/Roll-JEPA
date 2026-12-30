@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 import time
 from pathlib import Path
@@ -23,6 +24,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from dataloader.libero_dataset import collate_fn, create_jepa_dataset  # noqa: E402
 from experiments.qwen35_fusion.interface import (  # noqa: E402
+    AdditiveConditionEncoder,
     StructuredConditionEncoder,
     build_object_vocab,
     expand_object_vocab,
@@ -45,9 +47,37 @@ from experiments.qwen35_fusion.training import (  # noqa: E402
 from utils.training import create_lr_scheduler, set_seed  # noqa: E402
 
 
-def _make_encoder(args, model, conditions) -> StructuredConditionEncoder:
+def _make_encoder(args, model, conditions):
+    if args.encoder_type == "additive":
+        if args.interface:
+            encoder, _ = load_interface_checkpoint(args.interface, map_location="cpu")
+            if getattr(encoder, "encoder_type", "mlp") != "additive":
+                raise SystemExit("--interface must contain an additive encoder")
+        else:
+            encoder = AdditiveConditionEncoder(
+                model.embed_dim,
+                object_vocab=build_object_vocab(conditions),
+                max_steps=args.max_steps,
+                dropout=args.dropout,
+                field_dropout=args.field_dropout,
+            )
+        if encoder.embed_dim != model.embed_dim:
+            raise SystemExit(
+                f"Interface embed_dim={encoder.embed_dim} does not match "
+                f"Roll-JEPA embed_dim={model.embed_dim}"
+            )
+        expanded = expand_object_vocab(encoder, conditions)
+        added = len(expanded.object_vocab) - len(encoder.object_vocab)
+        if added:
+            print(
+                f"expanded additive interface object vocabulary by {added} phrase(s)",
+                flush=True,
+            )
+        return expanded
     if args.interface:
         encoder, _ = load_interface_checkpoint(args.interface, map_location="cpu")
+        if getattr(encoder, "encoder_type", "mlp") != "mlp":
+            raise SystemExit("--interface must contain an mlp encoder for --encoder_type mlp")
         if encoder.embed_dim != model.embed_dim:
             raise SystemExit(
                 f"Interface embed_dim={encoder.embed_dim} does not match "
@@ -66,6 +96,7 @@ def _make_encoder(args, model, conditions) -> StructuredConditionEncoder:
         model.embed_dim,
         object_vocab=build_object_vocab(conditions),
         max_steps=args.max_steps,
+        dropout=args.dropout,
     )
 
 
@@ -147,26 +178,60 @@ def _run_finetune(args, config, model, checkpoint) -> None:
         persistent_workers=num_workers > 0,
         prefetch_factor=config.system.get("prefetch_factor", 4) if num_workers > 0 else None,
     )
-    optimizer = torch.optim.AdamW(
-        parameters,
-        lr=args.lr,
-        betas=tuple(config.training.get("betas", (0.9, 0.99))),
-        weight_decay=config.training.get("weight_decay", 0.01),
-        fused=device.type == "cuda",
-    )
     batches_per_epoch = len(loader)
     if args.max_batches > 0:
         batches_per_epoch = min(batches_per_epoch, args.max_batches)
     total_steps = max(1, args.epochs * batches_per_epoch)
     warmup_steps = min(int(config.training.get("warmup_steps", 0)), total_steps)
-    scheduler = create_lr_scheduler(optimizer, warmup_steps, total_steps, lr_min=args.lr * 0.4)
+    interface_lr = args.interface_lr if args.interface_lr is not None else args.lr
+    betas = tuple(config.training.get("betas", (0.9, 0.99)))
+    weight_decay = config.training.get("weight_decay", 0.01)
+    if args.interface_lr is not None and args.interface_lr != args.lr:
+        interface_ids = {id(parameter) for parameter in encoder.parameters()}
+        interface_parameters = [
+            parameter for parameter in parameters if id(parameter) in interface_ids
+        ]
+        base_parameters = [
+            parameter for parameter in parameters if id(parameter) not in interface_ids
+        ]
+        groups = []
+        if interface_parameters:
+            groups.append({
+                "params": interface_parameters, "lr": interface_lr,
+                "group_name": "interface",
+            })
+        if base_parameters:
+            groups.append({
+                "params": base_parameters, "lr": args.lr, "group_name": "base",
+            })
+        optimizer = torch.optim.AdamW(
+            groups, betas=betas, weight_decay=weight_decay,
+            fused=device.type == "cuda",
+        )
+        # Keep separate peak LRs but apply one cosine factor to both groups.
+        scheduler = torch.optim.lr_scheduler.LambdaLR(
+            optimizer,
+            lr_lambda=lambda step: 0.4 + 0.6 * 0.5 * (
+                1.0 + math.cos(math.pi * min(1.0, step / max(1, total_steps)))
+            ),
+        )
+    else:
+        optimizer = torch.optim.AdamW(
+            parameters, lr=args.lr, betas=betas, weight_decay=weight_decay,
+            fused=device.type == "cuda",
+        )
+        scheduler = create_lr_scheduler(
+            optimizer, warmup_steps, total_steps, lr_min=args.lr * 0.4
+        )
     use_bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
     output = Path(args.output or PROJECT_ROOT / "checkpoints/llm_qwen35_fusion/fusion_checkpoint.pt")
     base_sha = file_sha256(args.base_checkpoint)
     print(
         f"finetune: tasks={len(task_names)} samples={len(dataset)} demos={len(dataset.episodes)} "
-        f"mode={args.trainable} trainable_params={sum(p.numel() for p in parameters)} "
-        f"batch={batch_size} epochs={args.epochs} lr={args.lr} device={device}",
+        f"mode={args.trainable} encoder={getattr(encoder, 'encoder_type', 'unknown')} "
+        f"trainable_params={sum(p.numel() for p in parameters)} "
+        f"batch={batch_size} epochs={args.epochs} lr={args.lr} "
+        f"interface_lr={interface_lr} device={device}",
         flush=True,
     )
 
@@ -223,6 +288,11 @@ def _run_finetune(args, config, model, checkpoint) -> None:
         "label_sha256": file_sha256(args.labels),
         "epochs": args.epochs,
         "global_step": global_step,
+        "encoder_type": getattr(encoder, "encoder_type", "unknown"),
+        "lr": args.lr,
+        "interface_lr": interface_lr,
+        "dropout": getattr(encoder, "dropout", None),
+        "field_dropout": getattr(encoder, "field_dropout", None),
         "qwen_in_training_graph": False,
     }
     save_fusion_checkpoint(
@@ -253,6 +323,13 @@ def main() -> None:
     parser.add_argument("--output", default=None)
     parser.add_argument("--interface", default=None,
                         help="Optional interface checkpoint for initialization/resume")
+    parser.add_argument("--encoder_type", choices=["mlp", "additive"], default="mlp",
+                        help="mlp: distilled whole-condition encoder; additive: π1-inspired "
+                             "factorized encoder for action-native training")
+    parser.add_argument("--dropout", type=float, default=0.0,
+                        help="Encoder internal dropout for a freshly built encoder")
+    parser.add_argument("--field_dropout", type=float, default=0.0,
+                        help="Additive encoder field dropout during action-native training")
     parser.add_argument("--max_steps", type=int, default=4)
     parser.add_argument("--steps", type=int, default=1200, help="Distillation steps")
     parser.add_argument("--epochs", type=int, default=3, help="Fine-tuning epochs")
@@ -261,6 +338,9 @@ def main() -> None:
     parser.add_argument("--max_batches", type=int, default=0)
     parser.add_argument("--lr", type=float, default=None,
                         help="Default: 1e-3 for distill, 2e-5 for finetune")
+    parser.add_argument("--interface_lr", type=float, default=None,
+                        help="Optional separate LR for the condition encoder; base "
+                             "modules keep --lr")
     parser.add_argument("--weight_decay", type=float, default=0.01)
     parser.add_argument("--feature_loss_weight", type=float, default=1.0)
     parser.add_argument("--trainable", choices=list(TRAINABLE_GROUPS), default="interface_action")

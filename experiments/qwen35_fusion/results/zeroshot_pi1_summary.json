@@ -1,0 +1,230 @@
+{
+  "experiment": "pi1-inspired zero-shot generalization attempts on LIBERO-90 subset",
+  "date": "2026-12-30",
+  "protocol": {
+    "test_tasks": 5,
+    "trials_per_task": 2,
+    "max_steps": 300,
+    "seed": 8,
+    "execution_horizon": 9,
+    "warmup_steps": 10,
+    "training_tasks": 40,
+    "demos_per_training_task": 3,
+    "training_frames": 20596,
+    "renderer": "OSMesa"
+  },
+  "semantic_understanding": {
+    "v1": {
+      "labels_valid": 90,
+      "labels_total": 90,
+      "checklist_tasks": 16,
+      "coarse_passed": 13,
+      "strict_passed": 11
+    },
+    "v2": {
+      "labels_valid": 90,
+      "labels_total": 90,
+      "checklist_tasks": 16,
+      "coarse_passed": 14,
+      "strict_passed": 12
+    }
+  },
+  "zero_shot_closed_loop": [
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 0
+      },
+      "interface": "baseline_mlp_distill",
+      "labels": "v1",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 0
+      },
+      "interface": "baseline_mlp_distill",
+      "labels": "v2",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 1,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 0
+      },
+      "interface": "additive_distill",
+      "labels": "v1",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 2,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 2,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 0
+      },
+      "interface": "action_native_mlp",
+      "labels": "v1",
+      "wilson_95_ci": [
+        0.0567,
+        0.5098
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 1,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 0
+      },
+      "interface": "action_native_mlp",
+      "labels": "v2",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 1
+      },
+      "interface": "action_native_additive",
+      "labels": "v1",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 1
+      },
+      "interface": "action_native_additive",
+      "labels": "v2",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 1
+      },
+      "interface": "action_native_additive_fd",
+      "labels": "v1",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    },
+    {
+      "successes": 1,
+      "episodes": 10,
+      "per_task": {
+        "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 0,
+        "KITCHEN_SCENE3_turn_on_the_stove": 0,
+        "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 0,
+        "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 1
+      },
+      "interface": "action_native_additive_fd",
+      "labels": "v2",
+      "wilson_95_ci": [
+        0.0179,
+        0.4042
+      ]
+    }
+  ],
+  "prototype_routing_diagnostic": {
+    "mapping": {
+      "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": 31,
+      "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": 31,
+      "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": 1,
+      "KITCHEN_SCENE3_turn_on_the_stove": 9,
+      "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": 38
+    },
+    "per_task_successes": {
+      "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": "0/2",
+      "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet": "0/2",
+      "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet": "0/2",
+      "KITCHEN_SCENE3_turn_on_the_stove": "0/2",
+      "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": "2/2"
+    },
+    "total": "2/10",
+    "note": "base checkpoint + nearest action-native task prototype per condition; matcher = IDF-weighted field-token cosine; results collected with eval_one_task.py fixed_task_id probes."
+  },
+  "in_distribution_check": {
+    "policy": "action_native_mlp",
+    "suite": "libero_goal",
+    "task": "turn_on_the_stove",
+    "successes": 2,
+    "episodes": 2,
+    "note": "base checkpoint itself and action-native MLP both solve a training task, so zero-shot failures are not due to destroying in-distribution control."
+  },
+  "loo_embedding_generalization": {
+    "mlp": {
+      "embedding_cosine_mean": -0.008,
+      "task_feature_cosine_mean": 0.2001,
+      "top1_retrieval": 0.0,
+      "top5_retrieval": 0.225,
+      "mean_reciprocal_rank": 0.1276
+    },
+    "additive": {
+      "embedding_cosine_mean": -0.0009,
+      "task_feature_cosine_mean": 0.0948,
+      "top1_retrieval": 0.0,
+      "top5_retrieval": 0.175,
+      "mean_reciprocal_rank": 0.1171
+    }
+  },
+  "conclusion": "No reliable zero-shot action improvement at this scale; fixed-label semantic parsing improved from 13/16 to 14/16 coarse and 11/16 to 12/16 strict. Even an exact condition match (turn_on_stove -> training task 9 embedding) fails zero-shot 0/2 on the unseen scene while in-distribution is 2/2, so the binding constraint is base-policy cross-scene generalization."
+}

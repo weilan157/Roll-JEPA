@@ -1,7 +1,13 @@
 import torch
 import pytest
 
-from ..interface import StructuredConditionEncoder, build_object_vocab, expand_object_vocab
+from ..interface import (
+    AdditiveConditionEncoder,
+    StructuredConditionEncoder,
+    build_object_vocab,
+    create_condition_encoder,
+    expand_object_vocab,
+)
 from ..schema import SemanticStep, StructuredCondition, STEP_FIELDS
 from ..training import load_interface_checkpoint, save_interface_checkpoint
 from .helpers import sample_conditions
@@ -132,3 +138,61 @@ def test_expand_object_vocab_preserves_old_rows_and_initializes_new_from_unk():
                 rtol=0,
                 atol=0,
             )
+
+
+def test_additive_encoder_shapes_factory_and_field_dropout():
+    conditions = sample_conditions()
+    torch.manual_seed(0)
+    encoder = AdditiveConditionEncoder(
+        16, object_vocab=build_object_vocab(conditions), max_steps=4,
+        field_dim=8, field_dropout=0.25,
+    ).eval()
+    batch = encoder.vectorize_conditions(conditions)
+    outputs = encoder(batch["field_ids"], batch["speed_features"], batch["step_mask"])
+    assert outputs.shape == (3, 16) and torch.isfinite(outputs).all()
+    # Eval mode is deterministic even with field dropout configured.
+    torch.testing.assert_close(
+        encoder.forward_conditions(conditions), encoder.forward_conditions(conditions)
+    )
+    # Training mode actually applies field dropout.
+    encoder.train()
+    torch.manual_seed(1)
+    train_a = encoder.forward_conditions(conditions)
+    torch.manual_seed(1)
+    train_b = encoder.forward_conditions(conditions)
+    torch.testing.assert_close(train_a, train_b)
+    torch.manual_seed(2)
+    assert not torch.allclose(train_a, encoder.forward_conditions(conditions))
+
+    rebuilt = create_condition_encoder(encoder.config_dict())
+    assert isinstance(rebuilt, AdditiveConditionEncoder)
+    assert rebuilt.config_dict() == encoder.config_dict()
+    rebuilt.load_state_dict(encoder.state_dict())
+    rebuilt.eval()
+    torch.testing.assert_close(rebuilt.forward_conditions(conditions), outputs)
+
+
+def test_additive_encoder_expands_vocab_with_old_predictions_preserved():
+    conditions = sample_conditions()
+    encoder = AdditiveConditionEncoder(
+        16, object_vocab=build_object_vocab(conditions), max_steps=4, field_dim=8
+    ).eval()
+    with torch.no_grad():
+        for parameter in encoder.parameters():
+            parameter.add_(0.02)
+    new_condition = StructuredCondition((
+        SemanticStep(skill="pick", source="green cube", gripper="close"),
+    ))
+    old_before = encoder.forward_conditions(conditions)
+    unknown_before = encoder.forward_conditions([new_condition])
+    expanded = expand_object_vocab(encoder, [*conditions, new_condition])
+    assert isinstance(expanded, AdditiveConditionEncoder)
+    torch.testing.assert_close(expanded.forward_conditions(conditions), old_before)
+    torch.testing.assert_close(
+        expanded.forward_conditions([new_condition]), unknown_before
+    )
+
+
+def test_encoder_factory_rejects_unknown_type():
+    with pytest.raises(ValueError, match="Unknown encoder_type"):
+        create_condition_encoder({"encoder_type": "diffusion", "embed_dim": 16})

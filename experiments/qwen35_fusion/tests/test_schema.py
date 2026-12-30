@@ -147,6 +147,22 @@ def test_instruction_guardrails_remove_spurious_pick_and_add_missing_pick():
     assert put.steps[1].source == "moka pot" and put.steps[1].gripper == "close"
 
 
+def test_guardrail_drops_open_when_instruction_only_asks_to_close():
+    raw = json.dumps({"steps": [
+        {"skill": "open", "source": "top drawer of the cabinet", "gripper": "none"},
+        {"skill": "close", "source": "top drawer of the cabinet", "gripper": "none"},
+    ]})
+    closed = parse_condition_output(
+        raw, instruction="close the top drawer of the cabinet"
+    )
+    assert [step.skill for step in closed.steps] == ["close"]
+    # An explicit open request must keep both steps.
+    both = parse_condition_output(
+        raw, instruction="open the top drawer of the cabinet and close it"
+    )
+    assert [step.skill for step in both.steps] == ["open", "close"]
+
+
 @pytest.mark.parametrize(
     ("name", "expected"),
     [

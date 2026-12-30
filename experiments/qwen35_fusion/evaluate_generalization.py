@@ -24,8 +24,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from experiments.qwen35_fusion.interface import (  # noqa: E402
-    StructuredConditionEncoder,
     build_object_vocab,
+    create_condition_encoder,
 )
 from experiments.qwen35_fusion.labels import load_condition_labels  # noqa: E402
 from experiments.qwen35_fusion.model_io import load_base_model  # noqa: E402
@@ -94,6 +94,10 @@ def main() -> None:
         "--vocab_mode", choices=["inductive", "gold"], default="inductive",
         help="inductive excludes held-out phrases; gold includes all 40 labels",
     )
+    parser.add_argument(
+        "--encoder_type", choices=["mlp", "additive"], default="mlp",
+        help="Condition encoder architecture to probe",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--device", default=None)
     parser.add_argument(
@@ -142,10 +146,13 @@ def main() -> None:
         torch.manual_seed(args.seed + fold)
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(args.seed + fold)
-        encoder = StructuredConditionEncoder(
-            model.embed_dim,
-            object_vocab=build_object_vocab(vocab_conditions),
-            max_steps=4,
+        encoder = create_condition_encoder(
+            {
+                "encoder_type": args.encoder_type,
+                "embed_dim": model.embed_dim,
+                "object_vocab": build_object_vocab(vocab_conditions),
+                "max_steps": 4,
+            }
         )
         train_metrics = distill_interface(
             model,
@@ -209,11 +216,13 @@ def main() -> None:
     payload = {
         "setting": (
             f"leave-one-task-out, 39 train / 1 test, {args.vocab_mode} object "
-            f"vocabulary, {args.steps} distill steps, {len(records)} tasks"
+            f"vocabulary, {args.encoder_type} encoder, {args.steps} distill steps, "
+            f"{len(records)} tasks"
         ),
         "base_checkpoint": str(args.base_checkpoint),
         "labels": str(args.labels),
         "vocab_mode": args.vocab_mode,
+        "encoder_type": args.encoder_type,
         "seed": args.seed,
         "steps": args.steps,
         "elapsed_seconds": time.perf_counter() - started,
