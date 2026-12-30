@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy",
+  "task_index": 85,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_25t_heads__STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "b4404cee958d80f5d69c7057b725c91e0ecc401677cc05db4013673a4aa7f579",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T11:26:42",
+  "total_successes": 6,
+  "total_episodes": 10
+}

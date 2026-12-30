@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+  "task_index": 68,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_25t_heads__LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "2c049b7e0a6aabfeec38eb49b7e88642c0c627cedfd86f4c49caba4119f58f71",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T11:16:56",
+  "total_successes": 9,
+  "total_episodes": 10
+}

@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket",
+  "task_index": 54,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_25t_heads__LIVING_ROOM_SCENE2_pick_up_the_tomato_sauce_and_put_it_in_the_basket__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "616ed34a2aff904b5fb9e1d9419762b0e1d1282095d3362fddc3456905745ccc",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T11:06:54",
+  "total_successes": 8,
+  "total_episodes": 10
+}
