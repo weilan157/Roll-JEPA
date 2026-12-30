@@ -1,0 +1,184 @@
+{
+  "features": [
+    {
+      "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+      "frames": 40,
+      "backbone_feat_cos_base_vs_adapter": 1.0,
+      "adapter_feat_cos_base_vs_adapter": 0.9961463212966919,
+      "backbone_feat_norm_base": 19.43773651123047,
+      "backbone_feat_norm_adapter": 19.43773651123047,
+      "adapter_feat_norm_base": 3.0078582763671875,
+      "adapter_feat_norm_adapter": 3.038140296936035,
+      "adapter_feat_shift_l2": 0.2659192979335785
+    },
+    {
+      "task": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "frames": 40,
+      "backbone_feat_cos_base_vs_adapter": 1.0,
+      "adapter_feat_cos_base_vs_adapter": 0.9967454671859741,
+      "backbone_feat_norm_base": 19.3344783782959,
+      "backbone_feat_norm_adapter": 19.3344783782959,
+      "adapter_feat_norm_base": 3.0065083503723145,
+      "adapter_feat_norm_adapter": 3.035085916519165,
+      "adapter_feat_shift_l2": 0.24478264153003693
+    },
+    {
+      "task": "KITCHEN_SCENE3_turn_on_the_stove",
+      "frames": 40,
+      "backbone_feat_cos_base_vs_adapter": 1.0,
+      "adapter_feat_cos_base_vs_adapter": 0.9947371482849121,
+      "backbone_feat_norm_base": 17.79789924621582,
+      "backbone_feat_norm_adapter": 17.79789924621582,
+      "adapter_feat_norm_base": 3.016409158706665,
+      "adapter_feat_norm_adapter": 3.0620741844177246,
+      "adapter_feat_shift_l2": 0.311082661151886
+    },
+    {
+      "task": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "frames": 40,
+      "backbone_feat_cos_base_vs_adapter": 1.0,
+      "adapter_feat_cos_base_vs_adapter": 0.9934860467910767,
+      "backbone_feat_norm_base": 18.515392303466797,
+      "backbone_feat_norm_adapter": 18.515392303466797,
+      "adapter_feat_norm_base": 3.0116190910339355,
+      "adapter_feat_norm_adapter": 3.0359292030334473,
+      "adapter_feat_shift_l2": 0.33938950300216675
+    },
+    {
+      "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+      "frames": 40,
+      "backbone_feat_cos_base_vs_adapter": 1.0,
+      "adapter_feat_cos_base_vs_adapter": 0.9967869520187378,
+      "backbone_feat_norm_base": 16.485742568969727,
+      "backbone_feat_norm_adapter": 16.485742568969727,
+      "adapter_feat_norm_base": 3.0106277465820312,
+      "adapter_feat_norm_adapter": 3.0170176029205322,
+      "adapter_feat_shift_l2": 0.24007637798786163
+    }
+  ],
+  "adapter_weight_delta": {
+    "KS10": {
+      "delta_l2": 0.8554924123233583,
+      "base_l2": 115.05505461312724,
+      "relative": 0.00743550481289112,
+      "numel": 5522560
+    },
+    "KS2": {
+      "delta_l2": 0.7142262018203749,
+      "base_l2": 115.05505461312724,
+      "relative": 0.006207690780921893,
+      "numel": 5522560
+    },
+    "KS3": {
+      "delta_l2": 0.8818605379199392,
+      "base_l2": 115.05505461312724,
+      "relative": 0.007664683145692263,
+      "numel": 5522560
+    },
+    "KS5": {
+      "delta_l2": 0.8399402007761193,
+      "base_l2": 115.05505461312724,
+      "relative": 0.0073003329023693855,
+      "numel": 5522560
+    },
+    "LR6": {
+      "delta_l2": 0.935764260063746,
+      "base_l2": 115.05505461312724,
+      "relative": 0.008133186874842262,
+      "numel": 5522560
+    }
+  },
+  "action_trajectories": {
+    "KS10": {
+      "base": {
+        "success": false,
+        "steps": 500,
+        "n_chunks": 56
+      },
+      "adapter": {
+        "success": true,
+        "steps": 52,
+        "n_chunks": 6
+      },
+      "action_l1_mean": 0.15358465259055515,
+      "gripper_agreement": 1.0,
+      "first_10_step_action_l1": 0.12629470229148865,
+      "task": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet"
+    },
+    "KS2": {
+      "base": {
+        "success": false,
+        "steps": 500,
+        "n_chunks": 56
+      },
+      "adapter": {
+        "success": true,
+        "steps": 55,
+        "n_chunks": 7
+      },
+      "action_l1_mean": 0.1395448808159147,
+      "gripper_agreement": 0.9454545454545454,
+      "first_10_step_action_l1": 0.06659245022705623,
+      "task": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet"
+    },
+    "KS3": {
+      "base": {
+        "success": false,
+        "steps": 500,
+        "n_chunks": 56
+      },
+      "adapter": {
+        "success": true,
+        "steps": 78,
+        "n_chunks": 9
+      },
+      "action_l1_mean": 0.09195181511806481,
+      "gripper_agreement": 0.9871794871794872,
+      "first_10_step_action_l1": 0.07984976938792637,
+      "task": "KITCHEN_SCENE3_turn_on_the_stove"
+    },
+    "KS5": {
+      "base": {
+        "success": true,
+        "steps": 93,
+        "n_chunks": 11
+      },
+      "adapter": {
+        "success": true,
+        "steps": 60,
+        "n_chunks": 7
+      },
+      "action_l1_mean": 0.1428867386565322,
+      "gripper_agreement": 0.9,
+      "first_10_step_action_l1": 0.06994234876973289,
+      "task": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet"
+    },
+    "LR6": {
+      "base": {
+        "success": false,
+        "steps": 500,
+        "n_chunks": 56
+      },
+      "adapter": {
+        "success": true,
+        "steps": 73,
+        "n_chunks": 9
+      },
+      "action_l1_mean": 0.1983495162191223,
+      "gripper_agreement": 0.8904109589041096,
+      "first_10_step_action_l1": 0.09119983741215297,
+      "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    }
+  },
+  "failure_episodes": {
+    "fail_KS5_base_ep0": true,
+    "fail_adapter_KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_ep0": false,
+    "fail_adapter_KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet_ep2": false,
+    "fail_adapter_LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket_ep2": false,
+    "fail_adapter_STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy_ep0": false,
+    "fail_frozen_KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_ep0": false,
+    "fail_frozen_KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet_ep2": false,
+    "fail_frozen_LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket_ep2": false,
+    "fail_frozen_STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy_ep0": false
+  }
+}

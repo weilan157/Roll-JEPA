@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+  "task_index": 0,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_only_adapter__KS10__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "0dc001b328881639557c2a85e9ef7399d09dadd6f04fbea39d0b645efa8f0e94",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T15:55:04",
+  "total_successes": 10,
+  "total_episodes": 10
+}

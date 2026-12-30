@@ -1,0 +1,11 @@
+{
+  "task": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+  "frames": 40,
+  "backbone_feat_cos_base_vs_adapter": 1.0,
+  "adapter_feat_cos_base_vs_adapter": 0.9967454671859741,
+  "backbone_feat_norm_base": 19.3344783782959,
+  "backbone_feat_norm_adapter": 19.3344783782959,
+  "adapter_feat_norm_base": 3.0065083503723145,
+  "adapter_feat_norm_adapter": 3.035085916519165,
+  "adapter_feat_shift_l2": 0.24478264153003693
+}

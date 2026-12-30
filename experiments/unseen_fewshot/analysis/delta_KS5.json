@@ -1,0 +1,74 @@
+{
+  "modules": {
+    "online_encoder.backbone": {
+      "delta_l2": 0.0,
+      "base_l2": 473062.5591790005,
+      "relative": 0.0,
+      "numel": 11186132
+    },
+    "online_encoder.adapter": {
+      "delta_l2": 0.8399402007761193,
+      "base_l2": 115.05505461312724,
+      "relative": 0.0073003329023693855,
+      "numel": 5522560
+    },
+    "task_embedding": {
+      "delta_l2": 0.0,
+      "base_l2": 106.98854074882273,
+      "relative": 0.0,
+      "numel": 15744
+    },
+    "task_projection": {
+      "delta_l2": 0.0,
+      "base_l2": 9.729183177181804,
+      "relative": 0.0,
+      "numel": 147840
+    },
+    "action_mlp": {
+      "delta_l2": 0.0,
+      "base_l2": 80.25730862269477,
+      "relative": 0.0,
+      "numel": 2899470
+    },
+    "action_output_norm": {
+      "delta_l2": 0.0,
+      "base_l2": 24.925946219418012,
+      "relative": 0.0,
+      "numel": 2048
+    },
+    "action_output": {
+      "delta_l2": 0.0,
+      "base_l2": 6.293139405070681,
+      "relative": 0.0,
+      "numel": 114800
+    },
+    "future_feature_mlp": {
+      "delta_l2": 0.0,
+      "base_l2": 72.86150705693649,
+      "relative": 0.0,
+      "numel": 2892288
+    },
+    "future_feature_output_norm": {
+      "delta_l2": 0.0,
+      "base_l2": 25.884683637518677,
+      "relative": 0.0,
+      "numel": 2048
+    },
+    "future_feature_output": {
+      "delta_l2": 0.0,
+      "base_l2": 16.479425226372204,
+      "relative": 0.0,
+      "numel": 393600
+    },
+    "future_action_projection": {
+      "delta_l2": 0.0,
+      "base_l2": 10.487930621603299,
+      "relative": 0.0,
+      "numel": 11136
+    }
+  },
+  "total": {
+    "delta_l2": 0.8399402007761193,
+    "base_l2": 473062.5995979623
+  }
+}

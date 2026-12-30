@@ -1,0 +1,11 @@
+{
+  "task": "KITCHEN_SCENE3_turn_on_the_stove",
+  "frames": 40,
+  "backbone_feat_cos_base_vs_adapter": 1.0,
+  "adapter_feat_cos_base_vs_adapter": 0.9947371482849121,
+  "backbone_feat_norm_base": 17.79789924621582,
+  "backbone_feat_norm_adapter": 17.79789924621582,
+  "adapter_feat_norm_base": 3.016409158706665,
+  "adapter_feat_norm_adapter": 3.0620741844177246,
+  "adapter_feat_shift_l2": 0.311082661151886
+}

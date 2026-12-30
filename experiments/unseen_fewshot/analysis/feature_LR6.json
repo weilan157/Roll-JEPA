@@ -1,0 +1,11 @@
+{
+  "task": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "frames": 40,
+  "backbone_feat_cos_base_vs_adapter": 1.0,
+  "adapter_feat_cos_base_vs_adapter": 0.9967869520187378,
+  "backbone_feat_norm_base": 16.485742568969727,
+  "backbone_feat_norm_adapter": 16.485742568969727,
+  "adapter_feat_norm_base": 3.0106277465820312,
+  "adapter_feat_norm_adapter": 3.0170176029205322,
+  "adapter_feat_shift_l2": 0.24007637798786163
+}

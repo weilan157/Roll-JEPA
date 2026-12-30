@@ -127,6 +127,8 @@ def main():
     ap.add_argument("--seed", type=int, default=8)
     ap.add_argument("--train_mode", choices=list(TRAIN_MODES), default="heads")
     ap.add_argument("--embed_init", choices=["mean", "last"], default="mean")
+    ap.add_argument("--k_demos", type=int, default=0,
+                    help="If >0, use only the first k demo files of the task (default 0 = all)")
     args = ap.parse_args()
 
     set_seed(args.seed)
@@ -160,7 +162,16 @@ def main():
             import shutil
             shutil.rmtree(view.parent)
         view.parent.mkdir(parents=True, exist_ok=True)
-        view.symlink_to((dataset_dir / args.task_name).resolve())
+        if args.k_demos > 0:
+            src_task = (dataset_dir / args.task_name).resolve()
+            for sub in ("data", "instructions"):
+                sdir = src_task / "demo_clean" / sub
+                ddir = view / "demo_clean" / sub
+                ddir.mkdir(parents=True, exist_ok=True)
+                for i, f in enumerate(sorted(sdir.iterdir())[: args.k_demos]):
+                    (ddir / f.name).symlink_to(f.resolve())
+        else:
+            view.symlink_to((dataset_dir / args.task_name).resolve())
         dataset_dir = tmp_root / "libero_90_hdf5_224"
     base_ds = LiberoJEPAProprioActionDataset(
         dataset_dir=dataset_dir,
