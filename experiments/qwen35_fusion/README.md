@@ -126,6 +126,7 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [training.py](training.py) | 接口蒸馏、动作监督损失、接口/融合 checkpoint |
 | [generate_labels.py](generate_labels.py) | 离线生成任务条件标签 |
 | [train_qwen_fusion.py](train_qwen_fusion.py) | 蒸馏或动作监督微调 CLI |
+| [evaluate_generalization.py](evaluate_generalization.py) | 留一任务泛化探测（零样本条件接口） |
 | [smoke_test.py](smoke_test.py) | 真实 Qwen + 真实权重端到端烟测 |
 | [roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) | epoch-45 策略的本地可加载配置 |
 | [tests/](tests/) | 固定种子 CPU 单测（含真实 checkpoint 加载） |
@@ -149,7 +150,7 @@ safetensors 4.55 GB，SHA-256 `aa33250c...80b1`），Roll-JEPA 权重位于
   未安装 `causal-conv1d` / `flash-linear-attention` 优化 kernel）。
 - 接口蒸馏 1500 步、9.7 秒：任务嵌入余弦 **1.0000**，MSE **3.6e-11**；
   投影后任务特征 MSE **3.0e-12**。这是对 40 个**已见**任务行的拟合结果，
-  不代表未见任务泛化。
+  不代表未见任务泛化（留一任务测试见下节，零样本 Top-1 为 **0/40**）。
 - 真实烟测中 Qwen 输出标准 `pick → place` 两步条件；base 策略的 task-ID 路径与
   条件接口路径在合成输入上的归一化动作最大差 **9.2e-6**（接口蒸馏残差）。
 
@@ -169,6 +170,48 @@ safetensors 4.55 GB，SHA-256 `aa33250c...80b1`），Roll-JEPA 权重位于
 覆盖：schema/标签、接口词表与序列化、`CNNBPTTPolicy` 的新旧路径等价、异步
 latest-wins/错误恢复、已提交动作保留、蒸馏不改变原因子参数、动作监督梯度路由、
 真实 epoch-45 checkpoint 严格加载。
+
+### 泛化边界补测（留一任务）
+
+为量化“换成未见任务还能不能用”，新增
+[evaluate_generalization.py](evaluate_generalization.py)：40 折留一任务，每折只
+用其余 39 个任务的 Qwen 标签从零蒸馏接口，再测留出任务的条件嵌入、投影后任务
+特征和最近邻检索。使用归纳式对象词表（留出任务的未见短语映射为 `<unk>`），
+500 步蒸馏，seed 0，RTX 3080 上约 126 秒。每折训练集 39 个任务仍完全拟合，
+但留出任务的结果是：
+
+| 指标 | 全部 40 折 | 全部短语均在训练集出现（n=15） | 含未见短语（n=25） |
+| --- | ---: | ---: | ---: |
+| 留出任务嵌入 cosine 均值 | **-0.008** | -0.034 | +0.008 |
+| 留出任务嵌入 MSE 均值 | 1.150 | 1.199 | 1.120 |
+| `task_projection` 后特征 cosine 均值 | **0.200** | 0.202 | 0.199 |
+| Top-1 / Top-5 任务检索 | **0/40 · 9/40** | 0/15 · 4/15 | 0/25 · 5/25 |
+| 平均倒数排名（MRR） | 0.128 | 0.135 | 0.123 |
+
+**解读：当前蒸馏接口没有零样本任务泛化。** 即使留出任务出现的全部短语都在其余
+39 个任务中出现（15 折），Top-1 仍是 0，说明它不是把语义字段组合成新条件，
+而是在记忆 40 个“条件 → 原任务嵌入”的映射。这与 193,824 参数、40 个训练样本
+和逐短语查表（新短语直接 `<unk>`）的设计一致；原任务嵌入又是动作场景特定的任意
+ID，没有语义相似度约束。零样本余弦接近 0 不代表“比随机更差”，但足以说明它**不能
+零样本替代新任务表示**。
+
+补充的 Qwen 语言解析探测（9 条新指令，非策略评测）中，7 条合理，包括新组合
+（ketchup→plate、butter→basket、black bowl→basket）、`open bottom drawer`、
+`turn off stove`，以及中文“把牛奶放进篮子里”被翻译成英文条件；但
+`push the plate to the left of the bowl` 和 `wipe the table with the cloth`
+都被误解析成 `pick + place`。因此**语言前端对新措辞/中文有一定泛化，但对新技能
+的解析仍不可靠**。探测记录在 `runs/qwen_paraphrase_probe.json`。
+
+这给出明确的下一步：当前接口只能作为已见任务的兼容初始化；要主张泛化，必须做
+动作监督的条件接口/动作头训练（`--mode finetune`）并在留出的 LIBERO-90 任务上
+做少样本适配和闭环成功率对比。那部分尚未执行，不能由现有测试推断。
+
+复现留一测试：
+
+```bash
+.venv/bin/python experiments/qwen35_fusion/evaluate_generalization.py \
+  --seed 0 --steps 500
+```
 
 ## 复现
 
