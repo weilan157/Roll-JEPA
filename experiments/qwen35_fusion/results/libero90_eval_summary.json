@@ -1,0 +1,266 @@
+{
+  "suite": "LIBERO-90 unseen tasks",
+  "evaluated_at": "2026-12-30",
+  "semantic": {
+    "labels_total": 90,
+    "labels_valid": 90,
+    "mean_latency_ms": 2073.554922222222,
+    "checklist_tasks": 16,
+    "coarse_passed": 13,
+    "coarse_accuracy": 0.8125,
+    "strict_passed": 11,
+    "strict_accuracy": 0.6875,
+    "vocabulary": {
+      "interface_object_vocab_size": 41,
+      "label_unique_phrases": 43,
+      "unseen_phrases": 16,
+      "tasks_with_unseen_phrase": 32,
+      "unseen_examples": [
+        "back black bowl",
+        "black bowl on the left",
+        "book in the middle",
+        "book on the left",
+        "book on the right",
+        "cabinet shelf",
+        "frying pan",
+        "left bowl",
+        "middle black bowl",
+        "red mug",
+        "right bowl",
+        "right moka pot",
+        "shelf",
+        "tray",
+        "white bowl",
+        "wine rack"
+      ]
+    },
+    "checklist": {
+      "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": {
+        "coarse": false,
+        "strict": false,
+        "failures": [
+          "skills ['open', 'close'] != ['close']",
+          "step count does not match relation checklist",
+          "step count does not match term checklist"
+        ]
+      },
+      "KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it": {
+        "coarse": true,
+        "strict": false,
+        "failures": [
+          "strict qualifiers missing: ['front']"
+        ]
+      },
+      "KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer": {
+        "coarse": false,
+        "strict": false,
+        "failures": [
+          "skills ['open', 'close'] != ['close', 'open']"
+        ]
+      },
+      "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE6_close_the_microwave": {
+        "coarse": false,
+        "strict": false,
+        "failures": [
+          "skills ['turn_off'] != ['close']"
+        ]
+      },
+      "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE8_turn_off_the_stove": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      },
+      "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+        "coarse": true,
+        "strict": false,
+        "failures": [
+          "strict qualifiers missing: ['back compartment']"
+        ]
+      },
+      "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf": {
+        "coarse": true,
+        "strict": true,
+        "failures": []
+      }
+    }
+  },
+  "zero_shot_action": {
+    "protocol": {
+      "tasks": 5,
+      "trials_per_task": 2,
+      "max_steps": 300,
+      "seed": 8,
+      "execution_horizon": 9,
+      "warmup_steps": 10,
+      "condition_source": "offline Qwen labels",
+      "adaptation": "none; epoch-45 checkpoint + 40-task distilled interface"
+    },
+    "total_successes": 1,
+    "total_episodes": 10,
+    "success_rate": 0.1,
+    "wilson_95_ci": [
+      0.01787574951572113,
+      0.4041563854975721
+    ],
+    "tasks": {
+      "ks10_close": {
+        "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+        "task_index": 0,
+        "successes": 0,
+        "episodes": 2
+      },
+      "ks2_open": {
+        "task_name": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+        "task_index": 11,
+        "successes": 0,
+        "episodes": 2
+      },
+      "ks3_stove": {
+        "task_name": "KITCHEN_SCENE3_turn_on_the_stove",
+        "task_index": 20,
+        "successes": 0,
+        "episodes": 2
+      },
+      "ks5_close": {
+        "task_name": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+        "task_index": 28,
+        "successes": 1,
+        "episodes": 2
+      },
+      "lr6_pudding": {
+        "task_name": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "task_index": 70,
+        "successes": 0,
+        "episodes": 2
+      }
+    }
+  },
+  "few_shot_action": {
+    "protocol": {
+      "tasks": 5,
+      "demos_per_task": 5,
+      "epochs": 3,
+      "batch_size": 8,
+      "lr": 2e-05,
+      "lr_schedule": "cosine to 8e-6",
+      "seed": 8,
+      "trainable": "interface_heads (12,179,614 params)",
+      "trials_per_task": 10,
+      "max_steps": 500,
+      "execution_horizon": 9,
+      "warmup_steps": 10,
+      "renderer": "OSMesa"
+    },
+    "total_successes": 44,
+    "total_episodes": 50,
+    "success_rate": 0.88,
+    "wilson_95_ci": [
+      0.7619492111337642,
+      0.9438247628937535
+    ],
+    "mean_success_steps": 71.36363636363636,
+    "tasks": {
+      "ks10_close": {
+        "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+        "task_index": 0,
+        "episodes": 10,
+        "successes": 10,
+        "success_rate": 1.0,
+        "mean_success_steps": 52.9,
+        "failed_episodes": []
+      },
+      "ks2_open": {
+        "task_name": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+        "task_index": 11,
+        "episodes": 10,
+        "successes": 6,
+        "success_rate": 0.6,
+        "mean_success_steps": 67.83333333333333,
+        "failed_episodes": [
+          4,
+          7,
+          8,
+          9
+        ]
+      },
+      "ks3_stove": {
+        "task_name": "KITCHEN_SCENE3_turn_on_the_stove",
+        "task_index": 20,
+        "episodes": 10,
+        "successes": 10,
+        "success_rate": 1.0,
+        "mean_success_steps": 79.5,
+        "failed_episodes": []
+      },
+      "ks5_close": {
+        "task_name": "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+        "task_index": 28,
+        "episodes": 10,
+        "successes": 10,
+        "success_rate": 1.0,
+        "mean_success_steps": 59.3,
+        "failed_episodes": []
+      },
+      "lr6_pudding": {
+        "task_name": "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate",
+        "task_index": 70,
+        "episodes": 10,
+        "successes": 8,
+        "success_rate": 0.8,
+        "mean_success_steps": 102,
+        "failed_episodes": [
+          2,
+          5
+        ]
+      }
+    }
+  },
+  "reference": {
+    "repo_unseen_fewshot_heads_5tasks_5demos_10trials": "47/50 = 94% (from experiments/unseen_fewshot/README.md; not a controlled head-to-head rerun)"
+  }
+}

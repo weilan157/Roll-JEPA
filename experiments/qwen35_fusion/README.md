@@ -10,9 +10,11 @@
 - 快系统默认读取最新条件；慢系统在后台线程运行，新的条件到达时只替换尚未提交的动作。
 
 > 当前验证范围：真实权重加载、真实 Qwen3.5-2B 推理、40 个任务离线条目标注、
-> 条件接口蒸馏、真实策略的前向烟测和异步逻辑单测。**没有**运行 LIBERO 闭环评测，
-> 也**没有**在示范数据上微调动作头；因此这里没有成功率结论。本机没有转换后的
-> LIBERO 数据。
+> 条件接口蒸馏、真实策略的前向烟测、异步逻辑单测，以及独立 LIBERO-90 未见任务上的
+> 语义理解与闭环动作测试。LIBERO-90 的完整协议、逐任务结果和限制见
+> [LIBERO90_EVAL.md](LIBERO90_EVAL.md)：零样本动作泛化很弱（1/10），每任务 5 条
+> 示范适配后为 44/50；语义标注 90/90 可解析，但 16 条人工检查中粗语义 13/16、
+> 严格 11/16。完整 90 任务闭环评测尚未运行。
 
 ## 架构
 
@@ -127,6 +129,10 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [generate_labels.py](generate_labels.py) | 离线生成任务条件标签 |
 | [train_qwen_fusion.py](train_qwen_fusion.py) | 蒸馏或动作监督微调 CLI |
 | [evaluate_generalization.py](evaluate_generalization.py) | 留一任务泛化探测（零样本条件接口） |
+| [LIBERO90_EVAL.md](LIBERO90_EVAL.md) | LIBERO-90 语义理解与动作泛化评测报告 |
+| [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
+| [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
+| [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
 | [smoke_test.py](smoke_test.py) | 真实 Qwen + 真实权重端到端烟测 |
 | [roll_jepa_epoch45.yaml](roll_jepa_epoch45.yaml) | epoch-45 策略的本地可加载配置 |
 | [tests/](tests/) | 固定种子 CPU 单测（含真实 checkpoint 加载） |
@@ -334,16 +340,18 @@ while not done:
 
 ## 已知限制与下一步
 
-1. **没有闭环成功率**：本 WSL 没有转换后的 LIBERO 示范，也没有装 LIBERO 仿真环境，
-   所以未进行动作头微调和 `libero_spatial/goal/object/10` 评测。下一步是在有数据的
-   环境运行上节的 `finetune`，再用现有 `eval_roll_jepa.py` 的评测协议接入快路径。
+1. **闭环只在 LIBERO-90 子集上验证**：已用 5 个未见任务、每任务 5 条示范适配并各测
+   10 trials（44/50），零样本为 1/10；尚未覆盖全部 90 个未见任务，也未在原 40 任务上
+   复测。LIBERO-90 评测使用 OSMesa 软件渲染、单 seed，属于子集验证而非完整基准。
 2. **蒸馏是 40 个已见任务的拟合**：余弦 1.0 只说明接口能重建旧任务行；新任务需要
-   新标签和重新蒸馏/微调，新物体短语还需重建对象词表。
+   新标签和重新蒸馏/微调。接口已支持扩展对象词表；LIBERO-90 的 90 条标签包含
+   16 个 40 任务词表未见短语，32/90 个任务至少含一个未见短语。
 3. **慢路径延迟**：当前用参考 PyTorch kernel，Qwen 单次约 2–3 秒，未达到 1–5 Hz。
    需要安装 `causal-conv1d` / `flash-linear-attention`、评估 4-bit 量化或用更短提示词；
    异步架构只能隐藏延迟，不能消除语义陈旧窗口。
-4. **标签仍需人工抽检**：规则对齐修掉了已知的 `in/on`、`close it` 和多余/缺失
-   `pick`，但 2B 模型对复杂多物体指令仍可能给出粗粒度计划；正式训练前应按任务
-   审核标签文件。
+4. **标签仍需人工抽检**：LIBERO-90 检查中，`close top drawer` 被多解析出 `open`、
+   `close bottom drawer and open top drawer` 的顺序/对象被颠倒、`close microwave`
+   被解析成 `turn_off`，部分 `front` / `back compartment` 限定被丢失。动作适配
+   仍可能在标签不精确时成功，因此不能把动作成功率当作语义理解正确的证据。
 5. **线程而非独立进程**：当前异步服务是单进程工作线程，GPU 上仍会与快路径争用；
    部署时建议把 Qwen 放到独立进程/服务，并用版本号与超时做同样的 latest-wins。

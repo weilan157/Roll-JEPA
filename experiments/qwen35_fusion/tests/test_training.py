@@ -8,8 +8,10 @@ from ..model_io import load_base_model
 from ..training import (
     distill_interface,
     fusion_jepa_loss,
+    load_fusion_checkpoint,
     load_interface_checkpoint,
     make_condition_table,
+    save_fusion_checkpoint,
     select_trainable_parameters,
 )
 from .helpers import make_batch, make_tiny_model, sample_conditions
@@ -99,6 +101,35 @@ def test_fusion_loss_rejects_out_of_range_task_id(tmp_path):
     batch = make_batch(task_ids=(0, 9))
     with pytest.raises(IndexError, match="condition table"):
         fusion_jepa_loss(model, encoder, batch, config, table)
+
+
+def test_full_fusion_checkpoint_roundtrip(tmp_path):
+    config, model = make_tiny_model(tmp_path)
+    conditions = sample_conditions()
+    labels = {name: conditions[i] for i, name in enumerate(model.task_names)}
+    encoder = StructuredConditionEncoder(
+        16, object_vocab=build_object_vocab(conditions), max_steps=4,
+        field_dim=8, step_dim=8, hidden_dim=24,
+    )
+    path = save_fusion_checkpoint(
+        tmp_path / "fusion.pt", model, encoder, config,
+        task_names=list(model.task_names), labels=labels,
+        base_checkpoint_sha256="test",
+        metadata={"test": True},
+    )
+    loaded_config, loaded_model, loaded_encoder, loaded_labels, payload = (
+        load_fusion_checkpoint(path)
+    )
+    assert payload["metadata"] == {"test": True}
+    assert loaded_labels == labels
+    assert loaded_config.model.vision_encoder.pretrained is False
+    for key, value in model.state_dict().items():
+        torch.testing.assert_close(loaded_model.state_dict()[key], value)
+    with torch.no_grad():
+        torch.testing.assert_close(
+            loaded_encoder.forward_conditions(conditions),
+            encoder.forward_conditions(conditions),
+        )
 
 
 @pytest.mark.skipif(not SUPPLIED_CHECKPOINT.exists(), reason="local supplied checkpoint not present")

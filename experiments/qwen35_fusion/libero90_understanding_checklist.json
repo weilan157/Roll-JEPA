@@ -1,0 +1,98 @@
+{
+  "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet": {
+    "skills": ["close"],
+    "step_terms": [["top drawer"]],
+    "relations": ["none"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it": {
+    "skills": ["pick", "place", "close"],
+    "step_terms": [["butter"], ["butter", "top drawer"], ["top drawer"]],
+    "relations": ["none", "in", "none"],
+    "strict_terms": ["front"]
+  },
+  "KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it": {
+    "skills": ["pick", "place", "close"],
+    "step_terms": [["chocolate pudding"], ["chocolate pudding", "top drawer"], ["top drawer"]],
+    "relations": ["none", "in", "none"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet": {
+    "skills": ["open"],
+    "step_terms": [["top drawer"]],
+    "relations": ["none"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE3_put_the_frying_pan_on_the_stove": {
+    "skills": ["pick", "place"],
+    "step_terms": [["frying pan"], ["frying pan", "stove"]],
+    "relations": ["none", "on"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it": {
+    "skills": ["turn_on", "pick", "place"],
+    "step_terms": [["stove"], ["frying pan"], ["frying pan", "stove"]],
+    "relations": ["none", "none", "on"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer": {
+    "skills": ["close", "open"],
+    "step_terms": [["bottom drawer"], ["top drawer"]],
+    "relations": ["none", "none"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet": {
+    "skills": ["pick", "place"],
+    "step_terms": [["wine bottle"], ["wine bottle", "bottom drawer"]],
+    "relations": ["none", "in"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack": {
+    "skills": ["pick", "place"],
+    "step_terms": [["wine bottle"], ["wine bottle", "wine rack"]],
+    "relations": ["none", "on"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE6_close_the_microwave": {
+    "skills": ["close"],
+    "step_terms": [["microwave"]],
+    "relations": ["none"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove": {
+    "skills": ["pick", "place"],
+    "step_terms": [["moka pot"], ["moka pot", "stove"]],
+    "relations": ["none", "on"],
+    "strict_terms": ["right"]
+  },
+  "KITCHEN_SCENE8_turn_off_the_stove": {
+    "skills": ["turn_off"],
+    "step_terms": [["stove"]],
+    "relations": ["none"],
+    "strict_terms": []
+  },
+  "KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf": {
+    "skills": ["pick", "place"],
+    "step_terms": [["frying pan"], ["frying pan", "cabinet shelf"]],
+    "relations": ["none", "below"],
+    "strict_terms": []
+  },
+  "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+    "skills": ["pick", "place"],
+    "step_terms": [["chocolate pudding"], ["chocolate pudding", "plate"]],
+    "relations": ["none", "right_of"],
+    "strict_terms": []
+  },
+  "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+    "skills": ["pick", "place"],
+    "step_terms": [["book"], ["book", "caddy"]],
+    "relations": ["none", "in"],
+    "strict_terms": ["back compartment"]
+  },
+  "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf": {
+    "skills": ["pick", "place"],
+    "step_terms": [["book"], ["book", "cabinet shelf"]],
+    "relations": ["none", "on"],
+    "strict_terms": ["right"]
+  }
+}

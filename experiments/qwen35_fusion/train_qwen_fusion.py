@@ -25,6 +25,7 @@ from dataloader.libero_dataset import collate_fn, create_jepa_dataset  # noqa: E
 from experiments.qwen35_fusion.interface import (  # noqa: E402
     StructuredConditionEncoder,
     build_object_vocab,
+    expand_object_vocab,
 )
 from experiments.qwen35_fusion.labels import load_condition_labels  # noqa: E402
 from experiments.qwen35_fusion.model_io import (  # noqa: E402
@@ -52,15 +53,15 @@ def _make_encoder(args, model, conditions) -> StructuredConditionEncoder:
                 f"Interface embed_dim={encoder.embed_dim} does not match "
                 f"Roll-JEPA embed_dim={model.embed_dim}"
             )
-        missing_phrases = sorted(
-            set(build_object_vocab(conditions)) - set(encoder.object_vocab)
-        )
-        if missing_phrases:
-            raise SystemExit(
-                "Initial interface vocabulary is missing object phrases from the labels: "
-                f"{missing_phrases[:8]}. Train a fresh interface for a new task family."
+        expanded = expand_object_vocab(encoder, conditions)
+        added = len(expanded.object_vocab) - len(encoder.object_vocab)
+        if added:
+            print(
+                f"expanded interface object vocabulary by {added} phrase(s) for the "
+                "new condition labels",
+                flush=True,
             )
-        return encoder
+        return expanded
     return StructuredConditionEncoder(
         model.embed_dim,
         object_vocab=build_object_vocab(conditions),

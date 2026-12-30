@@ -201,4 +201,52 @@ class StructuredConditionEncoder(nn.Module):
         )
 
 
-__all__ = ["StructuredConditionEncoder", "build_object_vocab"]
+def expand_object_vocab(
+    encoder: StructuredConditionEncoder,
+    conditions: Iterable[StructuredCondition],
+) -> StructuredConditionEncoder:
+    """Return an encoder whose object vocabulary also covers ``conditions``.
+
+    Existing rows are copied by token (not by index), so expanding the sorted
+    vocabulary does not change predictions for previously known phrases. New
+    source/target rows are initialized from the old ``<unk>`` row and are learned
+    during action-supervised fine-tuning. If nothing is missing, the input
+    encoder is returned unchanged.
+    """
+    new_phrases = sorted(set(build_object_vocab(conditions)) - set(encoder.object_vocab))
+    if not new_phrases:
+        return encoder
+    old_device = encoder.device
+    old_dtype = next(encoder.parameters()).dtype
+    expanded = StructuredConditionEncoder(
+        encoder.embed_dim,
+        object_vocab=[*encoder.object_vocab, *new_phrases],
+        max_steps=encoder.max_steps,
+        field_dim=encoder.field_dim,
+        step_dim=encoder.step_dim,
+        hidden_dim=encoder.hidden_dim,
+        dropout=encoder.dropout,
+    )
+    old_state = encoder.state_dict()
+    new_state = expanded.state_dict()
+    with torch.no_grad():
+        for key, value in old_state.items():
+            if key in (
+                "field_embeddings.source.weight",
+                "field_embeddings.target.weight",
+            ):
+                continue
+            new_state[key].copy_(value)
+        for field in ("source", "target"):
+            old_vocab = encoder.vocabs[field]
+            new_vocab = expanded.vocabs[field]
+            old_weight = old_state[f"field_embeddings.{field}.weight"]
+            new_weight = new_state[f"field_embeddings.{field}.weight"]
+            for new_index, token in enumerate(new_vocab):
+                source_index = old_vocab.index(token) if token in old_vocab else 0
+                new_weight[new_index].copy_(old_weight[source_index])
+    expanded.load_state_dict(new_state)
+    return expanded.to(device=old_device, dtype=old_dtype)
+
+
+__all__ = ["StructuredConditionEncoder", "build_object_vocab", "expand_object_vocab"]

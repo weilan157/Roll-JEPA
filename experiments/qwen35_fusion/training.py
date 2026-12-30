@@ -327,6 +327,58 @@ def load_interface_checkpoint(
     return encoder.eval(), payload
 
 
+def load_fusion_checkpoint(
+    path: str | Path,
+    *,
+    map_location: str | torch.device = "cpu",
+    norm_stats_path: str | Path | None = None,
+) -> tuple[Any, torch.nn.Module, StructuredConditionEncoder, dict[str, StructuredCondition], dict[str, Any]]:
+    """Load a full fusion checkpoint (adapted Roll-JEPA weights + interface)."""
+    payload = torch.load(path, map_location=map_location, weights_only=False)
+    if not isinstance(payload, dict) or payload.get("format") != FUSION_CHECKPOINT_FORMAT:
+        raise ValueError("Not a Roll-JEPA Qwen3.5 fusion checkpoint")
+    if payload.get("version") != FUSION_VERSION:
+        raise ValueError(f"Unsupported fusion checkpoint version: {payload.get('version')}")
+    if payload.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError(
+            f"Checkpoint schema {payload.get('schema_version')!r} does not match "
+            f"{SCHEMA_VERSION!r}"
+        )
+    config = OmegaConf.create(payload["base_config"])
+    if norm_stats_path is not None:
+        config.dataset.norm_stats_path = str(norm_stats_path)
+    stats_path = Path(config.dataset.norm_stats_path).expanduser()
+    if not stats_path.is_absolute() and not stats_path.exists():
+        candidate = Path(__file__).resolve().parents[2] / stats_path
+        if candidate.exists():
+            config.dataset.norm_stats_path = str(candidate.resolve())
+    config.model.vision_encoder.pretrained = False
+    from models.policy import create_jepa_model
+
+    task_names = list(payload.get("base_task_names") or payload["task_names"])
+    model = create_jepa_model(config, task_names, config.dataset.norm_stats_path)
+    missing, unexpected = model.load_state_dict(
+        payload["base_model_state_dict"], strict=True
+    )
+    if missing or unexpected:
+        raise RuntimeError(
+            f"Base model mismatch: missing={missing[:5]} unexpected={unexpected[:5]}"
+        )
+    model.to(device=map_location, dtype=torch.float32).eval()
+    encoder = StructuredConditionEncoder(**payload["interface_config"])
+    missing, unexpected = encoder.load_state_dict(payload["interface_state_dict"], strict=True)
+    if missing or unexpected:
+        raise RuntimeError(
+            f"Interface mismatch: missing={missing[:5]} unexpected={unexpected[:5]}"
+        )
+    encoder.to(device=map_location, dtype=torch.float32).eval()
+    labels = {
+        name: StructuredCondition.from_dict(entry)
+        for name, entry in payload["labels"].items()
+    }
+    return config, model, encoder, labels, payload
+
+
 def save_fusion_checkpoint(
     path: str | Path,
     model: torch.nn.Module,
@@ -365,6 +417,7 @@ __all__ = [
     "TRAINABLE_GROUPS",
     "distill_interface",
     "fusion_jepa_loss",
+    "load_fusion_checkpoint",
     "load_interface_checkpoint",
     "make_condition_table",
     "save_fusion_checkpoint",

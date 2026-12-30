@@ -46,7 +46,10 @@ Qwen3.5-2B parses instructions into structured plans, a small learnable interfac
 maps those plans into Roll-JEPA's task-embedding slot, and the original action
 head remains the fast policy. No end-to-end gradient passes through the LLM.
 See the [experiment guide](experiments/qwen35_fusion/README.md) for the
-architecture, commands, measured latency, and current limitations.
+architecture, commands, measured latency, and current limitations. On five
+unseen LIBERO-90 tasks, the branch reaches **1/10 zero-shot** and **44/50 after
+five-demonstration adaptation per task**; the semantic checklist passes **13/16
+coarse** and **11/16 strict**. See the [LIBERO-90 report](experiments/qwen35_fusion/LIBERO90_EVAL.md).
 
 <details>
 <summary><b>View the detailed results poster</b></summary>
