@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 6,
+  "total_episodes": 10,
+  "success_rate": 0.6,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 20,
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove",
+      "task_description": "turn on the stove",
+      "episodes": 10,
+      "successes": 6,
+      "success_rate": 0.6
+    }
+  },
+  "task_name": "KITCHEN_SCENE3_turn_on_the_stove",
+  "task_index": 20
+}

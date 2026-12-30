@@ -83,6 +83,15 @@ TRAIN_MODES = {
         "future_action_projection", "task_projection",
     ],
     "all": None,
+    # Single-module ablations: each trains ONE candidate module on top of the
+    # frozen base (no other trainable parameter).
+    "only_adapter": ["online_encoder.adapter"],
+    "only_action": ["action_mlp", "action_output_norm", "action_output"],
+    "only_task_projection": ["task_projection"],
+    "only_future": [
+        "future_feature_mlp", "future_feature_output_norm",
+        "future_feature_output", "future_action_projection",
+    ],
 }
 
 
