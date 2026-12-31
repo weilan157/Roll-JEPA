@@ -81,8 +81,13 @@ also reached 40/50. The low-rank variant preserved relative placement (9/10 vs 8
 improved the 3-step OOV task (7/10 vs 3/10); the overall difference is not statistically
 significant, C4 remains hard (6/10), and zero-shot remains 0/10. A second training seed
 (seed 9, 5 trials per task) also slightly favoured the low-rank variant (18/25 vs 16/25),
-though relative-placement performance varied across seeds. See the
-[adapter-centric architecture report](experiments/qwen35_fusion/ADAPTER_CENTRIC_ARCH.md).
+though relative-placement performance varied across seeds. A second ablation round
+(CVA components, rank/LR, action hidden/output, k=1/3/5 budget, zero-shot variants) found
+that with 5 demonstrations and 10 trials/task the low-rank variant reaches **46/50 (92%)**
+versus **38/50 (76%)** for the previous recipe (paired McNemar p≈0.022); at k=1/3/5
+(5 trials/task) it reaches 18/19/25 vs 17/18/20, and zero-shot remains 0/10 for all three
+action-module variants. See the [ablation report](experiments/qwen35_fusion/ADAPTER_CENTRIC_ABLATIONS.md)
+and the [adapter-centric architecture report](experiments/qwen35_fusion/ADAPTER_CENTRIC_ARCH.md).
 
 <details>
 <summary><b>View the detailed results poster</b></summary>

@@ -99,9 +99,19 @@ def main() -> None:
                         help="override config training.lambda_future_feature")
     parser.add_argument("--adapter-hidden-dim", type=int, default=256)
     parser.add_argument("--adapter-max-tokens", type=int, default=49)
+    parser.add_argument("--adapter-use-position", action=argparse.BooleanOptionalAction, default=True,
+                        help="enable learned 7x7 grid position embeddings in CVA")
+    parser.add_argument("--adapter-use-film", action=argparse.BooleanOptionalAction, default=True,
+                        help="enable condition FiLM in CVA")
+    parser.add_argument("--adapter-use-query", action=argparse.BooleanOptionalAction, default=True,
+                        help="enable condition query offset in CVA")
     parser.add_argument("--residual-hidden-dim", type=int, default=256)
     parser.add_argument("--residual-mid-dim", type=int, default=512)
     parser.add_argument("--residual-gate-init", type=float, default=1.0)
+    parser.add_argument("--action-use-hidden", action=argparse.BooleanOptionalAction, default=True,
+                        help="use the low-rank hidden residual in StableActionAdapter")
+    parser.add_argument("--action-use-output", action=argparse.BooleanOptionalAction, default=True,
+                        help="use the low-rank output residual in StableActionAdapter")
     parser.add_argument("--seed", type=int, default=8)
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--max-batches", type=int, default=0)
@@ -142,6 +152,9 @@ def main() -> None:
             "hidden_dim": args.adapter_hidden_dim,
             "max_position_tokens": args.adapter_max_tokens,
             "dropout": float(config.model.vision_dropout),
+            "use_position": bool(args.adapter_use_position),
+            "use_film": bool(args.adapter_use_film),
+            "use_query": bool(args.adapter_use_query),
         },
         residual_kwargs={
             "hidden_dim": args.residual_hidden_dim,
@@ -152,6 +165,8 @@ def main() -> None:
         action_adapter_kwargs={
             "rank": args.lowrank_rank,
             "dropout": float(config.model.action_dropout),
+            "use_hidden": bool(args.action_use_hidden),
+            "use_output": bool(args.action_use_output),
         },
     )
     policy.to(device)
@@ -323,6 +338,11 @@ def main() -> None:
         "residual_lr": args.residual_lr,
         "lowrank_lr": args.lowrank_lr,
         "lowrank_rank": args.lowrank_rank,
+        "adapter_use_position": args.adapter_use_position,
+        "adapter_use_film": args.adapter_use_film,
+        "adapter_use_query": args.adapter_use_query,
+        "action_use_hidden": args.action_use_hidden,
+        "action_use_output": args.action_use_output,
         "weight_decay": args.weight_decay,
         "future_loss_weight": future_loss_weight,
         "param_counts": {name: count for name, count in counts.items() if count},

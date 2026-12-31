@@ -12,7 +12,10 @@
 > Action MLP”职责划分，实现了 adapter-centric 架构。3-shot 5-trial 筛查中
 > `lowrank_low` 与 `stable_residual` 均为 19/25；10-trial 复验为 **40/50（80%）**，旧配方
 > 为 36/50（72%）。低秩动作适配器的任务画像更均衡（C3 9/10、C5 7/10）。差异在
-> 50 episodes 下不显著；seed 9 的 5-trial 方向一致（18/25 vs 16/25）但 C3 有种子波动。详见
+> 50 episodes 下不显著；seed 9 的 5-trial 方向一致（18/25 vs 16/25）但 C3 有种子波动。
+> 第二轮消融中，k=5 的 10-trial 低秩方案达到 46/50（92%）vs 旧配方 38/50（76%），
+> 配对 McNemar `p≈0.022`；CVA 组件、rank/lr、动作 hidden/output 与零样本补测见
+> [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)，主报告见
 > [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md)。
 
 这份文档只回答一个问题：**在已经验证“接口/训练调参不能可靠改善零样本”之后，

@@ -2,6 +2,11 @@
 
 日期：2026-12-31。基线提交：`fa46e00`（复杂任务架构实验）。
 
+> 第二轮消融补全见 [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)：
+> CVA 组件、低秩 rank/lr、动作 hidden/output、k=1/3/5 数据预算与三种动作模块的零样本
+> 对照。关键补充：k=5 的 10-trial 中低秩方案 **46/50（92%）vs 旧配方 38/50（76%）**，
+> 配对 McNemar `p≈0.022`（+9/−1）。
+
 这份报告按一个明确的职责划分来改造策略架构：
 
 ```text
@@ -43,10 +48,14 @@ Frozen Visual Backbone  →  Visual Adapter  →  Action MLP  →  Robot Action 
 - **纯冻结动作头（不做任何动作增益）也不够**：C5 达到 5/5，但 C3 只有 1/5；
   本轮观测下，纯冻结动作头不足以兼顾 C3 与 C5，需要受控的动作增益。
 - **条件化视觉 adapter（FiLM + query offset + 2D 位置）没有带来净收益**：
-  `cva_stable` 16/25、`cva_full` 18/25，C5 在 `cva_stable` 上退化为 1/5；
-  本轮不纳入默认架构。
-- **零样本没有突破**：40 任务 ×3 示范训练的 `lowrank_low` 在 5 个复杂任务上
-  仍为 **0/10**；与之前各架构的 0 结果一致。
+  `cva_stable` 16/25、`cva_full` 18/25；组件拆解中 PE-only 19/25、FiLM-only
+  17/25、query-only 18/25、三项全开 20/25，但全开 10-trial 复验为 **39/50**
+  （C5 9/10、C3 6/10），低于 `lowrank_low` 的 40/50。本轮不纳入默认架构。
+- **零样本没有突破**：40 任务 ×3 示范训练的 `control_orig`、`stable_residual`、
+  `lowrank_low` 在 5 个复杂任务上均为 **0/10**；与之前各架构的 0 结果一致。
+- **数据预算与低秩超参**：k=1/3/5 下 `lowrank_low` 分别为 18/19/25，旧配方
+  17/18/20；k=5 的 10-trial 为 **46/50（92%）vs 38/50（76%）**，配对
+  McNemar `p≈0.022`。低秩 rank 16/32/64 为 15/19/16；lr 1e-5–5e-5 均为 19/25。
 - **统计边界**：整体 +4 episodes 的配对 McNemar 检验 `p≈0.29`（`lowrank_low`
   vs 对照）、`p≈0.34`（`stable_residual` vs 对照），50 episodes 下不显著；
   C5 的 3/10→7/10 或 9/10 是更强的方向性信号。C4 仍是 6/10，是待解决的感知/新场景瓶颈。
@@ -173,10 +182,10 @@ running stats。原始 `CNNBPTTPolicy` 的 task-ID 推理路径保持不变；�
 | `stable_residual` | 10/10 | 8/10 | 6/10 | 7/10 | 9/10 | 40/50 | 80% |
 | **`lowrank_low`** | 10/10 | 8/10 | 9/10 | 6/10 | 7/10 | **40/50** | **80%** |
 
-- 与旧配方相比，`lowrank_low` 的净变化是 +6 个新成功、−2 个丢失（C5 +4、C3 +1、
-  C2 −1），配对 McNemar 精确检验 `p≈0.29`；`stable_residual` 是 +7 / −3
-  （C5 +6、C4 +1、C2 −1、C3 −2），`p≈0.34`。**整体差异不显著**，不能声称
-  “稳定超过基线”。
+- 与旧配方相比，`lowrank_low` 有 +6 个新成功、−2 个丢失，配对 McNemar 精确检验
+  `p≈0.29`；按任务净变化为 C5 +4、C3 +1、C2 −1。`stable_residual` 有 +7 / −3
+  （按任务净变化 C5 +6、C4 +1、C2 −1、C3 −2），`p≈0.34`。**整体差异不显著**，
+  不能声称“稳定超过基线”。
 - 10-trial 复验复用同一批 5-trial checkpoint；前 5 个 episode 与筛查完全重合，因此
   复验不是独立样本，不能把 50 episodes 当作 50 个独立新试验；这是本筛选/复验协议的
   共同限制。
@@ -205,11 +214,13 @@ running stats。原始 `CNNBPTTPolicy` 的 task-ID 推理路径保持不变；�
 
 ### 3.4 零样本
 
-对 `lowrank_low` 在 40 任务 ×3 示范上训练 5 epochs（batch 64，seed 8），然后在
-5 个复杂未见任务上零样本闭环评测（每任务 2 trials，共 10 episodes）：**0/10**。
-与之前基线/各架构（0/25、0/10）一致：**本轮在 40 任务 ×3 示范、仅 `lowrank_low`
-配置下没有观察到零样本提升**。这只是单一动作模块变体的结果，不能据此把零样本瓶颈
-归因于某一模块；需要更多架构变体与数据规模进一步区分。
+对 `control_orig`、`stable_residual`、`lowrank_low` 分别在 40 任务 ×3 示范上训练
+5 epochs（batch 64，seed 8），然后在 5 个复杂未见任务上零样本闭环评测（每任务
+2 trials，共 10 episodes）：三者均为 **0/10**。与之前基线/各架构（0/25、0/10）
+一致：**本轮在 40 任务 ×3 示范下没有观察到任何动作模块变体的零样本提升**。
+这说明零样本瓶颈不是某一个动作模块结构；但仍只是 5 个任务、每任务 2 trials，
+不能外推为“零样本不可能”。补测详见
+[ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md) 第 5 节。
 
 ### 3.5 任务级观察
 
@@ -235,16 +246,36 @@ running stats。原始 `CNNBPTTPolicy` 的 task-ID 推理路径保持不变；�
 | 低秩学习率 | `lowrank_high` 18 vs `lowrank_low` 19（5-trial） | 低 LR 高 1 个 episode（不显著）；high 未单独 10-trial 复验 | 与“低 LR 稳定增益”的假设一致，但证据有限 |
 | 条件化 adapter | `stable_residual` 19 vs `cva_stable` 16；`cva_full` 18 vs `adapter_high_full` 17 | `cva_stable` C5 5/5→1/5；`cva_full` 无净收益 | FiLM/query/2D 位置在这一数据规模下可能过拟合；本轮不采纳 |
 | 两阶段校准 | `adapter_high_frozen` 17 → `two_stage_full_3ep` 17 | C3 仍 1；C5 4 | 放开完整动作头没有补回 C3；不如低秩适配器 |
-| 零样本 | 40-task `lowrank_low` 0/10 | 仅测该配置 | 不足以把瓶颈归因到某一模块；本轮只观察到少样本适配收益 |
+| 零样本 | 40-task `control_orig` / `stable_residual` / `lowrank_low` 均 0/10 | 三种动作模块均无零样本提升 | 不足以把瓶颈归因到某一模块；本轮只观察到少样本适配收益 |
+
+### 3.7 第二轮消融概览
+
+第二轮补测（详见 [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)）给出
+三点最强补充：
+
+1. **CVA 组件拆解**：PE-only 19/25、FiLM-only 17/25、query-only 18/25、全开 20/25；
+   全开的 10-trial 为 39/50，没有超过 `lowrank_low` 的 40/50。FiLM/query 单独使用
+   都损伤 C3（2/5、3/5 vs 基座 4/5），query 还把 C5 从 4/5 降到 3/5；组合后的
+   5-trial 20/25 有乐观偏差。
+2. **归因更清晰**：rank=32 优于 16/64；lr 1e-5–5e-5 均为 19/25；output-only 仅
+   36k 参数就有 19/25（C5 5/5），但 10-trial 为 39/50，低于 hidden+output 的
+   40/50；把 adapter lr 降回 2e-5 后总分 19→16、C5 4→1，说明 adapter 高学习率
+   不能被动作适配器替代。
+3. **数据预算**：k=1/3/5 下旧配方 17/18/20、低秩方案 18/19/25；k=5 的 10-trial
+   低秩方案 **46/50（92%）vs 38/50（76%）**，配对 McNemar `p≈0.022`，C4 5→9、
+   C5 7→10。k=5 的 5-trial 25/25 在扩展后为 46/50，100% 有乐观偏差但 92% 仍显著
+   优于旧配方。
 
 ## 4. 结论与建议
 
 1. **默认推荐 `lowrank_low`**：冻结视觉主干与动作 MLP，视觉 adapter 1e-4 主导迁移，
-   interface 1e-4，低秩动作适配器 rank=32、2e-5 做稳定增益。seed 8 的 10-trial
-   40/50（80%）vs 旧配方 36/50（72%），C3 9/10、C5 7/10；seed 9 的 5-trial 也
-   方向一致（18/25 vs 16/25），但 C3 有种子波动；可训练参数从 8.73M 降至 5.82M。
+   interface 1e-4，低秩动作适配器 rank=32、2e-5 做稳定增益。seed 8 的 k=3 10-trial
+   40/50（80%）vs 旧配方 36/50（72%），k=5 10-trial 为 **46/50（92%）vs 38/50
+   （76%）**（配对 `p≈0.022`）；seed 9 的 k=3 5-trial 方向一致（18/25 vs 16/25），
+   但 C3 有种子波动；可训练参数从 8.73M 降至 5.82M。
 2. **如果任务以长程 / OOV 为主且能接受相对位置退化**，可用 `stable_residual`
-   （C5 9/10，C3 6/10，40/50）。
+   （k=3 的 C5 9/10，C3 6/10，40/50）；`cva_all_low` 也呈现类似画像（C5 9/10、
+   C3 6/10、39/50）。
 3. **如果必须保住 C3 且不要求 C5 提升**，旧完整动作头配方（C3 8/10、C5 3/10、
    36/50）仍是一个保守选择；低秩方案在 10-trial 上为 40/50 vs 36/50，但差异不显著。
 4. **不要把 adapter LR 单独提高当作收益**：`adapter_high_full` 说明它本身不足以
@@ -252,7 +283,8 @@ running stats。原始 `CNNBPTTPolicy` 的 task-ID 推理路径保持不变；�
 5. **条件化视觉 adapter / 两阶段校准目前不推荐**：`cva_stable` 的 C5 退化、
    `cva_full` 无净收益、两阶段的 C3 未恢复，都说明需要更多数据和更细的组件消融；
    不应把 `cva_full` 的 18/25 当作可靠收益。
-6. **零样本仍是未解问题**：当前 40 任务 ×3 示范规模下，本架构仍为 0/10。
+6. **零样本仍是未解问题**：当前 40 任务 ×3 示范规模下，control、stable-residual、
+   lowrank 三种动作模块均为 0/10。
 
 ## 5. 复现
 
@@ -317,8 +349,8 @@ running stats。原始 `CNNBPTTPolicy` 的 task-ID 推理路径保持不变；�
 
 新增 [`arch/tests/test_adapter_centric.py`](arch/tests/test_adapter_centric.py) 覆盖：
 CVA / 低秩适配器 / 旁路残差的精确初始化等价、条件与位置生效、训练/梯度流、
-模块分组、输入布局、checkpoint 往返与可训练性。全套为 **120 passed**
-（原 49 + 旧 arch 57 + 新增 14）。
+模块分组、输入布局、checkpoint 往返与可训练性。全套为 **122 passed**
+（原 49 + 旧 arch 57 + 新增 16）。
 
 ## 6. 局限与下一步
 
@@ -327,18 +359,21 @@ CVA / 低秩适配器 / 旁路残差的精确初始化等价、条件与位置�
    需要新的任务族/场景族复验。第二训练 seed 的 5-trial 结果见第 7 节。
 2. **任务画像取舍**：低秩方案 C5 7/10、C3 9/10；旁路残差 C5 9/10、C3 6/10。
    “8 步/相对位置/长程”三类能力尚未统一；C4 仍 6/10。
-3. **CVA 只做了组合消融**：FiLM、query offset、2D 位置被一起加入；`cva_stable`
-   的 C5 退化可能来自其中某个组件或 adapter LR/容量，而 `cva_full` 无净收益。
-   需要逐组件消融和更低 LR 的复验，不能据此否定所有条件化视觉 adapter。
-4. **低秩超参**：rank 固定为 32（未做 rank 网格）；lr=2e-5 是在 5-trial 上与 1e-4
-   比较后选的（仅高 1 个 episode，不显著），未对 lowrank 做 10-trial 多 seed 验证
-   （seed 9 只做了 5-trial）；也未测试低秩适配器与多视角/时序/多尺度的组合。
+3. **CVA 已做组件拆解，但仍不推荐**：见 [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)
+   第 1 节；PE-only 与基座持平、FiLM/query 单独更差、全开 10-trial 为 39/50。
+   只测了当前 adapter lr=1e-4 与当前动作模块组合，未测更低/更高 lr 或与
+   stable_residual 的所有组合，不能据此否定所有条件化视觉 adapter。
+4. **低秩超参**：已做 rank=16/32/64 与 lr=1e-5/2e-5/5e-5/1e-4 的 5-trial 扫描
+   （rank 32 最优、lr 1e-5–5e-5 持平）；未做最优点的多 seed 10-trial 网格，
+   也未测试低秩适配器与多视角/时序/多尺度的组合。output-only 的 10-trial 复验
+   为 39/50，低于 hidden+output 的 40/50，默认保留 hidden+output。
 5. **两阶段方案**只试了“10 epoch frozen + 3 epoch full head”一种配置；不排除更短
    校准或更低 LR 能更好保留 C5，但当前证据不支持把它作为默认。
-6. **零样本未改善**：40 任务 ×3 示范的 `lowrank_low` 为 0/10；没有做 40 任务上的
-   完整动作原生联合预训练或解冻 backbone。
-7. **未测**：k=1/k=5 的复杂任务新架构对照、更多复杂任务、原始 5 个简单任务的
-   回归检查、多视角 + 低秩动作适配器组合，以及完整 LIBERO-90 评测。
+6. **零样本未改善**：40 任务 ×3 示范的 control / stable-residual / lowrank 均为
+   0/10；没有做 40 任务上的完整动作原生联合预训练或解冻 backbone。
+7. **未测**：更多复杂任务族、原始 5 个简单任务的回归检查、多视角 + 低秩动作
+   适配器组合、CVA 与 stable_residual 的完整组合，以及完整 LIBERO-90 评测。
+   k=1/k=5 数据预算、CVA 组件、rank/lr、动作 hidden/output 已在本轮补测。
 
 ## 7. seed 9 复验（5-trial）
 
@@ -356,4 +391,5 @@ seed 9 采用与 seed 8 相同的 5-trial 协议；runner 把 `--seed 9` 同时�
 - 与 seed 8 一致的是 C5 提升（2→4）与整体方向；不一致的是 C3（seed 8 低秩 4/5、
   seed 9 低秩 1/5），说明相对位置任务的方差很大，不能把单 seed 的 C3 9/10
   当作稳定结论。
-- 零样本只在 seed 8 上测了 `lowrank_low`（0/10）；未做第二 seed 或 5-trial 零样本。
+- 零样本只在 seed 8 上测了 control / stable-residual / lowrank（均 0/10，见第 3.4 节）；
+  未做第二 seed 或 5-trial 零样本。

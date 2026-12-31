@@ -267,7 +267,7 @@ done
 
 机器可读汇总：`results/arch_complex_summary.json`。测试：提交 `fa46e00` 当时为现有
 49 个单元测试 + 新增 57 个 arch 测试，共 **106 passed**；后续 adapter-centric
-工作追加 14 个测试，当前全集为 **120 passed**。
+工作追加 16 个测试，当前全集为 **122 passed**。
 
 ## 7. 局限与未尝试
 

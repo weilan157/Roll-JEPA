@@ -115,6 +115,9 @@ class ConditionedVisualAdapter(nn.Module):
         hidden_dim: int = 256,
         max_position_tokens: int = 49,
         dropout: float = 0.0,
+        use_position: bool = True,
+        use_film: bool = True,
+        use_query: bool = True,
     ) -> None:
         super().__init__()
         if query_num <= 0 or embed_dim <= 0 or feature_dim <= 0 or condition_dim <= 0:
@@ -130,6 +133,9 @@ class ConditionedVisualAdapter(nn.Module):
         self.hidden_dim = int(hidden_dim)
         self.max_position_tokens = int(max_position_tokens)
         self.dropout = float(dropout)
+        self.use_position = bool(use_position)
+        self.use_film = bool(use_film)
+        self.use_query = bool(use_query)
         # Populated by ``from_base``.  Defining them here as None makes the
         # module's state-dict layout explicit for introspection and tests.
         self.input_norm: nn.LayerNorm | None = None
@@ -137,28 +143,43 @@ class ConditionedVisualAdapter(nn.Module):
         self.query_tokens: nn.Parameter | None = None
         self.self_attention: nn.TransformerEncoder | None = None
         self.norm: nn.LayerNorm | None = None
-        self.position_embedding = nn.Parameter(
-            torch.zeros(1, self.max_position_tokens, self.embed_dim)
-        )
-        self.condition_norm = nn.LayerNorm(self.condition_dim)
-        self.condition_film = nn.Sequential(
-            nn.Linear(self.condition_dim, self.hidden_dim),
-            nn.GELU(),
-            nn.Dropout(self.dropout),
-            nn.Linear(self.hidden_dim, 2 * self.embed_dim),
-        )
-        self.condition_query = nn.Linear(
-            self.condition_dim, self.query_num * self.embed_dim
-        )
+        if self.use_position:
+            self.position_embedding = nn.Parameter(
+                torch.zeros(1, self.max_position_tokens, self.embed_dim)
+            )
+        else:
+            self.register_parameter("position_embedding", None)
+        if self.use_film or self.use_query:
+            self.condition_norm = nn.LayerNorm(self.condition_dim)
+        else:
+            self.condition_norm = None
+        if self.use_film:
+            self.condition_film = nn.Sequential(
+                nn.Linear(self.condition_dim, self.hidden_dim),
+                nn.GELU(),
+                nn.Dropout(self.dropout),
+                nn.Linear(self.hidden_dim, 2 * self.embed_dim),
+            )
+        else:
+            self.condition_film = None
+        if self.use_query:
+            self.condition_query = nn.Linear(
+                self.condition_dim, self.query_num * self.embed_dim
+            )
+        else:
+            self.condition_query = None
         self._zero_init_new_paths()
 
     def _zero_init_new_paths(self) -> None:
-        nn.init.zeros_(self.position_embedding)
-        last_film = self.condition_film[-1]
-        nn.init.zeros_(last_film.weight)
-        nn.init.zeros_(last_film.bias)
-        nn.init.zeros_(self.condition_query.weight)
-        nn.init.zeros_(self.condition_query.bias)
+        if self.position_embedding is not None:
+            nn.init.zeros_(self.position_embedding)
+        if self.condition_film is not None:
+            last_film = self.condition_film[-1]
+            nn.init.zeros_(last_film.weight)
+            nn.init.zeros_(last_film.bias)
+        if self.condition_query is not None:
+            nn.init.zeros_(self.condition_query.weight)
+            nn.init.zeros_(self.condition_query.bias)
 
     @classmethod
     def from_base(
@@ -169,6 +190,9 @@ class ConditionedVisualAdapter(nn.Module):
         hidden_dim: int = 256,
         max_position_tokens: int = 49,
         dropout: float = 0.0,
+        use_position: bool = True,
+        use_film: bool = True,
+        use_query: bool = True,
     ) -> "ConditionedVisualAdapter":
         """Build a conditioned adapter that starts exactly at ``base_adapter``."""
         query_tokens = getattr(base_adapter, "query_tokens", None)
@@ -184,6 +208,9 @@ class ConditionedVisualAdapter(nn.Module):
             hidden_dim=hidden_dim,
             max_position_tokens=max_position_tokens,
             dropout=dropout,
+            use_position=use_position,
+            use_film=use_film,
+            use_query=use_query,
         )
         # Copy, rather than share, the base modules: training the conditioned
         # adapter must not mutate the frozen base encoder stored alongside it.
@@ -204,6 +231,9 @@ class ConditionedVisualAdapter(nn.Module):
             "hidden_dim": self.hidden_dim,
             "max_position_tokens": self.max_position_tokens,
             "dropout": self.dropout,
+            "use_position": self.use_position,
+            "use_film": self.use_film,
+            "use_query": self.use_query,
         }
 
     def _apply_position_embedding(self, tokens: torch.Tensor) -> torch.Tensor:
@@ -233,9 +263,10 @@ class ConditionedVisualAdapter(nn.Module):
             )
         batch = int(features.shape[0])
         projected = self.feature_proj(self.input_norm(features))
-        projected = self._apply_position_embedding(projected)
+        if self.use_position:
+            projected = self._apply_position_embedding(projected)
         queries = self.query_tokens.expand(batch, -1, -1)
-        if condition is not None:
+        if condition is not None and (self.use_film or self.use_query):
             if condition.ndim != 2 or int(condition.shape[0]) != batch:
                 raise ValueError(
                     f"Expected condition [B, condition_dim] with B={batch}, "
@@ -246,11 +277,13 @@ class ConditionedVisualAdapter(nn.Module):
                     f"Expected condition_dim={self.condition_dim}, got {condition.shape[1]}"
                 )
             cond = self.condition_norm(condition.to(dtype=projected.dtype))
-            film = self.condition_film(cond).to(dtype=projected.dtype)
-            scale, shift = film.chunk(2, dim=-1)
-            projected = projected * (1.0 + scale.unsqueeze(1)) + shift.unsqueeze(1)
-            offset = self.condition_query(cond).to(dtype=queries.dtype)
-            queries = queries + offset.reshape(batch, self.query_num, self.embed_dim)
+            if self.use_film:
+                film = self.condition_film(cond).to(dtype=projected.dtype)
+                scale, shift = film.chunk(2, dim=-1)
+                projected = projected * (1.0 + scale.unsqueeze(1)) + shift.unsqueeze(1)
+            if self.use_query:
+                offset = self.condition_query(cond).to(dtype=queries.dtype)
+                queries = queries + offset.reshape(batch, self.query_num, self.embed_dim)
         joined = torch.cat([queries, projected], dim=1)
         joined = self.self_attention(joined)
         pooled = self.norm(joined[:, : self.query_num])
@@ -345,28 +378,44 @@ class StableActionAdapter(nn.Module):
         rank: int = 32,
         dropout: float = 0.0,
         init_gate: float = 1.0,
+        use_hidden: bool = True,
+        use_output: bool = True,
     ) -> None:
         super().__init__()
         if hidden_dim <= 0 or action_dim <= 0 or rank <= 0:
             raise ValueError("hidden_dim, action_dim and rank must be positive")
         if not 0.0 <= float(dropout) < 1.0:
             raise ValueError("dropout must be in [0, 1)")
+        if not (use_hidden or use_output):
+            raise ValueError("at least one of use_hidden/use_output must be True")
         self.hidden_dim = int(hidden_dim)
         self.action_dim = int(action_dim)
         self.rank = int(rank)
         self.dropout = float(dropout)
         self.init_gate = float(init_gate)
-        self.hidden_down = nn.Linear(self.hidden_dim, self.rank)
-        self.hidden_up = nn.Linear(self.rank, self.hidden_dim)
-        self.out_down = nn.Linear(self.hidden_dim, self.rank)
-        self.out_up = nn.Linear(self.rank, self.action_dim)
+        self.use_hidden = bool(use_hidden)
+        self.use_output = bool(use_output)
+        if self.use_hidden:
+            self.hidden_down = nn.Linear(self.hidden_dim, self.rank)
+            self.hidden_up = nn.Linear(self.rank, self.hidden_dim)
+        else:
+            self.hidden_down = None
+            self.hidden_up = None
+        if self.use_output:
+            self.out_down = nn.Linear(self.hidden_dim, self.rank)
+            self.out_up = nn.Linear(self.rank, self.action_dim)
+        else:
+            self.out_down = None
+            self.out_up = None
         self.act = nn.GELU()
         self.drop = nn.Dropout(self.dropout)
         self.gate = nn.Parameter(torch.tensor(self.init_gate, dtype=torch.float32))
-        nn.init.zeros_(self.hidden_up.weight)
-        nn.init.zeros_(self.hidden_up.bias)
-        nn.init.zeros_(self.out_up.weight)
-        nn.init.zeros_(self.out_up.bias)
+        if self.hidden_up is not None:
+            nn.init.zeros_(self.hidden_up.weight)
+            nn.init.zeros_(self.hidden_up.bias)
+        if self.out_up is not None:
+            nn.init.zeros_(self.out_up.weight)
+            nn.init.zeros_(self.out_up.bias)
 
     def config_dict(self) -> dict[str, Any]:
         return {
@@ -375,6 +424,8 @@ class StableActionAdapter(nn.Module):
             "rank": self.rank,
             "dropout": self.dropout,
             "init_gate": self.init_gate,
+            "use_hidden": self.use_hidden,
+            "use_output": self.use_output,
         }
 
     def forward(self, hidden: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -383,10 +434,18 @@ class StableActionAdapter(nn.Module):
             raise ValueError(
                 f"Expected hidden [B, {self.hidden_dim}], got {tuple(hidden.shape)}"
             )
-        delta_hidden = self.hidden_up(self.drop(self.act(self.hidden_down(hidden))))
-        adapted_hidden = hidden + self.gate * delta_hidden
-        delta_action = self.out_up(self.drop(self.act(self.out_down(adapted_hidden))))
-        return adapted_hidden, self.gate * delta_action
+        adapted_hidden = hidden
+        if self.use_hidden:
+            delta_hidden = self.hidden_up(self.drop(self.act(self.hidden_down(hidden))))
+            adapted_hidden = hidden + self.gate * delta_hidden
+        if self.use_output:
+            delta_action = self.out_up(
+                self.drop(self.act(self.out_down(adapted_hidden)))
+            )
+            delta_action = self.gate * delta_action
+        else:
+            delta_action = hidden.new_zeros((hidden.shape[0], self.action_dim))
+        return adapted_hidden, delta_action
 
 
 class AdapterCentricPolicy(nn.Module):
@@ -796,6 +855,7 @@ def load_adapter_centric_checkpoint(
             )
         from_base_keys = (
             "condition_dim", "hidden_dim", "max_position_tokens", "dropout",
+            "use_position", "use_film", "use_query",
         )
         visual_adapter = ConditionedVisualAdapter.from_base(
             base_model.online_encoder.adapter,

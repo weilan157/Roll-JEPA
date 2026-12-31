@@ -285,6 +285,325 @@
         }
       }
     },
+    "ac_cva_pe_low_k3": {
+      "description": "CVA position-only + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_film_low_k3": {
+      "description": "CVA FiLM-only + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_query_low_k3": {
+      "description": "CVA query-offset-only + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_all_low_k3": {
+      "description": "CVA position+FiLM+query + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 20,
+      "total_episodes": 25,
+      "success_rate": 0.8,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_r16_k3": {
+      "description": "low-rank rank=16, lr=2e-5",
+      "trials": 5,
+      "total_successes": 15,
+      "total_episodes": 25,
+      "success_rate": 0.6,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_r64_k3": {
+      "description": "low-rank rank=64, lr=2e-5",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 0,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_lr5e5_k3": {
+      "description": "low-rank rank=32, lr=5e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_lr1e5_k3": {
+      "description": "low-rank rank=32, lr=1e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_hidden_only_k3": {
+      "description": "low-rank hidden branch only",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_output_only_k3": {
+      "description": "low-rank output branch only",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_adapter_low_k3": {
+      "description": "low-rank action adapter with adapter lr=2e-5",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 1,
+          "episodes": 5
+        }
+      }
+    },
     "baseline_strong_k3": {
       "description": "上一轮强基线（旧训练管线，interface_adapter_action）",
       "trials": 5,
@@ -431,6 +750,124 @@
           "episodes": 10
         }
       }
+    },
+    "ac_cva_all_low_k3_t10": {
+      "description": "CVA + low-rank action adapter（10 trials/task）",
+      "trials": 10,
+      "total_successes": 39,
+      "total_episodes": 50,
+      "success_rate": 0.78,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 9,
+          "episodes": 10
+        }
+      }
+    },
+    "ac_lowrank_output_only_k3_t10": {
+      "description": "output-only low-rank action adapter（10 trials/task）",
+      "trials": 10,
+      "total_successes": 39,
+      "total_episodes": 50,
+      "success_rate": 0.78,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 9,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 5,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 9,
+          "episodes": 10
+        }
+      }
+    }
+  },
+  "k5_validation_10_trial": {
+    "ac_control_orig_k5_t10": {
+      "description": "旧强配方 k=5（10 trials/task）",
+      "trials": 10,
+      "total_successes": 38,
+      "total_episodes": 50,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 5,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 7,
+          "episodes": 10
+        }
+      }
+    },
+    "ac_lowrank_low_k5_t10": {
+      "description": "低秩动作适配器 k=5（10 trials/task）",
+      "trials": 10,
+      "total_successes": 46,
+      "total_episodes": 50,
+      "success_rate": 0.92,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 9,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 9,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 10,
+          "episodes": 10
+        }
+      }
     }
   },
   "seed9_5_trial": {
@@ -494,8 +931,8 @@
     }
   },
   "zero_shot": {
-    "ac_zeroshot_lowrank_low": {
-      "description": "40 tasks x3 demos, low-rank action adapter",
+    "ac_zeroshot_control_orig": {
+      "description": "旧强基线配方（40 tasks x3 demos, 5 epochs）",
       "trials": 2,
       "total_successes": 0,
       "total_episodes": 10,
@@ -520,6 +957,681 @@
         "c5_frying_pan": {
           "successes": 0,
           "episodes": 2
+        }
+      }
+    },
+    "ac_zeroshot_stable_residual": {
+      "description": "base adapter 1e-4 + stable residual（40 tasks x3 demos）",
+      "trials": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c2_moka_stove": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c3_red_mug_caddy": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c4_milk_basket": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c5_frying_pan": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    },
+    "ac_zeroshot_lowrank_low": {
+      "description": "base adapter 1e-4 + low-rank action adapter（40 tasks x3 demos）",
+      "trials": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c2_moka_stove": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c3_red_mug_caddy": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c4_milk_basket": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c5_frying_pan": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    }
+  },
+  "cva_components_5_trial": {
+    "ac_lowrank_low_k3": {
+      "description": "base adapter（无 CVA）+ low-rank 动作适配器（reference）",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_pe_low_k3": {
+      "description": "仅 7x7 网格位置嵌入（+18,816 params）",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_film_low_k3": {
+      "description": "仅条件 FiLM（+296,704 params）",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_query_low_k3": {
+      "description": "仅条件 query offset（+148,608 params）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_all_low_k3": {
+      "description": "位置 + FiLM + query 全开（+463,360 params）",
+      "trials": 5,
+      "total_successes": 20,
+      "total_episodes": 25,
+      "success_rate": 0.8,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    }
+  },
+  "lowrank_sweep_5_trial": {
+    "ac_lowrank_r16_k3": {
+      "description": "rank=16, lr=2e-5",
+      "trials": 5,
+      "total_successes": 15,
+      "total_episodes": 25,
+      "success_rate": 0.6,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k3": {
+      "description": "rank=32, lr=2e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_r64_k3": {
+      "description": "rank=64, lr=2e-5",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 0,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_lr1e5_k3": {
+      "description": "rank=32, lr=1e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_lr5e5_k3": {
+      "description": "rank=32, lr=5e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_high_k3": {
+      "description": "rank=32, lr=1e-4",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    }
+  },
+  "action_components_5_trial": {
+    "ac_lowrank_hidden_only_k3": {
+      "description": "仅 hidden 低秩残差",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_output_only_k3": {
+      "description": "仅 output 低秩残差",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k3": {
+      "description": "hidden + output 低秩残差",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_adapter_low_k3": {
+      "description": "hidden + output，但 adapter lr=2e-5",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 1,
+          "episodes": 5
+        }
+      }
+    }
+  },
+  "budget_k_5_trial": {
+    "ac_control_orig_k1": {
+      "description": "旧强配方 k=1（1 demo）",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 1,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_control_orig_k3": {
+      "description": "旧强配方 k=3（3 demos）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_control_orig_k5": {
+      "description": "旧强配方 k=5（5 demos）",
+      "trials": 5,
+      "total_successes": 20,
+      "total_episodes": 25,
+      "success_rate": 0.8,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k1": {
+      "description": "低秩动作适配器 k=1（1 demo）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k3": {
+      "description": "低秩动作适配器 k=3（3 demos）",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k5": {
+      "description": "低秩动作适配器 k=5（5 demos）",
+      "trials": 5,
+      "total_successes": 25,
+      "total_episodes": 25,
+      "success_rate": 1.0,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
         }
       }
     }
@@ -782,6 +1894,325 @@
         },
         "c5_frying_pan": {
           "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_pe_low_k3": {
+      "description": "CVA position-only + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_film_low_k3": {
+      "description": "CVA FiLM-only + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_query_low_k3": {
+      "description": "CVA query-offset-only + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_all_low_k3": {
+      "description": "CVA position+FiLM+query + low-rank action adapter",
+      "trials": 5,
+      "total_successes": 20,
+      "total_episodes": 25,
+      "success_rate": 0.8,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_r16_k3": {
+      "description": "low-rank rank=16, lr=2e-5",
+      "trials": 5,
+      "total_successes": 15,
+      "total_episodes": 25,
+      "success_rate": 0.6,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_r64_k3": {
+      "description": "low-rank rank=64, lr=2e-5",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 0,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_lr5e5_k3": {
+      "description": "low-rank rank=32, lr=5e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_lr1e5_k3": {
+      "description": "low-rank rank=32, lr=1e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_hidden_only_k3": {
+      "description": "low-rank hidden branch only",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_output_only_k3": {
+      "description": "low-rank output branch only",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_adapter_low_k3": {
+      "description": "low-rank action adapter with adapter lr=2e-5",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 1,
           "episodes": 5
         }
       }

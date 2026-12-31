@@ -322,6 +322,106 @@ def test_policy_validates_shapes(tmp_path):
         )
 
 
+def test_conditioned_adapter_component_flags(tmp_path):
+    _, model, _, _, _ = _make_bundle(tmp_path)
+    base_adapter = model.online_encoder.adapter
+    tokens = torch.randn(3, 49, base_adapter.feature_proj.in_features)
+    with torch.no_grad():
+        base_out = base_adapter(tokens).squeeze(1)
+        cond_a = torch.randn(3, 16, generator=torch.Generator().manual_seed(1))
+        cond_b = torch.randn(3, 16, generator=torch.Generator().manual_seed(2))
+
+    cases = [
+        (False, False, False, 0),
+        (True, False, False, 49 * 16),
+        (False, True, False, 2 * 16 + 16 * 256 + 256 + 256 * 32 + 32),
+        (False, False, True, 2 * 16 + 16 * 16 + 16),
+        (True, True, True, None),
+    ]
+    for use_position, use_film, use_query, new_param_count in cases:
+        adapter = ConditionedVisualAdapter.from_base(
+            base_adapter,
+            condition_dim=16,
+            use_position=use_position,
+            use_film=use_film,
+            use_query=use_query,
+        ).eval()
+        with torch.no_grad():
+            out = adapter(tokens, condition=cond_a)
+            torch.testing.assert_close(out, base_out, atol=1e-6, rtol=1e-5)
+            if not (use_film or use_query):
+                # Without condition pathways, the condition has no effect.
+                torch.testing.assert_close(
+                    adapter(tokens, condition=cond_b), out, atol=0.0, rtol=0.0
+                )
+        if new_param_count is not None:
+            base_params = sum(p.numel() for p in base_adapter.parameters())
+            assert sum(p.numel() for p in adapter.parameters()) == base_params + new_param_count
+        if use_position and not use_film and not use_query:
+            with torch.no_grad():
+                adapter.position_embedding.normal_(std=0.05)
+                assert not torch.allclose(adapter(tokens, condition=cond_a), out, atol=1e-5)
+        if use_film and not use_position and not use_query:
+            with torch.no_grad():
+                adapter.condition_film[-1].weight.normal_(std=0.05)
+                a = adapter(tokens, condition=cond_a)
+                b = adapter(tokens, condition=cond_b)
+                assert not torch.allclose(a, b, atol=1e-5)
+        if use_query and not use_position and not use_film:
+            with torch.no_grad():
+                adapter.condition_query.weight.normal_(std=0.05)
+                a = adapter(tokens, condition=cond_a)
+                b = adapter(tokens, condition=cond_b)
+                assert not torch.allclose(a, b, atol=1e-5)
+
+
+def test_lowrank_action_adapter_component_flags(tmp_path):
+    _, model, encoder, conditions, _ = _make_bundle(tmp_path)
+    pixels = _uint8_pixels(batch=2)
+    state = torch.zeros(2, 7)
+    hidden = torch.randn(2, model.action_output.in_features)
+    counts = {}
+    for use_hidden, use_output in ((True, False), (False, True), (True, True)):
+        policy = build_adapter_centric_policy(
+            None, model, encoder, adapter_mode="base", action_mode="lowrank",
+            action_adapter_kwargs={"rank": 32, "use_hidden": use_hidden, "use_output": use_output},
+        ).eval()
+        adapter = policy.action_adapter
+        counts[(use_hidden, use_output)] = sum(p.numel() for p in adapter.parameters())
+        assert (adapter.hidden_down is not None) is use_hidden
+        assert (adapter.out_down is not None) is use_output
+        with torch.no_grad():
+            action = policy.predict_action(pixels, state, conditions[:2])
+            base = QwenFusionPolicy(model, encoder).predict_action(
+                pixels[:, 0], state, conditions[:2]
+            )
+            adapted, delta = adapter(hidden)
+            torch.testing.assert_close(action, base, atol=1e-6, rtol=1e-5)
+            torch.testing.assert_close(adapted, hidden, atol=0.0, rtol=0.0)
+            assert torch.count_nonzero(delta) == 0
+            if use_hidden:
+                adapter.hidden_up.weight.normal_(std=0.02)
+            if use_output:
+                adapter.out_up.weight.normal_(std=0.02)
+            new_action = policy.predict_action(pixels, state, conditions[:2])
+            adapted2, delta2 = adapter(hidden)
+            assert not torch.allclose(new_action, base, atol=1e-6)
+            if use_output:
+                assert not torch.equal(delta2, torch.zeros_like(delta2))
+            else:
+                assert torch.count_nonzero(delta2) == 0
+            if use_hidden:
+                assert not torch.allclose(adapted2, hidden, atol=1e-6)
+            else:
+                torch.testing.assert_close(adapted2, hidden, atol=0.0, rtol=0.0)
+    assert counts[(True, True)] == counts[(True, False)] + counts[(False, True)] - 1
+    with pytest.raises(ValueError):
+        build_adapter_centric_policy(
+            None, model, encoder, adapter_mode="base", action_mode="lowrank",
+            action_adapter_kwargs={"rank": 32, "use_hidden": False, "use_output": False},
+        )
+
+
 # ---------------------------------------------------------------------------
 # Checkpoint I/O
 # ---------------------------------------------------------------------------

@@ -137,7 +137,8 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md) | k=1/3/5 少样本泛化消融报告（模块/初始化/预算/回放） |
 | [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md) | 复杂任务上的 token cross-attention / 多视角时序 / flow+VQ 泛化实验 |
 | [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md) | 按模块职责改进的 adapter-centric 架构与低秩动作适配器实验 |
-| [arch/](arch/) | 架构路线实现、训练/评测脚本与 71 个单元测试 |
+| [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md) | CVA 组件、rank/lr、动作 hidden/output、k=1/3/5 与零样本消融补全 |
+| [arch/](arch/) | 架构路线实现、训练/评测脚本与 73 个单元测试 |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
 | [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
@@ -415,9 +416,30 @@ cp /path/to/roll_jepa_epoch_45.pt checkpoints/llm_qwen35_fusion/roll_jepa_epoch_
   （C5 2→4、C4 2→3，但 C3 2→1）；C3 的种子间波动仍需更多任务确认。
 - 40 任务 ×3 示范训练的 `lowrank_low` 在复杂任务上零样本仍为 **0/10**；本架构没有
   解决零样本问题。
+
+**第二轮消融补全**（详见 [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)）：
+
+| k | 旧配方 5-trial | `lowrank_low` 5-trial | 旧配方 10-trial | `lowrank_low` 10-trial |
+|---:|---:|---:|---:|---:|
+| 1 | 17/25 | 18/25 | - | - |
+| 3 | 18/25 | 19/25 | 36/50 | 40/50 |
+| 5 | 20/25 | **25/25** | 38/50（76%） | **46/50（92%）** |
+
+- k=5 的 10-trial 是配对 McNemar **p≈0.022**（+9/−1）：C4 5/10→9/10、C5 7/10→10/10、
+  C2 6/10→8/10，C3 10/10→9/10；5-trial 的 25/25 有乐观偏差，但 92% vs 76% 的提升成立。
+- CVA 组件拆解：PE-only 19/25、FiLM-only 17/25、query-only 18/25、三项全开 20/25；
+  全开 10-trial 为 39/50（C5 9/10、C3 6/10），没有超过 `lowrank_low` 的 40/50。
+- 动作适配器：hidden-only 18/25、output-only 19/25（仅 36k 参数）、hidden+output
+  19/25；output-only 的 10-trial 为 39/50，低于 hidden+output 的 40/50，默认保留
+  hidden+output；adapter lr 降回 2e-5 后仅 16/25（C5 1/5），支持 adapter 高学习率
+  是主要迁移预算。
+- 零样本补测：`control_orig`、`stable_residual`、`lowrank_low` 在 40 任务 ×3 示范下
+  均为 **0/10**。
+
 - 局限：5 个任务、主结果单训练 seed、零样本 2 trials/task；CVA 与两阶段的负结果
-  只覆盖当前配置；低秩 rank 固定为 32，lr 仅在 5-trial 上比较了 1e-4/2e-5，
-  未做 rank 网格或 lowrank 的 10-trial 多 seed 复验（seed 9 只做 5-trial）。
+  只覆盖当前配置；低秩 rank/lr 已做 5-trial 扫描（rank 16/32/64、lr 1e-5–1e-4），
+  未做 rank/lr 网格的多 seed 10-trial 复验；output-only 的 10-trial 为 39/50，
+  低于 hidden+output 的 40/50。
 
 ## 异步接入
 
@@ -475,8 +497,8 @@ while not done:
    完成首轮零样本/3-shot 对照（见 [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md)），
    但同样只有 5 个任务、单 seed，且未做新架构的 k=1/5。见
    [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md)。
-8. **adapter-centric 改进仍是方向性证据**：5 个复杂任务、主结果 seed 8、3-shot
-   10-trial 共 50 episodes；`lowrank_low` 与 `stable_residual` 均为 40/50，旧配方
-   36/50，整体配对 McNemar 不显著；C5 提升较强，C3/C4 仍有明显取舍，零样本
-   0/10。低秩 rank/lr 是在 5-trial 筛查后选择，CVA 与两阶段只测了当前配置。
-   见 [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md)。
+8. **adapter-centric 改进的统计边界**：5 个复杂任务、主结果 seed 8；k=3 的
+   10-trial 40/50 vs 36/50 整体不显著，但 k=5 的 10-trial 46/50 vs 38/50 配对
+   McNemar `p≈0.022`；k=1/3 仍属方向性证据。C3 有种子波动，C4 在 k=3 仍难。
+   零样本三种动作模块均 0/10。CVA 组件、rank/lr、动作 hidden/output 与 k=1/3/5
+   已补测，详见 [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)。
