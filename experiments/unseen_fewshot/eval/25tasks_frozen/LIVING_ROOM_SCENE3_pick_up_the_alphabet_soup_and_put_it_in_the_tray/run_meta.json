@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+  "task_index": 55,
+  "checkpoint": "experiments/unseen_fewshot/runs/frozen_baseline_41row/checkpoint_frozen_baseline.pt",
+  "checkpoint_sha256": "132a05b54f0a9e83dcaacf34b68215dc1a04d867d2dd9066da680f49f0a7c2c0",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T16:50:05",
+  "total_successes": 4,
+  "total_episodes": 10
+}

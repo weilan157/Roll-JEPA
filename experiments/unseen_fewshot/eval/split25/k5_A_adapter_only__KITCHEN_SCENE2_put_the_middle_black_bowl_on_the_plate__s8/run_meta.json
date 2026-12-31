@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE2_put_the_middle_black_bowl_on_the_plate",
+  "task_index": 14,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_A_adapter_only__KITCHEN_SCENE2_put_the_middle_black_bowl_on_the_plate__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "309b8d13dcda475799fa1a0e9f2350299c5c60c177410c6f03d0440c2dfaca7c",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T20:29:05",
+  "total_successes": 9,
+  "total_episodes": 10
+}

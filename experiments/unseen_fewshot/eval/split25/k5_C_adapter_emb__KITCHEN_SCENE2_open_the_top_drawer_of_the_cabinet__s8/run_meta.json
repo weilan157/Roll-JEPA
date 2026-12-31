@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+  "task_index": 11,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_C_adapter_emb__KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "813fa7430bf5aacca400be0206039a0569c5816bad947c4488d86292e50a7d5e",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T18:27:40",
+  "total_successes": 10,
+  "total_episodes": 10
+}

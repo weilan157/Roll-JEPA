@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 7,
+  "total_episodes": 10,
+  "success_rate": 0.7,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 88,
+      "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf",
+      "task_description": "pick up the book on the right and place it on the cabinet shelf",
+      "episodes": 10,
+      "successes": 7,
+      "success_rate": 0.7
+    }
+  },
+  "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf",
+  "task_index": 88
+}

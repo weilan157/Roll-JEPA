@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+  "task_index": 22,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_D_adapter_action__KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "044b6674e74639cc8aa970c096cb103a0ee1efc9a274c92f0896ced6840261d4",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T19:42:07",
+  "total_successes": 10,
+  "total_episodes": 10
+}

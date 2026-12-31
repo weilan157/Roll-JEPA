@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 9,
+  "total_episodes": 10,
+  "success_rate": 0.9,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 79,
+      "task_name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+      "task_description": "pick up the book and place it in the left compartment of the caddy",
+      "episodes": 10,
+      "successes": 9,
+      "success_rate": 0.9
+    }
+  },
+  "task_name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+  "task_index": 79
+}

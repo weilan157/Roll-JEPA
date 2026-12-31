@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 7,
+  "total_episodes": 10,
+  "success_rate": 0.7,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 62,
+      "task_name": "LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray",
+      "task_description": "pick up the salad dressing and put it in the tray",
+      "episodes": 10,
+      "successes": 7,
+      "success_rate": 0.7
+    }
+  },
+  "task_name": "LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray",
+  "task_index": 62
+}

@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 7,
+  "total_episodes": 10,
+  "success_rate": 0.7,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 68,
+      "task_name": "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+      "task_description": "put the yellow and white mug on the right plate",
+      "episodes": 10,
+      "successes": 7,
+      "success_rate": 0.7
+    }
+  },
+  "task_name": "LIVING_ROOM_SCENE5_put_the_yellow_and_white_mug_on_the_right_plate",
+  "task_index": 68
+}

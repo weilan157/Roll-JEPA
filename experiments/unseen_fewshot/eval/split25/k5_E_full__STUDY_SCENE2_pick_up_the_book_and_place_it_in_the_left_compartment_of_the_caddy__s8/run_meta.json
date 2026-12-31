@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+  "task_index": 79,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_E_full__STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "3b29b68c8f2160d090b0b29e360c5fbdfc8fd8ab2c135c2c5c8bee7bac2536a0",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T22:11:28",
+  "total_successes": 5,
+  "total_episodes": 10
+}

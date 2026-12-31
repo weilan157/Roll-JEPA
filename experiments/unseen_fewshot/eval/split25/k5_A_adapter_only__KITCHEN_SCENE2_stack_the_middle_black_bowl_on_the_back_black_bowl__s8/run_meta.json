@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+  "task_index": 17,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_A_adapter_only__KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "779ded083c3480ce2ee776cc287cd334b70d8303cad76be2e521812effe08f81",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T20:34:05",
+  "total_successes": 5,
+  "total_episodes": 10
+}

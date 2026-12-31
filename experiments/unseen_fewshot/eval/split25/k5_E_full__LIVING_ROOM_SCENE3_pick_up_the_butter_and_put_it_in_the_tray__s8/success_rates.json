@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 10,
+  "total_episodes": 10,
+  "success_rate": 1.0,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 56,
+      "task_name": "LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray",
+      "task_description": "pick up the butter and put it in the tray",
+      "episodes": 10,
+      "successes": 10,
+      "success_rate": 1.0
+    }
+  },
+  "task_name": "LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray",
+  "task_index": 56
+}

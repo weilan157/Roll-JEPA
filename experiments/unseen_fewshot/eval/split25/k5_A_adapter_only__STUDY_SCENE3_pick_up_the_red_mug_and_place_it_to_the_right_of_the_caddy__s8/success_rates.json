@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 5,
+  "total_episodes": 10,
+  "success_rate": 0.5,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 84,
+      "task_name": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+      "task_description": "pick up the red mug and place it to the right of the caddy",
+      "episodes": 10,
+      "successes": 5,
+      "success_rate": 0.5
+    }
+  },
+  "task_name": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+  "task_index": 84
+}

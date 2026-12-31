@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+  "task_index": 89,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_A_adapter_only__STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "f75618e03a14aafbd0c51f383096bd444f0a4dae21b7808faa95e470f41fc778",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T21:26:29",
+  "total_successes": 5,
+  "total_episodes": 10
+}

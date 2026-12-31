@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+  "task_index": 29,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_E_full__KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "860d105a1464b06ffeb8fa49ad7d49ab5c2ecb3e322b0c26e7d77e6b7af36d8d",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T21:47:44",
+  "total_successes": 10,
+  "total_episodes": 10
+}

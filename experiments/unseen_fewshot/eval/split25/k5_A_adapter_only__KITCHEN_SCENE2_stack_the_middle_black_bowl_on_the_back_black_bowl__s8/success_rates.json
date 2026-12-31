@@ -1,0 +1,23 @@
+{
+  "fixed_task_id": 40,
+  "num_trials_per_task": 10,
+  "task_count": 1,
+  "total_successes": 5,
+  "total_episodes": 10,
+  "success_rate": 0.5,
+  "complete": true,
+  "incomplete_tasks": [],
+  "failed_jobs": [],
+  "tasks": {
+    "0": {
+      "task_index": 17,
+      "task_name": "KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+      "task_description": "stack the middle black bowl on the back black bowl",
+      "episodes": 10,
+      "successes": 5,
+      "success_rate": 0.5
+    }
+  },
+  "task_name": "KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+  "task_index": 17
+}

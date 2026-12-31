@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+  "task_index": 12,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_B_act_emb__KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "7c38c7200c8de4a95e0fe729629a918befb46e4184eb1d9deb87ee43beb671ab",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T17:12:52",
+  "total_successes": 5,
+  "total_episodes": 10
+}

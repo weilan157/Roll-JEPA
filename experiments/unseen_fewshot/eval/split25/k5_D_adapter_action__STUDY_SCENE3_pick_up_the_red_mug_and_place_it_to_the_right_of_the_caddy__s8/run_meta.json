@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+  "task_index": 84,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_D_adapter_action__STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "fd4c9b5468ac24e3ab7c86fe7496e29be095f88ca6d9cffb4eca6b805cc3fe1a",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T20:10:09",
+  "total_successes": 8,
+  "total_episodes": 10
+}

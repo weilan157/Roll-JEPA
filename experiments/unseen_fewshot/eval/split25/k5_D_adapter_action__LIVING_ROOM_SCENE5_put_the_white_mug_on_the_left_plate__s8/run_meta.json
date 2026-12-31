@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate",
+  "task_index": 67,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_D_adapter_action__LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "eebf7c4f37670a6a6f62407626a5c40d2d0a5716786e79a424af62928a1db22c",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T20:02:22",
+  "total_successes": 9,
+  "total_episodes": 10
+}

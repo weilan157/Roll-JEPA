@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray",
+  "task_index": 56,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_C_adapter_emb__LIVING_ROOM_SCENE3_pick_up_the_butter_and_put_it_in_the_tray__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "437618331c645b058e874319e453988b1595f68f07a8d09d3a973a53612d572d",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T19:01:37",
+  "total_successes": 9,
+  "total_episodes": 10
+}

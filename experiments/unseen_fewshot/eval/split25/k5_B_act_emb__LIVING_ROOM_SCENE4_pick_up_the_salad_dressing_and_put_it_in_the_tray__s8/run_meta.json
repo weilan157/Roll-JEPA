@@ -1,0 +1,13 @@
+{
+  "task_suite": "libero_90",
+  "task_name": "LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray",
+  "task_index": 62,
+  "checkpoint": "experiments/unseen_fewshot/runs/k5_B_act_emb__LIVING_ROOM_SCENE4_pick_up_the_salad_dressing_and_put_it_in_the_tray__s8/checkpoint_finetune_epoch_3.pt",
+  "checkpoint_sha256": "c884acb835776530d167c7d2fd2297abc159b7d48462539e1ad052bd76d7d58f",
+  "fixed_task_id": 40,
+  "num_trials": 10,
+  "seed": 8,
+  "finished_at": "2026-12-30T17:56:48",
+  "total_successes": 6,
+  "total_episodes": 10
+}

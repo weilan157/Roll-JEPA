@@ -83,6 +83,24 @@ TRAIN_MODES = {
         "future_action_projection", "task_projection",
     ],
     "all": None,
+    # Split adaptation capabilities (Adapter / Action MLP / Task Embedding).
+    # A-E use the exact same settings as heads (adapter + action MLP +
+    # task_embedding; no future-feature / task_projection) so the comparison
+    # isolates the three adaptation knobs.
+    "A_adapter_only": ["online_encoder.adapter"],
+    "B_act_emb": [
+        "action_mlp", "action_output_norm", "action_output",
+        "task_embedding",
+    ],
+    "C_adapter_emb": ["online_encoder.adapter", "task_embedding"],
+    "D_adapter_action": [
+        "online_encoder.adapter", "action_mlp", "action_output_norm",
+        "action_output",
+    ],
+    "E_full": [
+        "online_encoder.adapter", "action_mlp", "action_output_norm",
+        "action_output", "task_embedding",
+    ],
     # Single-module ablations: each trains ONE candidate module on top of the
     # frozen base (no other trainable parameter).
     "only_adapter": ["online_encoder.adapter"],
