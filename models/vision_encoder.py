@@ -60,7 +60,7 @@ class ResNet18AdapterEncoder(nn.Module):
             dropout=config.model.vision_dropout,
         )
 
-    def forward(self, pixel_values):
+    def _layer4_tokens(self, pixel_values):
         backbone = self.backbone
         features = backbone.conv1(pixel_values)
         features = backbone.bn1(features)
@@ -70,8 +70,20 @@ class ResNet18AdapterEncoder(nn.Module):
         features = backbone.layer2(features)
         features = backbone.layer3(features)
         features = backbone.layer4(features)
-        features = features.flatten(2).transpose(1, 2)
-        return self.adapter(features).squeeze(1)
+        return features.flatten(2).transpose(1, 2)
+
+    def forward(self, pixel_values):
+        return self.adapter(self._layer4_tokens(pixel_values)).squeeze(1)
+
+    def encode_tokens(self, pixel_values):
+        """Return the 49 adapter input tokens [B, 49, embed_dim].
+
+        ``pixel_values`` must already be normalized. These are the tokens the
+        original adapter attends over; exposing them enables token-level
+        cross-attention without changing any weights or the pooled output.
+        """
+        features = self._layer4_tokens(pixel_values)
+        return self.adapter.feature_proj(self.adapter.input_norm(features))
 
 
 def create_vision_encoder(config):

@@ -1,0 +1,203 @@
+{
+  "tasks": [
+    "c1_bowl_drawer",
+    "c2_moka_stove",
+    "c3_red_mug_caddy",
+    "c4_milk_basket",
+    "c5_frying_pan"
+  ],
+  "runs": {
+    "baseline_mlp_zs": {
+      "protocol": "zero_shot",
+      "description": "wrist MLP interface (action-native, 40 tasks)",
+      "trials_per_task": 5,
+      "total_successes": 0,
+      "total_episodes": 25,
+      "success_rate": 0.0,
+      "per_task": {
+        "c1_bowl_drawer": "0/5",
+        "c2_moka_stove": "0/5",
+        "c3_red_mug_caddy": "0/5",
+        "c4_milk_basket": "0/5",
+        "c5_frying_pan": "0/5"
+      },
+      "failed_eval": []
+    },
+    "tca40_zs": {
+      "protocol": "zero_shot",
+      "description": "token cross-attention (40 tasks)",
+      "trials_per_task": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "per_task": {
+        "c1_bowl_drawer": "0/2",
+        "c2_moka_stove": "0/2",
+        "c3_red_mug_caddy": "0/2",
+        "c4_milk_basket": "0/2",
+        "c5_frying_pan": "0/2"
+      },
+      "failed_eval": []
+    },
+    "mv40_zs": {
+      "protocol": "zero_shot",
+      "description": "wrist+agentview fusion (40 tasks)",
+      "trials_per_task": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "per_task": {
+        "c1_bowl_drawer": "0/2",
+        "c2_moka_stove": "0/2",
+        "c3_red_mug_caddy": "0/2",
+        "c4_milk_basket": "0/2",
+        "c5_frying_pan": "0/2"
+      },
+      "failed_eval": []
+    },
+    "temporal40_zs": {
+      "protocol": "zero_shot",
+      "description": "wrist 3-frame temporal fusion (40 tasks)",
+      "trials_per_task": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "per_task": {
+        "c1_bowl_drawer": "0/2",
+        "c2_moka_stove": "0/2",
+        "c3_red_mug_caddy": "0/2",
+        "c4_milk_basket": "0/2",
+        "c5_frying_pan": "0/2"
+      },
+      "failed_eval": []
+    },
+    "flow40_zs_K1": {
+      "protocol": "zero_shot",
+      "description": "flow-matching K=1 (40 tasks)",
+      "trials_per_task": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "per_task": {
+        "c1_bowl_drawer": "0/2",
+        "c2_moka_stove": "0/2",
+        "c3_red_mug_caddy": "0/2",
+        "c4_milk_basket": "0/2",
+        "c5_frying_pan": "0/2"
+      },
+      "failed_eval": []
+    },
+    "flow40_zs_K8Q": {
+      "protocol": "zero_shot",
+      "description": "flow-matching K=8 + Q rerank (40 tasks)",
+      "trials_per_task": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "per_task": {
+        "c1_bowl_drawer": "0/2",
+        "c2_moka_stove": "0/2",
+        "c3_red_mug_caddy": "0/2",
+        "c4_milk_basket": "0/2",
+        "c5_frying_pan": "0/2"
+      },
+      "failed_eval": []
+    },
+    "baseline_strong_k3": {
+      "protocol": "few_shot_k3",
+      "description": "wrist baseline (interface_adapter_action, 10 ep, ilr 1e-4)",
+      "trials_per_task": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "per_task": {
+        "c1_bowl_drawer": "5/5",
+        "c2_moka_stove": "5/5",
+        "c3_red_mug_caddy": "4/5",
+        "c4_milk_basket": "2/5",
+        "c5_frying_pan": "2/5"
+      },
+      "failed_eval": []
+    },
+    "tca_k3": {
+      "protocol": "few_shot_k3",
+      "description": "token cross-attention (k=3)",
+      "trials_per_task": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "per_task": {
+        "c1_bowl_drawer": "5/5",
+        "c2_moka_stove": "5/5",
+        "c3_red_mug_caddy": "3/5",
+        "c4_milk_basket": "1/5",
+        "c5_frying_pan": "3/5"
+      },
+      "failed_eval": []
+    },
+    "multiview_k3": {
+      "protocol": "few_shot_k3",
+      "description": "wrist+agentview fusion (k=3)",
+      "trials_per_task": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "per_task": {
+        "c1_bowl_drawer": "5/5",
+        "c2_moka_stove": "5/5",
+        "c3_red_mug_caddy": "2/5",
+        "c4_milk_basket": "2/5",
+        "c5_frying_pan": "5/5"
+      },
+      "failed_eval": []
+    },
+    "temporal_k3": {
+      "protocol": "few_shot_k3",
+      "description": "wrist temporal fusion (k=3)",
+      "trials_per_task": 5,
+      "total_successes": 15,
+      "total_episodes": 25,
+      "success_rate": 0.6,
+      "per_task": {
+        "c1_bowl_drawer": "5/5",
+        "c2_moka_stove": "4/5",
+        "c3_red_mug_caddy": "4/5",
+        "c4_milk_basket": "1/5",
+        "c5_frying_pan": "1/5"
+      },
+      "failed_eval": []
+    },
+    "flowvq_k3_K1": {
+      "protocol": "few_shot_k3",
+      "description": "flow-matching K=1 (k=3)",
+      "trials_per_task": 5,
+      "total_successes": 12,
+      "total_episodes": 25,
+      "success_rate": 0.48,
+      "per_task": {
+        "c1_bowl_drawer": "4/5",
+        "c2_moka_stove": "4/5",
+        "c3_red_mug_caddy": "3/5",
+        "c4_milk_basket": "0/5",
+        "c5_frying_pan": "1/5"
+      },
+      "failed_eval": []
+    },
+    "flowvq_k3_K8Q": {
+      "protocol": "few_shot_k3",
+      "description": "flow-matching K=8 + Q rerank (k=3)",
+      "trials_per_task": 5,
+      "total_successes": 11,
+      "total_episodes": 25,
+      "success_rate": 0.44,
+      "per_task": {
+        "c1_bowl_drawer": "5/5",
+        "c2_moka_stove": "2/5",
+        "c3_red_mug_caddy": "2/5",
+        "c4_milk_basket": "0/5",
+        "c5_frying_pan": "2/5"
+      },
+      "failed_eval": []
+    }
+  }
+}

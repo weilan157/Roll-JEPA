@@ -135,6 +135,8 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [ZERO_SHOT_PI1.md](ZERO_SHOT_PI1.md) | π1 启发的零样本条件/动作实验与结论 |
 | [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) | 后续架构优化评审与优先级路线 |
 | [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md) | k=1/3/5 少样本泛化消融报告（模块/初始化/预算/回放） |
+| [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md) | 复杂任务上的 token cross-attention / 多视角时序 / flow+VQ 泛化实验 |
+| [arch/](arch/) | 三条架构路线实现、训练/评测脚本与 57 个单元测试 |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
 | [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
@@ -357,6 +359,28 @@ cp /path/to/roll_jepa_epoch_45.pt checkpoints/llm_qwen35_fusion/roll_jepa_epoch_
 单示范对相对位置任务（LR6）仍只有 6/10（最近邻原型）或 4/10（Qwen + 接口），
 3 条示范才稳定到 10/10。
 
+### 复杂任务上的架构实验（2026-12-31）
+
+在 5 个多步 / 相对位置 / 含 OOV 的未见 LIBERO-90 任务上实现了
+[ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) 的三条路线并做闭环对照
+（详见 [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md)）：
+
+| 方法 | 零样本 | 3-shot（25 episodes） |
+|---|---:|---:|
+| 腕部 MLP 基线（40 任务动作原生） | 0/25 | **18/25（72%）** |
+| Token cross-attention（Qwen 子词/字段 token + 视觉 token） | 0/10 | 17/25（68%） |
+| 多视角（wrist + agentview gated fusion） | 0/10 | **19/25（76%）** |
+| 短时序（3 帧 wrist GRU fusion） | 0/10 | 15/25（60%） |
+| Flow-matching K=1 | 0/10 | 12/25（48%） |
+| Flow-matching K=8 + Q 重排 | 0/10 | 11/25（44%） |
+
+- **零样本全部为 0**：当前 40 任务 × 3 条示范的规模下，三条架构都没有解锁跨场景
+  零样本泛化。
+- **3-shot**：多视角略优（19/25），在 3 步 / OOV 的 C5 上为 5/5（基线 2/5），但在相对
+  位置 C3 上丢分；TCA 与基线持平；短时序、flow+VQ 变差；Q 重排未超过 K=1。
+- 这些数字来自 5 个任务、单 seed、3-shot 25 episodes，1–3 个 episode 的差异只能作
+  方向性证据；当前复杂任务上最稳的少样本方案仍是腕部强基线。
+
 ## 异步接入
 
 实际控制循环中的用法：
@@ -408,6 +432,8 @@ while not done:
 7. **少样本消融只在 5 个未见任务、单训练 seed、固定 5 trials（筛选）/10 trials（复验）
    下完成**：这些任务偏简单（早期 25 任务上 heads 的 k=5 只有 85.2%，5 任务上为 94%），
    因此绝对成功率不能外推到全部 90 个未见任务；相对排序比绝对值更可信。回放只测了
-   一种实现（40 训练任务 × 1 demo、3 epochs），未测多 seed、跨任务子集、多视角输入、
-   flow-matching/value expert 或 token-level cross-attention。见
+   一种实现（40 训练任务 × 1 demo、3 epochs），未测多 seed 与跨任务子集。多视角输入、
+   flow-matching/value expert 与 token-level cross-attention 已在 5 个复杂未见任务上
+   完成首轮零样本/3-shot 对照（见 [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md)），
+   但同样只有 5 个任务、单 seed，且未做新架构的 k=1/5。见
    [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md)。

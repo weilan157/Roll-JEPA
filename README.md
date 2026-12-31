@@ -64,6 +64,14 @@ interface + adapter + action training). Adapter-only at 3 epochs reaches only
 are the dominant factors, while replay and extra action/future heads did not
 help. See the [few-shot ablation report](experiments/qwen35_fusion/FEWSHOT_ABLATION.md).
 
+Three architecture directions from the [architecture review](experiments/qwen35_fusion/ARCHITECTURE_REVIEW.md)
+were implemented and evaluated on five **complex** unseen LIBERO-90 tasks (multi-step,
+relative placement, OOV objects). Zero-shot closed-loop success remained **0** for every
+variant at the 40-task x 3-demo scale. With 3 demonstrations, the wrist baseline reached
+18/25 (72%), multi-view wrist+agentview 19/25 (76%, best on the 3-step OOV task), token
+cross-attention 17/25, 3-frame temporal 15/25, and flow-matching 12/25 (K=1) / 11/25
+(K=8+Q rerank). See the [complex-task architecture report](experiments/qwen35_fusion/COMPLEX_TASKS_ARCH.md).
+
 <details>
 <summary><b>View the detailed results poster</b></summary>
 
