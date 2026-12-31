@@ -88,6 +88,14 @@ def load_policy(checkpoint: Path, *, device: torch.device, labels_path: Path,
                 policy.selection = "q"
         if flow_steps is not None:
             policy.flow_steps = int(flow_steps)
+    elif fmt == "roll_jepa_adapter_centric":
+        from experiments.qwen35_fusion.arch.adapter_centric import (
+            load_adapter_centric_checkpoint,
+        )
+
+        config, policy, _, metadata = load_adapter_centric_checkpoint(
+            checkpoint, device="cpu"
+        )
     elif fmt == "roll_jepa_qwen35_fusion":
         config, model, encoder, labels, payload = load_fusion_checkpoint(
             checkpoint, map_location="cpu"

@@ -1,0 +1,848 @@
+{
+  "tasks": [
+    "c1_bowl_drawer",
+    "c2_moka_stove",
+    "c3_red_mug_caddy",
+    "c4_milk_basket",
+    "c5_frying_pan"
+  ],
+  "protocol": {
+    "screening": {
+      "k": 3,
+      "epochs": 10,
+      "batch_size": 8,
+      "seed": 8,
+      "trials": 5
+    },
+    "validation": {
+      "trials": 10
+    },
+    "zero_shot": {
+      "epochs": 5,
+      "batch_size": 64,
+      "trials": 2
+    }
+  },
+  "screening_5_trial": {
+    "ac_control_orig_k3": {
+      "description": "旧强基线配方（base adapter 2e-5, full head 2e-5, interface 1e-4）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_adapter_high_full_k3": {
+      "description": "base adapter 1e-4 + full head 2e-5",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_adapter_high_frozen_k3": {
+      "description": "base adapter 1e-4 + action head frozen",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_stable_residual_k3": {
+      "description": "base adapter 1e-4 + frozen action MLP + stable residual 2e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_stable_k3": {
+      "description": "conditioned spatial adapter + stable residual",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 1,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_full_k3": {
+      "description": "conditioned spatial adapter + full action head",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_high_k3": {
+      "description": "base adapter 1e-4 + low-rank action adapter 1e-4",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k3": {
+      "description": "base adapter 1e-4 + low-rank action adapter 2e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_two_stage_full_3ep_k3": {
+      "description": "adapter-first frozen head (10 ep) -> full action head 3 ep",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "baseline_strong_k3": {
+      "description": "上一轮强基线（旧训练管线，interface_adapter_action）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "multiview_k3": {
+      "description": "上一轮多视角（wrist+agentview）",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    }
+  },
+  "validation_10_trial": {
+    "ac_control_orig_k3_t10": {
+      "description": "旧强基线配方（10 trials/task）",
+      "trials": 10,
+      "total_successes": 36,
+      "total_episodes": 50,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 9,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 10
+        }
+      }
+    },
+    "ac_stable_residual_k3_t10": {
+      "description": "base adapter 1e-4 + stable residual 2e-5（10 trials/task）",
+      "trials": 10,
+      "total_successes": 40,
+      "total_episodes": 50,
+      "success_rate": 0.8,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 7,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 9,
+          "episodes": 10
+        }
+      }
+    },
+    "ac_lowrank_low_k3_t10": {
+      "description": "base adapter 1e-4 + low-rank action adapter 2e-5（10 trials/task）",
+      "trials": 10,
+      "total_successes": 40,
+      "total_episodes": 50,
+      "success_rate": 0.8,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 10,
+          "episodes": 10
+        },
+        "c2_moka_stove": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "c3_red_mug_caddy": {
+          "successes": 9,
+          "episodes": 10
+        },
+        "c4_milk_basket": {
+          "successes": 6,
+          "episodes": 10
+        },
+        "c5_frying_pan": {
+          "successes": 7,
+          "episodes": 10
+        }
+      }
+    }
+  },
+  "seed9_5_trial": {
+    "ac_control_orig_k3_s9": {
+      "description": "旧强基线配方（seed 9, 5 trials/task）",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k3_s9": {
+      "description": "base adapter 1e-4 + low-rank action adapter 2e-5（seed 9, 5 trials/task）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    }
+  },
+  "zero_shot": {
+    "ac_zeroshot_lowrank_low": {
+      "description": "40 tasks x3 demos, low-rank action adapter",
+      "trials": 2,
+      "total_successes": 0,
+      "total_episodes": 10,
+      "success_rate": 0.0,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c2_moka_stove": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c3_red_mug_caddy": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c4_milk_basket": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "c5_frying_pan": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    }
+  },
+  "runs": {
+    "ac_control_orig_k3": {
+      "description": "旧强基线配方（base adapter 2e-5, full head 2e-5, interface 1e-4）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_adapter_high_full_k3": {
+      "description": "base adapter 1e-4 + full head 2e-5",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_adapter_high_frozen_k3": {
+      "description": "base adapter 1e-4 + action head frozen",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_stable_residual_k3": {
+      "description": "base adapter 1e-4 + frozen action MLP + stable residual 2e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_stable_k3": {
+      "description": "conditioned spatial adapter + stable residual",
+      "trials": 5,
+      "total_successes": 16,
+      "total_episodes": 25,
+      "success_rate": 0.64,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 1,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_cva_full_k3": {
+      "description": "conditioned spatial adapter + full action head",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_high_k3": {
+      "description": "base adapter 1e-4 + low-rank action adapter 1e-4",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 3,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 3,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_lowrank_low_k3": {
+      "description": "base adapter 1e-4 + low-rank action adapter 2e-5",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "ac_two_stage_full_3ep_k3": {
+      "description": "adapter-first frozen head (10 ep) -> full action head 3 ep",
+      "trials": 5,
+      "total_successes": 17,
+      "total_episodes": 25,
+      "success_rate": 0.68,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 1,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 4,
+          "episodes": 5
+        }
+      }
+    },
+    "baseline_strong_k3": {
+      "description": "上一轮强基线（旧训练管线，interface_adapter_action）",
+      "trials": 5,
+      "total_successes": 18,
+      "total_episodes": 25,
+      "success_rate": 0.72,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 4,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 2,
+          "episodes": 5
+        }
+      }
+    },
+    "multiview_k3": {
+      "description": "上一轮多视角（wrist+agentview）",
+      "trials": 5,
+      "total_successes": 19,
+      "total_episodes": 25,
+      "success_rate": 0.76,
+      "tasks": {
+        "c1_bowl_drawer": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c2_moka_stove": {
+          "successes": 5,
+          "episodes": 5
+        },
+        "c3_red_mug_caddy": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c4_milk_basket": {
+          "successes": 2,
+          "episodes": 5
+        },
+        "c5_frying_pan": {
+          "successes": 5,
+          "episodes": 5
+        }
+      }
+    }
+  }
+}

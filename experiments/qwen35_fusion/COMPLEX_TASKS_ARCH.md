@@ -2,6 +2,11 @@
 
 日期：2026-12-31。基线提交：`086873d`（本报告与 `arch/` 代码在后续提交中）。
 
+> 后续工作：按“冻结视觉主干 → 主要迁移的 Visual Adapter → 稳定增益的 Action MLP”
+> 职责划分实现的 adapter-centric 架构见 [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md)；
+> 3-shot 10-trial 复验中 `lowrank_low` / `stable_residual` 均为 40/50，旧强配方 36/50
+> （差异在 50 episodes 下不显著；seed 9 的 5-trial 方向一致但 C3 有种子波动）。
+
 本报告对应 [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) 的三条路线（P0-A/P0-B、
 P1-A、P1-B），在**复杂未见 LIBERO-90 任务**上做零样本和 3 条示范适配的闭环对照。
 目标不是证明这些想法“应该有效”，而是给出当前数据规模（40 个训练任务 × 3 条示范）
@@ -260,8 +265,9 @@ done
 .venv/bin/python experiments/qwen35_fusion/arch/summarize_arch_results.py
 ```
 
-机器可读汇总：`results/arch_complex_summary.json`。测试：现有 49 个单元测试 +
-新增 57 个 arch 测试，共 **106 passed**。
+机器可读汇总：`results/arch_complex_summary.json`。测试：提交 `fa46e00` 当时为现有
+49 个单元测试 + 新增 57 个 arch 测试，共 **106 passed**；后续 adapter-centric
+工作追加 14 个测试，当前全集为 **120 passed**。
 
 ## 7. 局限与未尝试
 

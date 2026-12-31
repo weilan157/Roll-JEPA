@@ -136,7 +136,8 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) | 后续架构优化评审与优先级路线 |
 | [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md) | k=1/3/5 少样本泛化消融报告（模块/初始化/预算/回放） |
 | [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md) | 复杂任务上的 token cross-attention / 多视角时序 / flow+VQ 泛化实验 |
-| [arch/](arch/) | 三条架构路线实现、训练/评测脚本与 57 个单元测试 |
+| [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md) | 按模块职责改进的 adapter-centric 架构与低秩动作适配器实验 |
+| [arch/](arch/) | 架构路线实现、训练/评测脚本与 71 个单元测试 |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
 | [eval_libero90_fusion.py](eval_libero90_fusion.py) | 零样本/少样本融合策略 LIBERO-90 闭环评测 |
@@ -381,6 +382,43 @@ cp /path/to/roll_jepa_epoch_45.pt checkpoints/llm_qwen35_fusion/roll_jepa_epoch_
 - 这些数字来自 5 个任务、单 seed、3-shot 25 episodes，1–3 个 episode 的差异只能作
   方向性证据；当前复杂任务上最稳的少样本方案仍是腕部强基线。
 
+### 模块职责驱动的架构改进（2026-12-31）
+
+按“冻结视觉主干 → 主要迁移的 Visual Adapter → 稳定增益的 Action MLP”重新分配
+迁移预算（详见 [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md)）：
+
+- **Frozen ResNet-18** 保持冻结；原始 1-query visual adapter 用 **1e-4** 学习率
+  （旧配方 2e-5）作为主要迁移模块。
+- **Action MLP 冻结**，只在 hidden / output 上加 **rank=32、103k 参数**的零初始化
+  低秩适配器（`lowrank_low`，lr=2e-5）；另测 389k 参数的旁路残差
+  `stable_residual`、完整动作头微调、纯冻结动作头，以及先 adapter 后动作头校准的
+  两阶段方案。
+- 同时实现了带 FiLM、条件 query offset 与 2D 位置的
+  `ConditionedVisualAdapter`（新增 463k 参数，初始化精确等于原 adapter），但本轮
+  没有净收益，不作为默认。
+
+在 5 个复杂未见任务、3 条示范、**10 trials/task（50 episodes）** 上：
+
+| 方法 | C1 | C2 | C3 | C4 | C5 | 合计 | 成功率 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 旧强配方（adapter 2e-5, full head 2e-5） | 10/10 | 9/10 | 8/10 | 6/10 | 3/10 | 36/50 | 72% |
+| **低秩动作适配器 `lowrank_low`** | 10/10 | 8/10 | 9/10 | 6/10 | 7/10 | **40/50** | **80%** |
+| 旁路稳定残差 `stable_residual` | 10/10 | 8/10 | 6/10 | 7/10 | 9/10 | **40/50** | **80%** |
+
+- 5-trial 筛查中 `lowrank_low` / `stable_residual` 均为 19/25（旧配方 18/25）；
+  10-trial 复验 40/50 vs 36/50（+8pp）。整体配对检验 `p≈0.29 / 0.34`，**不显著**；
+  C5 从 3/10 提升到 7/10 或 9/10 是更强的方向性信号，C4 仍 6/10。
+- **只提高 adapter LR 没有用**（`adapter_high_full` 17/25）；**只冻结动作头也不够**
+  （C5 5/5 但 C3 1/5）。低秩适配器是更均衡的默认：C3 9/10、C5 7/10，可训练参数从
+  8.73M 降到 5.82M；旁路残差适合 C5 优先的场景（C5 9/10、C3 6/10）。
+- 第二训练 seed（seed 9，5-trial）方向一致：`lowrank_low` 18/25 vs 旧配方 16/25
+  （C5 2→4、C4 2→3，但 C3 2→1）；C3 的种子间波动仍需更多任务确认。
+- 40 任务 ×3 示范训练的 `lowrank_low` 在复杂任务上零样本仍为 **0/10**；本架构没有
+  解决零样本问题。
+- 局限：5 个任务、主结果单训练 seed、零样本 2 trials/task；CVA 与两阶段的负结果
+  只覆盖当前配置；低秩 rank 固定为 32，lr 仅在 5-trial 上比较了 1e-4/2e-5，
+  未做 rank 网格或 lowrank 的 10-trial 多 seed 复验（seed 9 只做 5-trial）。
+
 ## 异步接入
 
 实际控制循环中的用法：
@@ -437,3 +475,8 @@ while not done:
    完成首轮零样本/3-shot 对照（见 [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md)），
    但同样只有 5 个任务、单 seed，且未做新架构的 k=1/5。见
    [FEWSHOT_ABLATION.md](FEWSHOT_ABLATION.md)。
+8. **adapter-centric 改进仍是方向性证据**：5 个复杂任务、主结果 seed 8、3-shot
+   10-trial 共 50 episodes；`lowrank_low` 与 `stable_residual` 均为 40/50，旧配方
+   36/50，整体配对 McNemar 不显著；C5 提升较强，C3/C4 仍有明显取舍，零样本
+   0/10。低秩 rank/lr 是在 5-trial 筛查后选择，CVA 与两阶段只测了当前配置。
+   见 [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md)。

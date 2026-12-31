@@ -72,6 +72,18 @@ variant at the 40-task x 3-demo scale. With 3 demonstrations, the wrist baseline
 cross-attention 17/25, 3-frame temporal 15/25, and flow-matching 12/25 (K=1) / 11/25
 (K=8+Q rerank). See the [complex-task architecture report](experiments/qwen35_fusion/COMPLEX_TASKS_ARCH.md).
 
+A follow-up **adapter-centric** study aligned the modules with a frozen visual backbone,
+a visual adapter as the main transfer module, and a stable-gain action module. Keeping the
+action MLP frozen and adding a rank-32 low-rank action adapter (103k parameters) reached
+**40/50 (80%)** with 3 demonstrations and 10 trials per task on the same five complex tasks,
+versus **36/50 (72%)** for the previous strong recipe; a 389k-parameter residual variant
+also reached 40/50. The low-rank variant preserved relative placement (9/10 vs 8/10) and
+improved the 3-step OOV task (7/10 vs 3/10); the overall difference is not statistically
+significant, C4 remains hard (6/10), and zero-shot remains 0/10. A second training seed
+(seed 9, 5 trials per task) also slightly favoured the low-rank variant (18/25 vs 16/25),
+though relative-placement performance varied across seeds. See the
+[adapter-centric architecture report](experiments/qwen35_fusion/ADAPTER_CENTRIC_ARCH.md).
+
 <details>
 <summary><b>View the detailed results poster</b></summary>
 
