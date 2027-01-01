@@ -1,0 +1,426 @@
+{
+  "suite": "adapter-centric-blind-libero90-v1",
+  "protocol": {
+    "suite": "libero_90",
+    "target_demonstrations": 0,
+    "source_training": "40 LIBERO tasks x 3 demos (existing epoch-45 + distilled interface, and 40-task adapter-centric checkpoints)",
+    "trials_per_task_first_pass": 2,
+    "execution_horizon": 9,
+    "max_steps": 500,
+    "warmup_steps": 10,
+    "eval_seed": 8,
+    "conditions": {
+      "D0": "current baseline checkpoint + current v2 structured labels (no oracle)",
+      "D1": "D0 + manually corrected/oracle semantics (same checkpoint)",
+      "D2": "D1 + ground-truth object/goal geometry residual adapter (source-trained, frozen base policy)",
+      "D3": "D2 + oracle phase/current-subtask condition and phase-specific geometry"
+    },
+    "latency_metrics": [
+      "first_action_latency_ms",
+      "plan_latency_ms_p50",
+      "plan_latency_ms_p95",
+      "plan_latency_ms_p99",
+      "episode_wall_time_s",
+      "plan_calls"
+    ],
+    "notes": "D0/D1 use the same base checkpoint and code path; D1 labels are saved in blind_oracle_labels.json. D2/D3 geometry is read from simulator ground truth and is diagnostic only, never treated as a deployable input."
+  },
+  "conditions": {
+    "D0": {
+      "condition": "D0",
+      "missing_tasks": [
+        "b1_front_mug",
+        "b2_white_bowl_right",
+        "b3_red_mug_left_plate",
+        "b4_mug_right_caddy",
+        "b5_drawer_bowl_top",
+        "b6_butter_back_drawer",
+        "b7_open_drawer_bowl",
+        "b8_stove_frying_pan",
+        "b9_book_middle_shelf",
+        "b10_frying_pan_shelf",
+        "b12_book_right_undershelf"
+      ],
+      "total_successes": 2,
+      "total_episodes": 10,
+      "success_rate": 0.2,
+      "plan_calls": 495,
+      "plan_latency_ms_mean": 18.316480606060605,
+      "plan_latency_ms_p50": 15.1059,
+      "plan_latency_ms_p95": 33.5465,
+      "plan_latency_ms_p99": 51.9591,
+      "plan_latency_ms_max": 511.5589,
+      "policy_latency_ms_mean": 10.856875282802825,
+      "oracle_latency_ms_mean": 0.0002584606122444243,
+      "first_action_latency_ms_mean": 65.21641680046741,
+      "first_action_latency_ms_p50": 12.764037001034012,
+      "first_action_latency_ms_p95": 26.111413000762695,
+      "first_action_latency_ms_p99": 26.111413000762695,
+      "episode_wall_time_s_mean": 28.1360116586,
+      "episode_wall_time_s_total": 281.360116586,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "new_scene": {
+          "successes": 2,
+          "episodes": 10
+        },
+        "oov": {
+          "successes": 2,
+          "episodes": 10
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 0
+        }
+      },
+      "tasks": {
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 2,
+          "episodes": 10,
+          "success_rate": 0.2,
+          "steps_mean": 442.1,
+          "plan_calls": 495,
+          "plan_latency_ms_p50": 15.10585899995931,
+          "plan_latency_ms_p95": 33.54645200124651,
+          "first_action_latency_ms_mean": 65.21641680046741,
+          "episode_wall_time_s_mean": 28.1360116586,
+          "final_phases": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "D1": {
+      "condition": "D1",
+      "missing_tasks": [
+        "b1_front_mug",
+        "b2_white_bowl_right",
+        "b3_red_mug_left_plate",
+        "b4_mug_right_caddy",
+        "b5_drawer_bowl_top",
+        "b6_butter_back_drawer",
+        "b7_open_drawer_bowl",
+        "b8_stove_frying_pan",
+        "b9_book_middle_shelf",
+        "b10_frying_pan_shelf",
+        "b12_book_right_undershelf"
+      ],
+      "total_successes": 2,
+      "total_episodes": 10,
+      "success_rate": 0.2,
+      "plan_calls": 495,
+      "plan_latency_ms_mean": 18.41945474747475,
+      "plan_latency_ms_p50": 14.4584,
+      "plan_latency_ms_p95": 35.6773,
+      "plan_latency_ms_p99": 52.5976,
+      "plan_latency_ms_max": 465.2645,
+      "policy_latency_ms_mean": 10.476321866592501,
+      "oracle_latency_ms_mean": 0.0006376323047637319,
+      "first_action_latency_ms_mean": 61.15249260055862,
+      "first_action_latency_ms_p50": 16.63135300077556,
+      "first_action_latency_ms_p95": 25.966364000851172,
+      "first_action_latency_ms_p99": 25.966364000851172,
+      "episode_wall_time_s_mean": 27.86803284310008,
+      "episode_wall_time_s_total": 278.6803284310008,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "new_scene": {
+          "successes": 2,
+          "episodes": 10
+        },
+        "oov": {
+          "successes": 2,
+          "episodes": 10
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 0
+        }
+      },
+      "tasks": {
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 2,
+          "episodes": 10,
+          "success_rate": 0.2,
+          "steps_mean": 442.1,
+          "plan_calls": 495,
+          "plan_latency_ms_p50": 14.458416000707075,
+          "plan_latency_ms_p95": 35.67729499991401,
+          "first_action_latency_ms_mean": 61.15249260055862,
+          "episode_wall_time_s_mean": 27.86803284310008,
+          "final_phases": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "D2": {
+      "condition": "D2",
+      "missing_tasks": [
+        "b1_front_mug",
+        "b2_white_bowl_right",
+        "b3_red_mug_left_plate",
+        "b4_mug_right_caddy",
+        "b5_drawer_bowl_top",
+        "b6_butter_back_drawer",
+        "b7_open_drawer_bowl",
+        "b8_stove_frying_pan",
+        "b9_book_middle_shelf",
+        "b10_frying_pan_shelf",
+        "b12_book_right_undershelf"
+      ],
+      "total_successes": 1,
+      "total_episodes": 10,
+      "success_rate": 0.1,
+      "plan_calls": 534,
+      "plan_latency_ms_mean": 17.92181310861423,
+      "plan_latency_ms_p50": 14.8758,
+      "plan_latency_ms_p95": 33.3579,
+      "plan_latency_ms_p99": 44.2024,
+      "plan_latency_ms_max": 487.1404,
+      "policy_latency_ms_mean": 9.871101222838133,
+      "oracle_latency_ms_mean": 0.9235106759824498,
+      "first_action_latency_ms_mean": 62.663074099691585,
+      "first_action_latency_ms_p50": 13.692739001271548,
+      "first_action_latency_ms_p95": 27.33807699951285,
+      "first_action_latency_ms_p99": 27.33807699951285,
+      "episode_wall_time_s_mean": 29.479157573200062,
+      "episode_wall_time_s_total": 294.79157573200064,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "new_scene": {
+          "successes": 1,
+          "episodes": 10
+        },
+        "oov": {
+          "successes": 1,
+          "episodes": 10
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 0
+        }
+      },
+      "tasks": {
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 1,
+          "episodes": 10,
+          "success_rate": 0.1,
+          "steps_mean": 476.5,
+          "plan_calls": 534,
+          "plan_latency_ms_p50": 14.875778999339673,
+          "plan_latency_ms_p95": 33.35794300073758,
+          "first_action_latency_ms_mean": 62.663074099691585,
+          "episode_wall_time_s_mean": 29.479157573200062,
+          "final_phases": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "D3": {
+      "condition": "D3",
+      "missing_tasks": [
+        "b1_front_mug",
+        "b2_white_bowl_right",
+        "b3_red_mug_left_plate",
+        "b4_mug_right_caddy",
+        "b5_drawer_bowl_top",
+        "b6_butter_back_drawer",
+        "b7_open_drawer_bowl",
+        "b8_stove_frying_pan",
+        "b9_book_middle_shelf",
+        "b10_frying_pan_shelf",
+        "b12_book_right_undershelf"
+      ],
+      "total_successes": 8,
+      "total_episodes": 10,
+      "success_rate": 0.8,
+      "plan_calls": 289,
+      "plan_latency_ms_mean": 19.481623183391,
+      "plan_latency_ms_p50": 14.091,
+      "plan_latency_ms_p95": 37.9161,
+      "plan_latency_ms_p99": 52.241,
+      "plan_latency_ms_max": 496.3555,
+      "policy_latency_ms_mean": 10.488578484422458,
+      "oracle_latency_ms_mean": 0.9025509930907117,
+      "first_action_latency_ms_mean": 67.94660199993814,
+      "first_action_latency_ms_p50": 19.10960600071121,
+      "first_action_latency_ms_p95": 39.6006060000218,
+      "first_action_latency_ms_p99": 39.6006060000218,
+      "episode_wall_time_s_mean": 17.03341516499986,
+      "episode_wall_time_s_total": 170.3341516499986,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "new_scene": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "oov": {
+          "successes": 8,
+          "episodes": 10
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 0
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 0
+        }
+      },
+      "tasks": {
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 8,
+          "episodes": 10,
+          "success_rate": 0.8,
+          "steps_mean": 257.8,
+          "plan_calls": 289,
+          "plan_latency_ms_p50": 14.091041999563458,
+          "plan_latency_ms_p95": 37.91613399880589,
+          "first_action_latency_ms_mean": 67.94660199993814,
+          "episode_wall_time_s_mean": 17.03341516499986,
+          "final_phases": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "pairwise": {
+    "D1_vs_D0": {
+      "paired_episodes": 10,
+      "both_success": 2,
+      "only_a_success": 0,
+      "only_b_success": 0,
+      "neither_success": 8,
+      "mcnemar_exact_p": 1.0
+    },
+    "D2_vs_D1": {
+      "paired_episodes": 10,
+      "both_success": 0,
+      "only_a_success": 1,
+      "only_b_success": 2,
+      "neither_success": 7,
+      "mcnemar_exact_p": 1.0
+    },
+    "D3_vs_D2": {
+      "paired_episodes": 10,
+      "both_success": 1,
+      "only_a_success": 7,
+      "only_b_success": 0,
+      "neither_success": 2,
+      "mcnemar_exact_p": 0.015625
+    },
+    "D3_vs_D0": {
+      "paired_episodes": 10,
+      "both_success": 2,
+      "only_a_success": 6,
+      "only_b_success": 0,
+      "neither_success": 2,
+      "mcnemar_exact_p": 0.03125
+    }
+  },
+  "notes": {
+    "latency_population": "all planner calls across 12 tasks x 2 trials per condition",
+    "first_action_latency": "first planner call of each episode; includes cold CUDA/adapter warmup and was measured with up to 5 evaluation processes sharing one GPU",
+    "percentile_method": "nearest-rank via int(q * (n - 1))",
+    "oracle_conditions": "D2/D3 use simulator ground truth; diagnostic only, never deployable inputs"
+  }
+}

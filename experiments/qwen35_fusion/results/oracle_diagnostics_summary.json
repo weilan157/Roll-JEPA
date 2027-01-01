@@ -1,0 +1,1218 @@
+{
+  "suite": "adapter-centric-blind-libero90-v1",
+  "protocol": {
+    "suite": "libero_90",
+    "target_demonstrations": 0,
+    "source_training": "40 LIBERO tasks x 3 demos (existing epoch-45 + distilled interface, and 40-task adapter-centric checkpoints)",
+    "trials_per_task_first_pass": 2,
+    "execution_horizon": 9,
+    "max_steps": 500,
+    "warmup_steps": 10,
+    "eval_seed": 8,
+    "conditions": {
+      "D0": "current baseline checkpoint + current v2 structured labels (no oracle)",
+      "D1": "D0 + manually corrected/oracle semantics (same checkpoint)",
+      "D2": "D1 + ground-truth object/goal geometry residual adapter (source-trained, frozen base policy)",
+      "D3": "D2 + oracle phase/current-subtask condition and phase-specific geometry"
+    },
+    "latency_metrics": [
+      "first_action_latency_ms",
+      "plan_latency_ms_p50",
+      "plan_latency_ms_p95",
+      "plan_latency_ms_p99",
+      "episode_wall_time_s",
+      "plan_calls"
+    ],
+    "notes": "D0/D1 use the same base checkpoint and code path; D1 labels are saved in blind_oracle_labels.json. D2/D3 geometry is read from simulator ground truth and is diagnostic only, never treated as a deployable input."
+  },
+  "conditions": {
+    "D0": {
+      "condition": "D0",
+      "missing_tasks": [],
+      "total_successes": 0,
+      "total_episodes": 24,
+      "success_rate": 0.0,
+      "plan_calls": 1344,
+      "plan_latency_ms_mean": 26.08347767857143,
+      "plan_latency_ms_p50": 14.9008,
+      "plan_latency_ms_p95": 47.1749,
+      "plan_latency_ms_p99": 109.4523,
+      "plan_latency_ms_max": 1559.0377,
+      "policy_latency_ms_mean": 19.821105011171117,
+      "oracle_latency_ms_mean": 0.0002991651634991805,
+      "first_action_latency_ms_mean": 412.2871905416711,
+      "first_action_latency_ms_p50": 108.59211400020286,
+      "first_action_latency_ms_p95": 1245.3707589993428,
+      "first_action_latency_ms_p99": 1500.7610569991812,
+      "episode_wall_time_s_mean": 45.41207981591689,
+      "episode_wall_time_s_total": 1089.8899155820054,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "new_scene": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "oov": {
+          "successes": 0,
+          "episodes": 14
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 10
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "tasks": {
+        "b1_front_mug": {
+          "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.500630999464192,
+          "plan_latency_ms_p95": 37.912653000603314,
+          "first_action_latency_ms_mean": 631.1165999995865,
+          "episode_wall_time_s_mean": 40.79499688150008,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b2_white_bowl_right": {
+          "task_name": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+          "categories": [
+            "relative_position",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.647266000087257,
+          "plan_latency_ms_p95": 42.82658400006767,
+          "first_action_latency_ms_mean": 574.8893370000587,
+          "episode_wall_time_s_mean": 38.554948809500274,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b3_red_mug_left_plate": {
+          "task_name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.913140999851748,
+          "plan_latency_ms_p95": 37.9187099988485,
+          "first_action_latency_ms_mean": 762.1874354990723,
+          "episode_wall_time_s_mean": 30.182856635999997,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b4_mug_right_caddy": {
+          "task_name": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.852536000034888,
+          "plan_latency_ms_p95": 49.298600999463815,
+          "first_action_latency_ms_mean": 258.36763000006613,
+          "episode_wall_time_s_mean": 36.76327291750022,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b5_drawer_bowl_top": {
+          "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.403847999550635,
+          "plan_latency_ms_p95": 55.170728999655694,
+          "first_action_latency_ms_mean": 792.5367435000226,
+          "episode_wall_time_s_mean": 53.18413890949978,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b6_butter_back_drawer": {
+          "task_name": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+          "categories": [
+            "long_horizon",
+            "instance_selection",
+            "spatial_qualifier"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.044972000192502,
+          "plan_latency_ms_p95": 45.06739000134985,
+          "first_action_latency_ms_mean": 338.18421800060605,
+          "episode_wall_time_s_mean": 54.565888620000806,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b7_open_drawer_bowl": {
+          "task_name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.954387999750907,
+          "plan_latency_ms_p95": 47.174934999929974,
+          "first_action_latency_ms_mean": 371.2165159995493,
+          "episode_wall_time_s_mean": 49.88636288199996,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b8_stove_frying_pan": {
+          "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+          "categories": [
+            "long_horizon",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 13.997533000292606,
+          "plan_latency_ms_p95": 36.829447000855,
+          "first_action_latency_ms_mean": 249.03703650034004,
+          "episode_wall_time_s_mean": 67.62443061399972,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b9_book_middle_shelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+          "categories": [
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.2144189994724,
+          "plan_latency_ms_p95": 38.445546000730246,
+          "first_action_latency_ms_mean": 258.85740000012447,
+          "episode_wall_time_s_mean": 33.60507168500044,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b10_frying_pan_shelf": {
+          "task_name": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+          "categories": [
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.672380000774865,
+          "plan_latency_ms_p95": 39.20363799988991,
+          "first_action_latency_ms_mean": 193.18556800044462,
+          "episode_wall_time_s_mean": 70.4298915645013,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.199798999674385,
+          "plan_latency_ms_p95": 59.42578599933768,
+          "first_action_latency_ms_mean": 237.69621300016297,
+          "episode_wall_time_s_mean": 38.46929742449993,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b12_book_right_undershelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 16.004678000172134,
+          "plan_latency_ms_p95": 49.31187100009993,
+          "first_action_latency_ms_mean": 280.1715890000196,
+          "episode_wall_time_s_mean": 30.883800847000202,
+          "final_phases": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "D1": {
+      "condition": "D1",
+      "missing_tasks": [],
+      "total_successes": 0,
+      "total_episodes": 24,
+      "success_rate": 0.0,
+      "plan_calls": 1344,
+      "plan_latency_ms_mean": 22.140890029761902,
+      "plan_latency_ms_p50": 15.314,
+      "plan_latency_ms_p95": 39.3149,
+      "plan_latency_ms_p99": 74.2422,
+      "plan_latency_ms_max": 644.3904,
+      "policy_latency_ms_mean": 15.634970195662845,
+      "oracle_latency_ms_mean": 0.00032962796175135215,
+      "first_action_latency_ms_mean": 225.9615682914955,
+      "first_action_latency_ms_p50": 42.490830999668106,
+      "first_action_latency_ms_p95": 485.0380449988734,
+      "first_action_latency_ms_p99": 538.4871249989374,
+      "episode_wall_time_s_mean": 44.64063673175004,
+      "episode_wall_time_s_total": 1071.375281562001,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "new_scene": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "oov": {
+          "successes": 0,
+          "episodes": 14
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 10
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "tasks": {
+        "b1_front_mug": {
+          "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.788829001190607,
+          "plan_latency_ms_p95": 40.932320998763316,
+          "first_action_latency_ms_mean": 274.25173949905,
+          "episode_wall_time_s_mean": 45.13396875500075,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b2_white_bowl_right": {
+          "task_name": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+          "categories": [
+            "relative_position",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.028804000190576,
+          "plan_latency_ms_p95": 31.745969999974477,
+          "first_action_latency_ms_mean": 188.9797615003772,
+          "episode_wall_time_s_mean": 42.964880463000554,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b3_red_mug_left_plate": {
+          "task_name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.720114999363432,
+          "plan_latency_ms_p95": 31.708776999948896,
+          "first_action_latency_ms_mean": 242.13720450006804,
+          "episode_wall_time_s_mean": 32.876370295000015,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b4_mug_right_caddy": {
+          "task_name": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.451781999217928,
+          "plan_latency_ms_p95": 30.68506499948853,
+          "first_action_latency_ms_mean": 251.19985299988912,
+          "episode_wall_time_s_mean": 40.79806343349992,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b5_drawer_bowl_top": {
+          "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.455878001375822,
+          "plan_latency_ms_p95": 49.83656999866071,
+          "first_action_latency_ms_mean": 225.19192400068277,
+          "episode_wall_time_s_mean": 55.7323311680002,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b6_butter_back_drawer": {
+          "task_name": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+          "categories": [
+            "long_horizon",
+            "instance_selection",
+            "spatial_qualifier"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.808845000719884,
+          "plan_latency_ms_p95": 43.390668999563786,
+          "first_action_latency_ms_mean": 130.8369065000079,
+          "episode_wall_time_s_mean": 51.32190658499985,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b7_open_drawer_bowl": {
+          "task_name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.431474999786587,
+          "plan_latency_ms_p95": 42.91088900026807,
+          "first_action_latency_ms_mean": 166.8692884995835,
+          "episode_wall_time_s_mean": 46.691839738500676,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b8_stove_frying_pan": {
+          "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+          "categories": [
+            "long_horizon",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.558778999344213,
+          "plan_latency_ms_p95": 38.50884500025131,
+          "first_action_latency_ms_mean": 214.42328949979128,
+          "episode_wall_time_s_mean": 64.6621191589993,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b9_book_middle_shelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+          "categories": [
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 16.613871999652474,
+          "plan_latency_ms_p95": 39.465677000407595,
+          "first_action_latency_ms_mean": 330.47460849957133,
+          "episode_wall_time_s_mean": 31.77881432200047,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b10_frying_pan_shelf": {
+          "task_name": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+          "categories": [
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 16.385531998821534,
+          "plan_latency_ms_p95": 39.01294200113625,
+          "first_action_latency_ms_mean": 234.22155250045762,
+          "episode_wall_time_s_mean": 63.61317050099933,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.409956999064889,
+          "plan_latency_ms_p95": 35.92042199852585,
+          "first_action_latency_ms_mean": 247.24628549938643,
+          "episode_wall_time_s_mean": 33.10369845149944,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b12_book_right_undershelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.202996999505558,
+          "plan_latency_ms_p95": 36.12040299958608,
+          "first_action_latency_ms_mean": 205.70640599908074,
+          "episode_wall_time_s_mean": 27.01047790949997,
+          "final_phases": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "D2": {
+      "condition": "D2",
+      "missing_tasks": [],
+      "total_successes": 0,
+      "total_episodes": 24,
+      "success_rate": 0.0,
+      "plan_calls": 1344,
+      "plan_latency_ms_mean": 22.135906249999998,
+      "plan_latency_ms_p50": 15.2661,
+      "plan_latency_ms_p95": 41.8463,
+      "plan_latency_ms_p99": 71.4381,
+      "plan_latency_ms_max": 502.731,
+      "policy_latency_ms_mean": 14.191847614550094,
+      "oracle_latency_ms_mean": 0.9055128958009174,
+      "first_action_latency_ms_mean": 203.5503817500436,
+      "first_action_latency_ms_p50": 23.27711199905025,
+      "first_action_latency_ms_p95": 433.9636139993672,
+      "first_action_latency_ms_p99": 436.2791000003199,
+      "episode_wall_time_s_mean": 41.18239836754166,
+      "episode_wall_time_s_total": 988.3775608209999,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "new_scene": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "oov": {
+          "successes": 0,
+          "episodes": 14
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 10
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "tasks": {
+        "b1_front_mug": {
+          "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.324292000514106,
+          "plan_latency_ms_p95": 36.2000610002724,
+          "first_action_latency_ms_mean": 221.4523314996768,
+          "episode_wall_time_s_mean": 39.847104972000125,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b2_white_bowl_right": {
+          "task_name": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+          "categories": [
+            "relative_position",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.47006499984127,
+          "plan_latency_ms_p95": 39.25724399960018,
+          "first_action_latency_ms_mean": 201.47478699982457,
+          "episode_wall_time_s_mean": 37.71447675099989,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b3_red_mug_left_plate": {
+          "task_name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 17.076255000574747,
+          "plan_latency_ms_p95": 39.12782999941555,
+          "first_action_latency_ms_mean": 259.7116520000782,
+          "episode_wall_time_s_mean": 30.243656277500122,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b4_mug_right_caddy": {
+          "task_name": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.954113999920082,
+          "plan_latency_ms_p95": 40.09516000041913,
+          "first_action_latency_ms_mean": 226.9037465002839,
+          "episode_wall_time_s_mean": 35.639156668000396,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b5_drawer_bowl_top": {
+          "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.2491919996246,
+          "plan_latency_ms_p95": 41.104496998741524,
+          "first_action_latency_ms_mean": 225.98888599986822,
+          "episode_wall_time_s_mean": 50.172103981500186,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b6_butter_back_drawer": {
+          "task_name": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+          "categories": [
+            "long_horizon",
+            "instance_selection",
+            "spatial_qualifier"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.873119000185397,
+          "plan_latency_ms_p95": 47.73970499991265,
+          "first_action_latency_ms_mean": 176.58045650023269,
+          "episode_wall_time_s_mean": 47.43568966349994,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b7_open_drawer_bowl": {
+          "task_name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 16.0479470014252,
+          "plan_latency_ms_p95": 44.36410200105456,
+          "first_action_latency_ms_mean": 177.85550000007788,
+          "episode_wall_time_s_mean": 42.841403336999974,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b8_stove_frying_pan": {
+          "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+          "categories": [
+            "long_horizon",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 16.022392999730073,
+          "plan_latency_ms_p95": 46.63883600005647,
+          "first_action_latency_ms_mean": 201.00375649963098,
+          "episode_wall_time_s_mean": 60.89027385400004,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b9_book_middle_shelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+          "categories": [
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.96541300023091,
+          "plan_latency_ms_p95": 37.61094800029241,
+          "first_action_latency_ms_mean": 224.41605899894057,
+          "episode_wall_time_s_mean": 30.065338677999534,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b10_frying_pan_shelf": {
+          "task_name": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+          "categories": [
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.781530000822386,
+          "plan_latency_ms_p95": 36.93356699841388,
+          "first_action_latency_ms_mean": 146.8970910009375,
+          "episode_wall_time_s_mean": 61.148581329999615,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.519705000566319,
+          "plan_latency_ms_p95": 40.626527999847895,
+          "first_action_latency_ms_mean": 213.8398405013504,
+          "episode_wall_time_s_mean": 31.714149100999748,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b12_book_right_undershelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.304914999433095,
+          "plan_latency_ms_p95": 45.2556000000186,
+          "first_action_latency_ms_mean": 166.48047449962178,
+          "episode_wall_time_s_mean": 26.47684579700035,
+          "final_phases": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "D3": {
+      "condition": "D3",
+      "missing_tasks": [],
+      "total_successes": 2,
+      "total_episodes": 24,
+      "success_rate": 0.08333333333333333,
+      "plan_calls": 1297,
+      "plan_latency_ms_mean": 21.921193215111796,
+      "plan_latency_ms_p50": 15.0404,
+      "plan_latency_ms_p95": 42.0856,
+      "plan_latency_ms_p99": 87.269,
+      "plan_latency_ms_max": 494.3284,
+      "policy_latency_ms_mean": 13.003039997739194,
+      "oracle_latency_ms_mean": 0.9177533801088859,
+      "first_action_latency_ms_mean": 201.4220476664832,
+      "first_action_latency_ms_p50": 32.72644500066235,
+      "first_action_latency_ms_p95": 462.401446999138,
+      "first_action_latency_ms_p99": 468.3470359996136,
+      "episode_wall_time_s_mean": 38.75515615004156,
+      "episode_wall_time_s_total": 930.1237476009974,
+      "categories": {
+        "instance_selection": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "long_horizon": {
+          "successes": 0,
+          "episodes": 8
+        },
+        "new_scene": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "oov": {
+          "successes": 2,
+          "episodes": 14
+        },
+        "relative_position": {
+          "successes": 0,
+          "episodes": 10
+        },
+        "spatial_qualifier": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "tasks": {
+        "b1_front_mug": {
+          "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.642116000686656,
+          "plan_latency_ms_p95": 40.19881800013536,
+          "first_action_latency_ms_mean": 247.56394599990017,
+          "episode_wall_time_s_mean": 37.40178386049956,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b2_white_bowl_right": {
+          "task_name": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+          "categories": [
+            "relative_position",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.289049000784871,
+          "plan_latency_ms_p95": 38.23068299971055,
+          "first_action_latency_ms_mean": 262.0920284998647,
+          "episode_wall_time_s_mean": 36.65637596599936,
+          "final_phases": [
+            1,
+            1
+          ]
+        },
+        "b3_red_mug_left_plate": {
+          "task_name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.858384000035585,
+          "plan_latency_ms_p95": 36.27413100002741,
+          "first_action_latency_ms_mean": 225.9560229986164,
+          "episode_wall_time_s_mean": 28.003122287499536,
+          "final_phases": [
+            1,
+            1
+          ]
+        },
+        "b4_mug_right_caddy": {
+          "task_name": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+          "categories": [
+            "relative_position"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.328072000556858,
+          "plan_latency_ms_p95": 46.59739199996693,
+          "first_action_latency_ms_mean": 218.9431440001499,
+          "episode_wall_time_s_mean": 31.449067549000574,
+          "final_phases": [
+            1,
+            1
+          ]
+        },
+        "b5_drawer_bowl_top": {
+          "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 13.9739219994226,
+          "plan_latency_ms_p95": 41.07958100030373,
+          "first_action_latency_ms_mean": 242.5618534998648,
+          "episode_wall_time_s_mean": 46.02588855199974,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b6_butter_back_drawer": {
+          "task_name": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+          "categories": [
+            "long_horizon",
+            "instance_selection",
+            "spatial_qualifier"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.38349000090966,
+          "plan_latency_ms_p95": 41.189088000464835,
+          "first_action_latency_ms_mean": 192.87420149976242,
+          "episode_wall_time_s_mean": 47.7625073195004,
+          "final_phases": [
+            0,
+            1
+          ]
+        },
+        "b7_open_drawer_bowl": {
+          "task_name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+          "categories": [
+            "long_horizon"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.479290000963374,
+          "plan_latency_ms_p95": 40.42699400088168,
+          "first_action_latency_ms_mean": 133.9194599995608,
+          "episode_wall_time_s_mean": 44.498694689998956,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b8_stove_frying_pan": {
+          "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+          "categories": [
+            "long_horizon",
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.647660000468022,
+          "plan_latency_ms_p95": 39.0248990006512,
+          "first_action_latency_ms_mean": 174.5030490001227,
+          "episode_wall_time_s_mean": 58.23968594100097,
+          "final_phases": [
+            0,
+            0
+          ]
+        },
+        "b9_book_middle_shelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+          "categories": [
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.678278999781469,
+          "plan_latency_ms_p95": 53.77741800111835,
+          "first_action_latency_ms_mean": 208.31006199932744,
+          "episode_wall_time_s_mean": 29.21187003849991,
+          "final_phases": [
+            1,
+            1
+          ]
+        },
+        "b10_frying_pan_shelf": {
+          "task_name": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+          "categories": [
+            "oov"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 14.874558000883553,
+          "plan_latency_ms_p95": 36.31507899990538,
+          "first_action_latency_ms_mean": 170.18923750038084,
+          "episode_wall_time_s_mean": 60.18932229999973,
+          "final_phases": [
+            1,
+            1
+          ]
+        },
+        "b11_soup_tray": {
+          "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+          "categories": [
+            "oov",
+            "new_scene"
+          ],
+          "successes": 2,
+          "episodes": 2,
+          "success_rate": 1.0,
+          "steps_mean": 288.5,
+          "plan_calls": 65,
+          "plan_latency_ms_p50": 15.251777000230504,
+          "plan_latency_ms_p95": 46.50195499925758,
+          "first_action_latency_ms_mean": 189.4056865003222,
+          "episode_wall_time_s_mean": 19.781207383000037,
+          "final_phases": [
+            1,
+            1
+          ]
+        },
+        "b12_book_right_undershelf": {
+          "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+          "categories": [
+            "relative_position",
+            "oov",
+            "instance_selection"
+          ],
+          "successes": 0,
+          "episodes": 2,
+          "success_rate": 0.0,
+          "steps_mean": 500.0,
+          "plan_calls": 112,
+          "plan_latency_ms_p50": 15.900135000265436,
+          "plan_latency_ms_p95": 30.0553540000692,
+          "first_action_latency_ms_mean": 150.745880499926,
+          "episode_wall_time_s_mean": 25.842347913499907,
+          "final_phases": [
+            1,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "pairwise": {
+    "D1_vs_D0": {
+      "paired_episodes": 24,
+      "both_success": 0,
+      "only_a_success": 0,
+      "only_b_success": 0,
+      "neither_success": 24,
+      "mcnemar_exact_p": 1.0
+    },
+    "D2_vs_D1": {
+      "paired_episodes": 24,
+      "both_success": 0,
+      "only_a_success": 0,
+      "only_b_success": 0,
+      "neither_success": 24,
+      "mcnemar_exact_p": 1.0
+    },
+    "D3_vs_D2": {
+      "paired_episodes": 24,
+      "both_success": 0,
+      "only_a_success": 2,
+      "only_b_success": 0,
+      "neither_success": 22,
+      "mcnemar_exact_p": 0.5
+    },
+    "D3_vs_D0": {
+      "paired_episodes": 24,
+      "both_success": 0,
+      "only_a_success": 2,
+      "only_b_success": 0,
+      "neither_success": 22,
+      "mcnemar_exact_p": 0.5
+    }
+  },
+  "notes": {
+    "latency_population": "all planner calls across 12 tasks x 2 trials per condition",
+    "first_action_latency": "first planner call of each episode; includes cold CUDA/adapter warmup and was measured with up to 5 evaluation processes sharing one GPU",
+    "percentile_method": "nearest-rank via int(q * (n - 1))",
+    "oracle_conditions": "D2/D3 use simulator ground truth; diagnostic only, never deployable inputs"
+  }
+}

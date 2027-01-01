@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "frozen_at": "2027-01-01",
+  "name": "adapter-centric-blind-libero90-v1",
+  "description": "Frozen blind diagnostic suite for the adapter-centric oracle diagnostics (D0-D3). Tasks are disjoint from the 40 training tasks, the previous 5 complex tasks, and the earlier 5 easy unseen tasks.",
+  "exclusions": {
+    "training_40": "checkpoints/llm_qwen35_fusion/roll_jepa_epoch_45.pt task_names (40 tasks)",
+    "previous_complex_5": [
+      "KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+      "KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+      "STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+      "LIVING_ROOM_SCENE2_pick_up_the_milk_and_put_it_in_the_basket",
+      "KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it"
+    ],
+    "earlier_easy_5": [
+      "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+      "KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+      "KITCHEN_SCENE3_turn_on_the_stove",
+      "KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+      "LIVING_ROOM_SCENE6_put_the_chocolate_pudding_to_the_right_of_the_plate"
+    ],
+    "excluded_asset": [
+      "LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray"
+    ]
+  },
+  "protocol": {
+    "suite": "libero_90",
+    "target_demonstrations": 0,
+    "source_training": "40 LIBERO tasks x 3 demos (existing epoch-45 + distilled interface, and 40-task adapter-centric checkpoints)",
+    "trials_per_task_first_pass": 2,
+    "execution_horizon": 9,
+    "max_steps": 500,
+    "warmup_steps": 10,
+    "eval_seed": 8,
+    "conditions": {
+      "D0": "current baseline checkpoint + current v2 structured labels (no oracle)",
+      "D1": "D0 + manually corrected/oracle semantics (same checkpoint)",
+      "D2": "D1 + ground-truth object/goal geometry residual adapter (source-trained, frozen base policy)",
+      "D3": "D2 + oracle phase/current-subtask condition and phase-specific geometry"
+    },
+    "latency_metrics": [
+      "first_action_latency_ms",
+      "plan_latency_ms_p50",
+      "plan_latency_ms_p95",
+      "plan_latency_ms_p99",
+      "episode_wall_time_s",
+      "plan_calls"
+    ],
+    "notes": "D0/D1 use the same base checkpoint and code path; D1 labels are saved in blind_oracle_labels.json. D2/D3 geometry is read from simulator ground truth and is diagnostic only, never treated as a deployable input."
+  },
+  "tasks": [
+    {
+      "id": "b1_front_mug",
+      "task_name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+      "categories": ["relative_position"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "yellow/white mug to the front of the white mug"
+    },
+    {
+      "id": "b2_white_bowl_right",
+      "task_name": "KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+      "categories": ["relative_position", "oov"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "white bowl to the right of the plate"
+    },
+    {
+      "id": "b3_red_mug_left_plate",
+      "task_name": "LIVING_ROOM_SCENE5_put_the_red_mug_on_the_left_plate",
+      "categories": ["relative_position", "oov", "instance_selection"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "red mug on the left plate"
+    },
+    {
+      "id": "b4_mug_right_caddy",
+      "task_name": "STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+      "categories": ["relative_position"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "yellow/white mug to the right of the caddy"
+    },
+    {
+      "id": "b5_drawer_bowl_top",
+      "task_name": "KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+      "categories": ["long_horizon"],
+      "steps": 3,
+      "phase_mode": "first_goal_then_grip",
+      "description": "close top drawer, then pick black bowl and place it on top of the cabinet"
+    },
+    {
+      "id": "b6_butter_back_drawer",
+      "task_name": "KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+      "categories": ["long_horizon", "instance_selection", "spatial_qualifier"],
+      "steps": 3,
+      "phase_mode": "grip_then_goal",
+      "description": "pick butter_2, place it at the back of the top drawer, close the drawer"
+    },
+    {
+      "id": "b7_open_drawer_bowl",
+      "task_name": "KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+      "categories": ["long_horizon"],
+      "steps": 3,
+      "phase_mode": "first_goal_then_grip",
+      "description": "open top drawer, pick bowl, put bowl in drawer"
+    },
+    {
+      "id": "b8_stove_frying_pan",
+      "task_name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+      "categories": ["long_horizon", "oov"],
+      "steps": 3,
+      "phase_mode": "first_goal_then_grip",
+      "description": "turn on stove, pick frying pan, place it on the stove"
+    },
+    {
+      "id": "b9_book_middle_shelf",
+      "task_name": "STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+      "categories": ["oov", "instance_selection"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "book in the middle to the top shelf"
+    },
+    {
+      "id": "b10_frying_pan_shelf",
+      "task_name": "KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+      "categories": ["oov"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "frying pan on the cabinet shelf"
+    },
+    {
+      "id": "b11_soup_tray",
+      "task_name": "LIVING_ROOM_SCENE3_pick_up_the_alphabet_soup_and_put_it_in_the_tray",
+      "categories": ["oov", "new_scene"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "alphabet soup into the tray"
+    },
+    {
+      "id": "b12_book_right_undershelf",
+      "task_name": "STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+      "categories": ["relative_position", "oov", "instance_selection"],
+      "steps": 2,
+      "phase_mode": "pick_place",
+      "description": "book on the right under the cabinet shelf"
+    }
+  ]
+}

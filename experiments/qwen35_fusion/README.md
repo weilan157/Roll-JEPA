@@ -138,6 +138,8 @@ model.predict(pixel_values, state, task_embedding=condition_embedding)
 | [COMPLEX_TASKS_ARCH.md](COMPLEX_TASKS_ARCH.md) | 复杂任务上的 token cross-attention / 多视角时序 / flow+VQ 泛化实验 |
 | [ADAPTER_CENTRIC_ARCH.md](ADAPTER_CENTRIC_ARCH.md) | 按模块职责改进的 adapter-centric 架构与低秩动作适配器实验 |
 | [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md) | CVA 组件、rank/lr、动作 hidden/output、k=1/3/5 与零样本消融补全 |
+| [ORACLE_DIAGNOSTICS.md](ORACLE_DIAGNOSTICS.md) | 冻结盲测集、D0–D3 oracle 诊断与延迟报告 |
+| [oracle/](oracle/) | 盲测清单、真值几何/阶段、D0–D3 评测、源任务适配器训练与单测 |
 | [arch/](arch/) | 架构路线实现、训练/评测脚本与 73 个单元测试 |
 | [eval_libero90_understanding.py](eval_libero90_understanding.py) | 90 条 LIBERO-90 标签与 16 条检查表打分 |
 | [libero90_understanding_checklist.json](libero90_understanding_checklist.json) | 语义理解人工检查标准 |
@@ -441,6 +443,38 @@ cp /path/to/roll_jepa_epoch_45.pt checkpoints/llm_qwen35_fusion/roll_jepa_epoch_
   未做 rank/lr 网格的多 seed 10-trial 复验；output-only 的 10-trial 为 39/50，
   低于 hidden+output 的 40/50。
 
+### 冻结盲测与 D0–D3 oracle 诊断（2027-01-01）
+
+新增冻结盲测集 [`oracle/blind_suite.json`](oracle/blind_suite.json)：12 个 LIBERO-90
+任务，与 40 个训练任务、之前 5 个复杂任务（C1–C5）、早期 5 个简单未见任务及
+资产/行为异常的 C6 全部不相交；协议固定为 0 target demos、2 trials/task、
+execution horizon 9、max steps 500、warmup 10、eval seed 8。按
+[ORACLE_DIAGNOSTICS.md](ORACLE_DIAGNOSTICS.md) 运行 D0–D3（24 episodes/条件）：
+
+| 条件 | 成功 | plan p50 | plan p95 | 单集耗时（5 路并行） |
+|---|---:|---:|---:|---:|
+| D0 基线（v2 标签） | 0/24 | 14.9 ms | 47.2 ms | 45.4 s |
+| D1 人工语义标签 | 0/24 | 15.3 ms | 39.3 ms | 44.6 s |
+| D2 真值几何残差 | 0/24 | 15.3 ms | 41.8 ms | 41.2 s |
+| D3 真值阶段 | **2/24**（全部 b11） | 15.0 ms | 42.1 ms | 38.8 s |
+
+- D1 只修正 b5/b6 两处标签；D1/D2 仍为 0/24。当前基座在盲测集上处于零样本地板，
+  这个结果无法检验语义或几何上限。D2 的源任务留出验证 masked L1 仅从
+  0.0234546 降到 0.0234349（-0.08%），没有学到可迁移残差。
+- D3 首次通过的 2/24 全部来自 b11（`...alphabet_soup...tray`），该任务
+  D0/D1/D2 均为 0/2。看到这个信号后对 b11 补跑 10 trials/条件（事后探索，不
+  计入首次通过）：**D0 2/10、D1 2/10、D2 1/10、D3 8/10**；D3 vs D0 配对 McNemar
+  p≈0.031，D3 vs D2 p≈0.016，未做多重校正。D0 的 0/2 在 10 trials 下变为 2/10，
+  说明 2 trials 的波动不可忽略；D3 8/10 与首次 2/2 一致。
+- b11 是纯 pick→place，D3 的分阶段几何与 D2 完全相同，实际只把基座条件换成了
+  当前单步子任务；D3 成功中有 4 个 episode 甚至没有触发 phase 切换。因此 b11 的
+  信号支持**单步子任务条件粒度**，不支持几何或阶段几何；它只在 1 个任务上被
+  事后确认，不能外推到其余 11 个任务（D3 仍 0/2）。
+- 结论：按停止条件不先投入完整感知系统；优先审计开放 VLA/动作先验，并用
+  同预算单因子对照（整条条件 vs 单步条件切换、几何与条件分离）在更多任务上
+  复核 b11 线索。逐任务结果、阶段日志、串行延迟复测与复现命令见
+  [ORACLE_DIAGNOSTICS.md](ORACLE_DIAGNOSTICS.md)。
+
 ## 异步接入
 
 实际控制循环中的用法：
@@ -502,3 +536,10 @@ while not done:
    McNemar `p≈0.022`；k=1/3 仍属方向性证据。C3 有种子波动，C4 在 k=3 仍难。
    零样本三种动作模块均 0/10。CVA 组件、rank/lr、动作 hidden/output 与 k=1/3/5
    已补测，详见 [ADAPTER_CENTRIC_ABLATIONS.md](ADAPTER_CENTRIC_ABLATIONS.md)。
+9. **冻结盲测与 oracle 诊断**：12 任务 ×2 trials（24 episodes/条件）、单 seed；
+   D0/D1/D2 均 0/24，D3 2/24（全部 b11）。b11 事后 10-trial 复测为 D0 2/10、
+   D1 2/10、D2 1/10、D3 8/10（D3 vs D0 p≈0.031），但这是单任务、事后、未校正
+   的证据；D2/D3 在 b11 上几何相同，增益只能归因于单步子任务条件，不能归因于
+   几何或阶段几何。D2/D3 的真值几何/阶段输入仅用于诊断；D3 的阶段是启发式
+   （部分目标谓词 + 夹爪）。不能据此宣称阶段几何有效，也不应据此先建完整感知
+   系统。详见 [ORACLE_DIAGNOSTICS.md](ORACLE_DIAGNOSTICS.md)。
