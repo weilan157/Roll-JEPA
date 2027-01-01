@@ -120,7 +120,8 @@ correct the earlier reading in several ways:
 - **Persistence is still far stronger than every model.** Repeating the current
   expert action gives val L1 0.09685 (exec16 0.04975) and blind 0.07814 (exec16
   0.04489); the previous-action version gives 0.10439 / 0.08305. Even on the
-  executed 16-step horizon, all models remain 2.5–3.5x worse. The earlier
+  executed 16-step horizon, all models remain 2.6–4.9x worse (val 3.5–4.9x,
+  blind 2.6–3.1x). The earlier
   "next-action beats next-persistence" claim is retracted: it compared against a
   time-misaligned `a_t` baseline. The time-aligned `a_{t+31}` reference is 0.0600
   (val) / 0.0631 (blind), far below the model's 0.2622 / 0.1794.

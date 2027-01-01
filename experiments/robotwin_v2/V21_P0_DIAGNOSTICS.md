@@ -209,7 +209,8 @@ checkpoint 恢复到全新 stage2 的情况。现已改为 `resume_warmup_steps(
   `no_language` 仍最好（val exec16 0.1766、盲测 0.1159），`no_jepa` 次之
   （0.2210 / 0.1288），`no_next_action` 最差（0.2425 / 0.1402），frozen 与 full
   接近（0.2238 / 0.1344）。但 val exec16 persistence 只有 0.04975、盲测 0.04489，
-  所有模型都仍是其 **2.5–3.5 倍**；下一轮动作表示必须首先跨过这个参照。
+  所有模型都仍是其 **2.6–4.9 倍**（val exec16 3.5–4.9×、盲测 2.6–3.1×）；
+  下一轮动作表示必须首先跨过这个参照。
 - **更早的 prefix 仍在模型下明显较差。** clean full val prefix1/4/8/16/32 为
   0.1875/0.1925/0.1999/0.2234/0.2599；盲测为 0.1156/0.1157/0.1198/0.1317/0.1541。
   误差单调增长，但没有“前几步几乎正确”的迹象。
@@ -247,9 +248,10 @@ checkpoint 恢复到全新 stage2 的情况。现已改为 `resume_warmup_steps(
 | frozen_backbones | 0.2579 | **0.1782** | 0.2579 | 0.2557 | 0.2296 | 0.0067 | 0.0333 |
 
 `Empty/Shuffled/Counterfactual raw diff` = 相对 correct 的预测动作 raw MAE 绝对差；
-`no_language` 作为对照对语义条件完全不敏感（所有条件逐位相同）。Gripper accuracy
-在空语言下从约 0.87–0.92 降到约 0.84–0.85，而 action L1 明显更低（手臂轨迹
-更好、夹爪状态更差），与其训练期 ablation 的 trade-off 一致。
+`no_language` 作为对照对语义条件完全不敏感（所有条件逐位相同，gripper accuracy
+保持 0.8821）。语言使用变体的 Gripper accuracy 在空语言下从约 0.87–0.92 降到
+约 0.84–0.85，而 action L1 明显更低（手臂轨迹更好、夹爪状态更差），与其训练期
+ablation 的 trade-off 一致。
 注：本表 `no_language` 的 0.2161 与 §4 的 0.2160 来自不同评估脚本（`language_sensitivity.py`
 与 `detailed_eval.py`）的独立运行，末位相差约 1e-5，属四舍五入差异。
 
