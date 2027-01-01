@@ -1,0 +1,81 @@
+{
+ "schema": "rolljepa.robotwin_v2_qpos.validation.v1",
+ "n_episodes": 345,
+ "raw_total": 52604,
+ "valid_total": 52604,
+ "bad": [],
+ "tac_mismatch_eps": 0,
+ "endpose_left_pos_err_mm": {
+  "n": 52604,
+  "mean": 0.511,
+  "median": 0.286,
+  "p90": 1.146,
+  "p99": 3.121,
+  "max": 34.493,
+  "gt5": 254,
+  "gt10": 115,
+  "gt20": 27
+ },
+ "endpose_right_pos_err_mm": {
+  "n": 52604,
+  "mean": 1.033,
+  "median": 0.343,
+  "p90": 1.343,
+  "p99": 22.29,
+  "max": 51.111,
+  "gt5": 1639,
+  "gt10": 1253,
+  "gt20": 679
+ },
+ "arm_qpos_vs_target_rad_left": {
+  "n": 315624,
+  "mean": 0.002,
+  "median": 0.0,
+  "p90": 0.005,
+  "p99": 0.031,
+  "max": 0.374,
+  "gt5": 0,
+  "gt10": 0,
+  "gt20": 0
+ },
+ "arm_qpos_vs_target_rad_right": {
+  "n": 315624,
+  "mean": 0.002,
+  "median": 0.0,
+  "p90": 0.005,
+  "p99": 0.039,
+  "max": 0.322,
+  "gt5": 0,
+  "gt10": 0,
+  "gt20": 0
+ },
+ "gripper_norm_vs_cmd_left": {
+  "n": 52604,
+  "mean": 0.178,
+  "median": 0.002,
+  "p90": 0.743,
+  "p99": 0.879,
+  "max": 1.0,
+  "gt5": 0,
+  "gt10": 0,
+  "gt20": 0
+ },
+ "gripper_norm_vs_cmd_right": {
+  "n": 52604,
+  "mean": 0.179,
+  "median": 0.001,
+  "p90": 0.74,
+  "p99": 0.905,
+  "max": 1.0,
+  "gt5": 0,
+  "gt10": 0,
+  "gt20": 0
+ },
+ "success_episodes": 339,
+ "success_rows": 5732,
+ "success_first_row_min_median_max": [
+  55,
+  134,
+  289
+ ]
+}

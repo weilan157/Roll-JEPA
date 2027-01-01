@@ -400,7 +400,11 @@ qpos 并非不可获得。WSL 上可跳过渲染、回放专家命令读取实�
 `seed.txt` 读取。A2 若按“16D endpose + 14D qpos”则为 30D；若评审的 28 维指
 `14D 当前 qpos + 14D 命令/上一时刻`，也可由新采集 qpos 与已有命令组合，但需在
 训练前冻结定义。A1 已先完成（见 [V21_P1_ACTION_HISTORY.md](V21_P1_ACTION_HISTORY.md)），
-它只使用已有命令历史，不依赖真实 qpos；批量采集与 retained-frame 对齐仍待做。
+它只使用已有命令历史，不依赖真实 qpos。随后（A2 跟进，见
+[V21_P1_QPOS_A2.md](V21_P1_QPOS_A2.md) 与
+[QPOS_COLLECTION.md](QPOS_COLLECTION.md)）已完成 345/345 clean episodes 的
+全量 qpos 采集、offset 0 对齐与 A2 对照：A2 两变体 val 变差、blind 改善，
+qpos 被模型使用但尚无一致净收益；A3 只做设计。
 
 ## 8. RoboTwin 闭环仿真环境调查
 

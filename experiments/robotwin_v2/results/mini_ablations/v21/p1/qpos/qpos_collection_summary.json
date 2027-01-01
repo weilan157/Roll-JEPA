@@ -1,0 +1,329 @@
+{
+ "schema": "rolljepa.robotwin_v2_qpos.collection_summary.v1",
+ "created_at": "2027-01-02T03:26:46+0800",
+ "out_root": "/home/weiqi/Roll-JEPA/data/robotwin_v2_qpos",
+ "alignment_convention": "row 0 = state immediately after setup_demo (env home, no action executed); row t (t>=1) = measured qpos/endpose after env.take_action(joint_action/vector[t], action_type='qpos'); endpose_env row t is compared against HDF5 endpose row t (offset 0).",
+ "status": "complete",
+ "coverage": {
+  "expected_episodes": 345,
+  "collected_episodes": 345,
+  "failed_episodes": 0,
+  "missing_episodes": 0,
+  "total_raw_rows_expected": 52604,
+  "total_raw_rows_collected": 52604,
+  "total_valid_rows": 52604,
+  "total_invalid_rows": 0
+ },
+ "by_split": {
+  "train": {
+   "expected_episodes": 148,
+   "collected_episodes": 148,
+   "failed_episodes": 0,
+   "expected_raw_rows": 25123,
+   "collected_raw_rows": 25123,
+   "valid_rows": 25123
+  },
+  "val": {
+   "expected_episodes": 48,
+   "collected_episodes": 48,
+   "failed_episodes": 0,
+   "expected_raw_rows": 4722,
+   "collected_raw_rows": 4722,
+   "valid_rows": 4722
+  },
+  "blind": {
+   "expected_episodes": 149,
+   "collected_episodes": 149,
+   "failed_episodes": 0,
+   "expected_raw_rows": 22759,
+   "collected_raw_rows": 22759,
+   "valid_rows": 22759
+  }
+ },
+ "by_task": {
+  "click_bell": {
+   "expected_episodes": 50,
+   "collected_episodes": 50,
+   "failed_episodes": 0,
+   "raw_rows": 3908,
+   "valid_rows": 3908,
+   "invalid_rows": 0
+  },
+  "handover_block": {
+   "expected_episodes": 49,
+   "collected_episodes": 49,
+   "failed_episodes": 0,
+   "raw_rows": 13830,
+   "valid_rows": 13830,
+   "invalid_rows": 0
+  },
+  "place_a2b_left": {
+   "expected_episodes": 49,
+   "collected_episodes": 49,
+   "failed_episodes": 0,
+   "raw_rows": 7385,
+   "valid_rows": 7385,
+   "invalid_rows": 0
+  },
+  "turn_switch": {
+   "expected_episodes": 48,
+   "collected_episodes": 48,
+   "failed_episodes": 0,
+   "raw_rows": 4722,
+   "valid_rows": 4722,
+   "invalid_rows": 0
+  },
+  "click_alarmclock": {
+   "expected_episodes": 50,
+   "collected_episodes": 50,
+   "failed_episodes": 0,
+   "raw_rows": 4317,
+   "valid_rows": 4317,
+   "invalid_rows": 0
+  },
+  "handover_mic": {
+   "expected_episodes": 50,
+   "collected_episodes": 50,
+   "failed_episodes": 0,
+   "raw_rows": 11162,
+   "valid_rows": 11162,
+   "invalid_rows": 0
+  },
+  "place_a2b_right": {
+   "expected_episodes": 49,
+   "collected_episodes": 49,
+   "failed_episodes": 0,
+   "raw_rows": 7280,
+   "valid_rows": 7280,
+   "invalid_rows": 0
+  }
+ },
+ "timings": {
+  "worker_elapsed_s": 2038.7,
+  "records_elapsed_s_sum": 2036.6,
+  "setup_s_sum": 472.1,
+  "setup_s_mean": 1.368,
+  "replay_s_sum": 1533.8,
+  "replay_s_mean": 4.446,
+  "per_episode_total_s_mean": 5.9,
+  "per_episode_total_s_max": 32.24,
+  "workers": [
+   {
+    "file": "worker0.json",
+    "worker_id": 0,
+    "elapsed_s": 676.5,
+    "n_records": 115
+   },
+   {
+    "file": "worker1.json",
+    "worker_id": 1,
+    "elapsed_s": 682.4,
+    "n_records": 115
+   },
+   {
+    "file": "worker2.json",
+    "worker_id": 2,
+    "elapsed_s": 679.8,
+    "n_records": 115
+   }
+  ]
+ },
+ "alignment": {
+  "weighted_mean_left_pos_mean_mm": 0.5108,
+  "weighted_mean_left_pos_max_mm": 2.2381,
+  "max_left_pos_max_mm": 34.493,
+  "weighted_mean_right_pos_mean_mm": 1.0325,
+  "weighted_mean_right_pos_max_mm": 10.1607,
+  "max_right_pos_max_mm": 51.111,
+  "weighted_mean_left_quat_max": 0.0,
+  "max_left_quat_max": 0.005938,
+  "weighted_mean_right_quat_max": 0.0001,
+  "max_right_quat_max": 0.002586,
+  "weighted_mean_left_gripper_cmd_max_err": 0.0,
+  "max_left_gripper_cmd_max_err": 0.0,
+  "weighted_mean_right_gripper_cmd_max_err": 0.0,
+  "max_right_gripper_cmd_max_err": 0.0,
+  "rows_compared": 52604
+ },
+ "pilot_alignment": {
+  "episodes": [
+   {
+    "task": "click_bell",
+    "stem": "episode0",
+    "rows": 81,
+    "offset_counts": {
+     "-1": 3,
+     "0": 50,
+     "+1": 27
+    },
+    "offset_pos_mean_mm": {
+     "-1": 7.108,
+     "0": 0.777,
+     "+1": 7.759
+    },
+    "offset_pos_max_mm": {
+     "-1": 23.409,
+     "0": 2.028,
+     "+1": 25.484
+    },
+    "row0_vs_hdf5_row0": {
+     "left_pos_mm": 0.0,
+     "right_pos_mm": 0.0,
+     "left_quat_err": 0.0,
+     "right_quat_err": 0.0,
+     "left_gripper_cmd_err": 0.0,
+     "right_gripper_cmd_err": 0.0
+    }
+   },
+   {
+    "task": "place_a2b_left",
+    "stem": "episode0",
+    "rows": 152,
+    "offset_counts": {
+     "-1": 5,
+     "0": 95,
+     "+1": 51
+    },
+    "offset_pos_mean_mm": {
+     "-1": 5.844,
+     "0": 0.79,
+     "+1": 6.186
+    },
+    "offset_pos_max_mm": {
+     "-1": 21.731,
+     "0": 1.81,
+     "+1": 23.642
+    },
+    "row0_vs_hdf5_row0": {
+     "left_pos_mm": 0.0,
+     "right_pos_mm": 0.0,
+     "left_quat_err": 0.0,
+     "right_quat_err": 0.0,
+     "left_gripper_cmd_err": 0.0,
+     "right_gripper_cmd_err": 0.0
+    }
+   },
+   {
+    "task": "click_bell",
+    "stem": "episode1",
+    "rows": 76,
+    "offset_counts": {
+     "-1": 2,
+     "0": 45,
+     "+1": 28
+    },
+    "offset_pos_mean_mm": {
+     "-1": 3.767,
+     "0": 0.463,
+     "+1": 4.131
+    },
+    "offset_pos_max_mm": {
+     "-1": 11.791,
+     "0": 1.495,
+     "+1": 12.672
+    },
+    "row0_vs_hdf5_row0": {
+     "left_pos_mm": 0.0,
+     "right_pos_mm": 0.0,
+     "left_quat_err": 0.0,
+     "right_quat_err": 0.0,
+     "left_gripper_cmd_err": 0.0,
+     "right_gripper_cmd_err": 0.0
+    }
+   },
+   {
+    "task": "click_bell",
+    "stem": "episode2",
+    "rows": 78,
+    "offset_counts": {
+     "-1": 3,
+     "0": 49,
+     "+1": 25
+    },
+    "offset_pos_mean_mm": {
+     "-1": 6.071,
+     "0": 0.695,
+     "+1": 6.714
+    },
+    "offset_pos_max_mm": {
+     "-1": 19.866,
+     "0": 1.549,
+     "+1": 21.724
+    },
+    "row0_vs_hdf5_row0": {
+     "left_pos_mm": 0.0,
+     "right_pos_mm": 0.0,
+     "left_quat_err": 0.0,
+     "right_quat_err": 0.0,
+     "left_gripper_cmd_err": 0.0,
+     "right_gripper_cmd_err": 0.0
+    }
+   },
+   {
+    "task": "handover_block",
+    "stem": "episode0",
+    "rows": 284,
+    "offset_counts": {
+     "-1": 32,
+     "0": 148,
+     "+1": 103
+    },
+    "offset_pos_mean_mm": {
+     "-1": 7.989,
+     "0": 3.5,
+     "+1": 9.406
+    },
+    "offset_pos_max_mm": {
+     "-1": 31.17,
+     "0": 36.504,
+     "+1": 47.356
+    },
+    "row0_vs_hdf5_row0": {
+     "left_pos_mm": 0.0,
+     "right_pos_mm": 0.0,
+     "left_quat_err": 0.0,
+     "right_quat_err": 0.0,
+     "left_gripper_cmd_err": 0.0,
+     "right_gripper_cmd_err": 0.0
+    }
+   }
+  ],
+  "offset_counts": {
+   "-1": 45,
+   "0": 387,
+   "+1": 234
+  },
+  "offset_pos_mean_mm": {
+   "-1": 6.7,
+   "0": 1.892,
+   "+1": 7.578
+  },
+  "offset_pos_max_mm": {
+   "-1": 31.17,
+   "0": 36.504,
+   "+1": 47.356
+  },
+  "row0_vs_hdf5_row0": {
+   "left_pos_mm": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "right_pos_mm": {
+    "mean": 0.0,
+    "max": 0.0
+   },
+   "left_gripper_cmd_err": {
+    "mean": 0.0,
+    "max": 0.0
+   }
+  }
+ },
+ "missing": [],
+ "failures": [],
+ "notes": [
+  "qpos is measured via entity.get_qpos() (arm joints) and gripper prismatic joint qpos mapped by gripper_scale; gripper cmd fields are normalized commands from get_*_arm_jointState()/HDF5",
+  "eval_success/success_first_row only from replaying expert HDF5 actions; not a policy closed-loop result",
+  "episode N maps to seed.txt entry N (archive <task>.zip : <task>/<scene>/seed.txt)",
+  "source HDF5 rows are raw HDF5 rows (not retained-frame cache rows); align to retained frames using frames.i32"
+ ]
+}

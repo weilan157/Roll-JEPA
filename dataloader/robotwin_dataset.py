@@ -75,6 +75,14 @@ class RoboTwinDataset(Dataset):
         self.frames = np.memmap(Path(cfg.index_path).with_name("frames.i32"), dtype=np.int32, mode="r")
         if len(self.frames) != len(self):
             raise ValueError("Incomplete source frame index")
+        self.qpos_vectors = None
+        qpos_path = cfg.get("qpos_vectors_path", None)
+        if qpos_path:
+            self.qpos_vectors = np.memmap(
+                qpos_path, dtype=np.float32, mode="r"
+            ).reshape(-1, 14)
+            if len(self.qpos_vectors) != len(self):
+                raise ValueError("Incomplete qpos state cache")
         self.steps = np.arange(2 * self.chunk)
 
     def __len__(self):
@@ -128,7 +136,21 @@ class RoboTwinDataset(Dataset):
         )
         if self.use_proprio:
             poses = torch.from_numpy(self.vectors[[idx, start + future], 14:])
-            sample.update(state=poses[:1], future_state=poses[1:])
+            qpos_vectors = getattr(self, "qpos_vectors", None)
+            if qpos_vectors is None:
+                sample.update(state=poses[:1], future_state=poses[1:])
+            else:
+                # A2: per-arm state becomes [endpose(7), gripper(1), measured qpos(6), measured gripper(1)].
+                qpos = torch.from_numpy(
+                    np.array(qpos_vectors[[idx, start + future]], dtype=np.float32)
+                )
+                state = torch.cat(
+                    [poses[0, :8], qpos[0, :7], poses[0, 8:], qpos[0, 7:]], dim=0
+                ).unsqueeze(0)
+                future_state = torch.cat(
+                    [poses[1, :8], qpos[1, :7], poses[1, 8:], qpos[1, 7:]], dim=0
+                ).unsqueeze(0)
+                sample.update(state=state, future_state=future_state)
         return sample
 
 

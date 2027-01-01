@@ -25,10 +25,10 @@
   checkpoint 保存加载、配置构建）。
 - [x] 源任务训练脚手架：RoboTwin 数据包装器、结构化 plan 表、阶段式解冻与
   分组学习率、SigLIP 图像预处理接入、官方评测/未知任务盲测仍待接入真实数据。
-- [x] CPU 单测（**63 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
+- [x] CPU 单测（**70 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
   过滤、离线指标、语义/损失消融开关、推理与规划器、V2.1 诊断、resume-warmup
   与 A1 历史动作）与完整 V2 smoke；V2 + 旧 Qwen/legacy/robotwin 测试
-  **208 passed**（可选
+  **215 passed**（可选
   `benchmarks/metaworld` 需单独的 metaworld 环境；裸 `pytest` 会在收集该文件时
   报缺包）。
 - [x] 两份基础设施审计：`ROBOTWIN_AUDIT.md`（数据/训练/评测接口、任务划分提案）
@@ -77,6 +77,15 @@
   因果探针确认历史被使用；仍落后 persistence 2.2–3.6×（exec16）。真实 qpos 可
   不渲染回放采集（14D，单条约 23–29 s），A2/A3 待做。详见
   [V2.1 P1 报告](V21_P1_ACTION_HISTORY.md) 与 [QPOS_PROBE.md](QPOS_PROBE.md)。
+- [x] **V2.1 P1 A2 真实 qpos 采集与状态输入（2027-01-02）**：345/345 clean
+  episodes（52,604 raw rows）不渲染回放采集实测 14D qpos，offset 0 对齐验证；
+  retained cache 21,785/3,280/19,832×14；A2 每臂 15D / 总 30D state。两个匹配
+  变体（no_language/full + history + qpos）val L1 分别 **+2.6% / +1.6% 变差**、
+  blind **−3.1% / −4.2% 改善**；qpos 探针确认模型使用 qpos（mean_qpos 使 val
+  变差 42–78%）。因 split 结果不一致且回放 qpos 有动态段误差（handover_block
+  >5 mm 9.4%，max 51 mm），不宣称 qpos 有效、不启动 35 任务；A3 只做设计。
+  详见 [V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md) 与
+  [QPOS_COLLECTION.md](QPOS_COLLECTION.md)。
 
 本轮**没有**执行 35/50 任务全量训练、24-epoch 生产配方、Progress Head 监督训练
 或 RoboTwin 闭环 rollout。V2.1 已把 RoboTwin 2.0 环境、依赖与最小 clean 资产
@@ -488,15 +497,14 @@ clean full；其余 4 个变体 checkpoint 未变。完整数据、时间对齐�
    全跑；24-epoch 级别的长时稳定性、显存/checkpoint 预算仍未知。
 6. **灵巧手**：本版只做 RoboTwin 双臂夹爪；未来按 §3.3 的共享主干 + 机器人专属
    输入/输出适配扩展，不提前构建未验证的多指控制。
-7. **动作表示、历史输入与真实 qpos（P1）**：A1（上一时刻已执行命令历史输入）
-   已完成并验证（§5.6）；离线 val/blind 均明显改善，但 exec16 仍落后
-   persistence 2.2–3.6×，且离线使用专家历史 teacher forcing。真实 qpos 采集
-   可行性已由 [QPOS_PROBE.md](QPOS_PROBE.md) 证明：主动关节真值为 14D（6×2 臂
-   + 2 夹爪），可在 WSL 不渲染回放读取，单条约 23–29 s，seed 来自 archive。
-   下一步写正式批量采集器并验证 qpos 与 retained-frame 对齐，再做 A2（真 qpos
-   输入；16D endpose + 14D qpos = 30D，或先冻结 28D 定义）与 A3（相对 qpos
-   动作）；A2/A3 尚无语料/训练结果。不能把 `joint_action`（14D 命令）当作
-   当前真实 qpos。
+7. **动作表示、历史输入与真实 qpos（P1）**：A1 已完成（§5.6）；A2 真实 qpos
+   全量采集与状态输入已完成（§5.7）：345/345 episodes、52,604 raw rows、
+   offset 0 对齐通过；A2 两个匹配变体 val 变差（+2.6%/+1.6%）、blind 改善
+   （−3.1%/−4.2%），qpos 被模型显著使用但净收益随 split 不一致；回放 qpos
+   动态段误差（handover_block >5 mm 9.4%、max 51 mm）是重要限制。下一步按
+   误差 mask/加权、独立 qpos encoder、夹爪分离、改进 qpos 采集后再决定 A3；
+   A3 相对 qpos 动作已设计但未训练（见 V2.1 P1 qpos/A2 报告 §5）。仍然不能
+   把 `joint_action`（14D 命令）当作当前真实 qpos。
 8. **语言（P2）与 JEPA（P3）重设计、在线 MPC 暂缓**：语言需 episode 级计划、
    阶段可审计标签、更强视觉接地监督，并修复 next-action 的跨阶段条件；JEPA
    需先做 scene/robot 分项 loss、EMA target、λ 与 multi-horizon sweep 及表征
@@ -535,13 +543,46 @@ head 的 joint 输入；JEPA world 仍为 `[scene(384); robot(256)]`，旧配置
 [V2.1 P1 报告](V21_P1_ACTION_HISTORY.md) 与
 [detailed_table.md](results/mini_ablations/v21/p1/detailed_table.md)。
 
+### 5.7 V2.1 P1 A2：真实 qpos 采集与状态输入（2027-01-02）
+
+真实 qpos 采集（详见 [QPOS_COLLECTION.md](QPOS_COLLECTION.md)）：
+
+- 345/345 clean episodes、52,604 raw rows，全部 valid；3 worker 墙钟 11m24s。
+- 对齐约定 row0=setup_demo 初始状态、row t=执行 HDF5 action row t 后状态 →
+  HDF5 endpose row t（offset 0）；pilot 671 行 offset0 平均位置误差 1.89 mm
+  vs −1/+1 的 6.70/7.58 mm；全量 left/right mean 0.511/1.033 mm；
+- 动态段回放误差：retained 帧 handover_block >5 mm 占 9.43%、max 51 mm；
+  val turn_switch 1.62%/max 32 mm；blind place_a2b_right 1.47%/max 26 mm；
+  click_alarmclock 0.05%、handover_mic 0.14%。误差数组随 npz 保存。
+
+A2 把每臂 state 从 8D 扩为 15D（`[endpose(7), gripper cmd(1), arm qpos(6),
+gripper norm(1)]`，总 30D），action head/JEPA world 维度保持不变，A1 history
+保留；旧 16D 配置/checkpoint 兼容。匹配结果（L1，越低越好）：
+
+| Variant | Val L1 | Val exec16 | Blind L1 | Blind task-eq | Blind exec16 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `full_v2_prev_action_no_language`（A1） | **0.1849** | **0.1373** | 0.1291 | 0.1102 | 0.1002 |
+| `full_v2_prev_action_no_language_qpos`（A2） | 0.1897（+2.6%） | 0.1408（+2.6%） | **0.1251（−3.1%）** | **0.1074（−2.5%）** | **0.0967（−3.6%）** |
+| `full_v2_prev_action`（A1） | **0.2288** | **0.1774** | 0.1335 | 0.1114 | 0.1058 |
+| `full_v2_prev_action_qpos`（A2） | 0.2324（+1.6%） | 0.1884（+6.2%） | **0.1279（−4.2%）** | **0.1078（−3.2%）** | **0.0996（−5.9%）** |
+
+- **一致的反向 split 结果**：两个 A2 变体 val 都变差、blind 都改善（量级
+  2–4%）；blind 改善主要来自 handover_mic（−4.8%/−6.2%），place_a2b_right
+  在两个变体都变差（+3.7%/+2.5%）。
+- **qpos 确实被使用**：mean_qpos（训练中心）使 val L1 退化 78%/43%、blind
+  退化 45%/34%；shuffled_qpos 也略退化（+1–3%）。模型不是忽略 qpos。
+- **仍不能宣称 qpos 有效**：val 变差（尤其 full 变体 exec16 +6.2%、prefix1
+  +16.7%），回放 qpos 有动态段噪声；下一步应做误差感知 mask/加权、独立
+  encoder、夹爪分离或更高质量 qpos 采集。A3（相对 qpos 动作）已设计但未训练，
+  见 [V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md) §5。
+
 ## 6. 快速验证
 
 ```bash
 cd /home/weiqi/Roll-JEPA
 # CPU 单测（随机 tiny SigLIP，不加载 375M 权重）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests -q
-# V2 + 旧 Qwen/legacy/robotwin 测试（当前 208 passed；裸 pytest 会因可选
+# V2 + 旧 Qwen/legacy/robotwin 测试（当前 215 passed；裸 pytest 会因可选
 # benchmarks/metaworld 缺少 metaworld 包在收集阶段中断）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests experiments/qwen35_fusion benchmarks/robotwin -q
 # 端到端前向/反传/checkpoint smoke（tiny SigLIP；CPU 或 GPU）
@@ -589,6 +630,12 @@ bash scripts/run_v21_p0_diagnostics.sh
 bash scripts/run_v21_p1_history.sh
 # V2.1 P1：A1 val/blind、detailed 与历史因果探针
 bash scripts/collect_v21_p1_history.sh
+# V2.1 P1 A2：构建 retained-frame qpos cache 与 30D stats（需先按 QPOS_COLLECTION.md 采集 qpos）
+.venv/bin/python -m experiments.robotwin_v2.build_qpos_cache --splits train val blind
+# A2 两个 qpos-state 变体训练（约 30 min/个）
+bash scripts/run_v22_qpos.sh
+# A2 val/blind、detailed 与 qpos 因果探针
+bash scripts/collect_v22_qpos.sh
 
 # 单独离线评估一个 checkpoint
 .venv/bin/python -m experiments.robotwin_v2.eval_v2 \
@@ -596,13 +643,15 @@ bash scripts/collect_v21_p1_history.sh
 ```
 
 本轮结果与解释见 [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md)、
-[V2.1 P1 历史动作报告](V21_P1_ACTION_HISTORY.md) 与
+[V2.1 P1 历史动作报告](V21_P1_ACTION_HISTORY.md)、
+[V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md) 与
 [TRAINING_AND_ABLATIONS.md](TRAINING_AND_ABLATIONS.md)（后者为 V2.0 历史记录，
 顶部有更正声明），原始指标/图表在 `results/mini_ablations/` 与
 `results/mini_ablations/v21/`（P1 在 `v21/p1/`）。核心结论：当前 task-level
 step-0 语言条件未被验证有效、JEPA 的 world 优势主要来自 robot 状态、渐进解冻
 未被验证；P1 的历史动作输入带来首个一致离线动作收益，但所有模型仍落后于
-persistence，且没有闭环结果；详见 §5.4、§5.6 与 V2.1 报告。
+persistence，且没有闭环结果；A2 的 qpos state 呈现 val 变差/blind 改善的
+混合结果，暂不能作为一致收益；详见 §5.4、§5.6、§5.7 与 V2.1 报告。
 
 完整 50 任务训练（后续，需要先准备 35 任务 cache、完整 plan 表与数据预算）：
 

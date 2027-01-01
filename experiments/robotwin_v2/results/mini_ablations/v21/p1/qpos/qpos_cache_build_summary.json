@@ -1,0 +1,2599 @@
+{
+  "splits": {
+    "train": {
+      "split": "train",
+      "frames": 21785,
+      "episodes": 148,
+      "qpos_dim": 14,
+      "qpos_order": [
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "left_gripper_norm",
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "right_gripper_norm"
+      ],
+      "qpos_sha256": "98d7c33c61b8c5fa075d300f3a41c865f0e5c3a581d7c7f969d3240b456c1be5",
+      "qpos_state_path": "/home/weiqi/Roll-JEPA/data/robotwin_v2_cache_train/qpos_state.f32",
+      "stats_path": "/home/weiqi/Roll-JEPA/data/robotwin_v2_cache_train/robotwin_stats_qpos.json",
+      "qpos_min": [
+        -1.12984299659729,
+        -2.5675282813608646e-05,
+        -2.620823579491116e-05,
+        -1.5705151557922363,
+        -1.3951281309127808,
+        -1.2900511026382446,
+        0.1818181872367859,
+        -3.459131647787217e-08,
+        -3.524651674524648e-06,
+        -4.838918357563671e-06,
+        -1.6144680976867676,
+        -0.022634189575910568,
+        -2.018096446990967,
+        0.1818181872367859
+      ],
+      "qpos_max": [
+        0.2998046278953552,
+        2.7919256687164307,
+        2.5757057666778564,
+        1.2803643941879272,
+        1.5632485151290894,
+        2.138742208480835,
+        1.0,
+        0.8844794034957886,
+        2.7825303077697754,
+        2.5198168754577637,
+        1.3805105686187744,
+        0.6981340646743774,
+        1.6079585552215576,
+        1.0
+      ],
+      "align_note": "source npz arrays are ordered by raw HDF5 rows; frames.i32 selects retained rows",
+      "episodes_meta": [
+        {
+          "rel": "click_bell/demo_clean/data/episode0.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode1.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode10.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode11.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode12.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode13.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode14.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode15.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode16.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode17.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode18.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode19.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode2.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode20.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode21.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode22.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode23.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode24.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 77,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode25.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode26.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode27.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode28.hdf5",
+          "task_id": 0,
+          "retained_frames": 65,
+          "raw_rows": 74,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode29.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode29.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode3.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 77,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode30.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode31.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 77,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode32.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode33.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode34.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode35.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode36.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode37.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode38.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode38.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode39.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode4.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode40.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 85,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode41.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode42.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 77,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode43.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 77,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode44.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode44.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode45.hdf5",
+          "task_id": 0,
+          "retained_frames": 77,
+          "raw_rows": 88,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode46.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode46.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode47.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 75,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode48.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode49.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode5.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 76,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode6.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 77,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode7.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode8.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "click_bell/demo_clean/data/episode9.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_bell/demo_clean/episode9.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode0.hdf5",
+          "task_id": 1,
+          "retained_frames": 247,
+          "raw_rows": 284,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode1.hdf5",
+          "task_id": 1,
+          "retained_frames": 239,
+          "raw_rows": 278,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode10.hdf5",
+          "task_id": 1,
+          "retained_frames": 250,
+          "raw_rows": 289,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode11.hdf5",
+          "task_id": 1,
+          "retained_frames": 236,
+          "raw_rows": 274,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode12.hdf5",
+          "task_id": 1,
+          "retained_frames": 255,
+          "raw_rows": 294,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode13.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 278,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode14.hdf5",
+          "task_id": 1,
+          "retained_frames": 248,
+          "raw_rows": 289,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode15.hdf5",
+          "task_id": 1,
+          "retained_frames": 245,
+          "raw_rows": 285,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode16.hdf5",
+          "task_id": 1,
+          "retained_frames": 253,
+          "raw_rows": 289,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode17.hdf5",
+          "task_id": 1,
+          "retained_frames": 242,
+          "raw_rows": 280,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode18.hdf5",
+          "task_id": 1,
+          "retained_frames": 257,
+          "raw_rows": 296,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode19.hdf5",
+          "task_id": 1,
+          "retained_frames": 237,
+          "raw_rows": 276,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode2.hdf5",
+          "task_id": 1,
+          "retained_frames": 247,
+          "raw_rows": 286,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode20.hdf5",
+          "task_id": 1,
+          "retained_frames": 239,
+          "raw_rows": 279,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode21.hdf5",
+          "task_id": 1,
+          "retained_frames": 252,
+          "raw_rows": 292,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode22.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 274,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode23.hdf5",
+          "task_id": 1,
+          "retained_frames": 243,
+          "raw_rows": 281,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode24.hdf5",
+          "task_id": 1,
+          "retained_frames": 238,
+          "raw_rows": 276,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode25.hdf5",
+          "task_id": 1,
+          "retained_frames": 237,
+          "raw_rows": 275,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode26.hdf5",
+          "task_id": 1,
+          "retained_frames": 238,
+          "raw_rows": 277,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode27.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 276,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode28.hdf5",
+          "task_id": 1,
+          "retained_frames": 246,
+          "raw_rows": 285,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode3.hdf5",
+          "task_id": 1,
+          "retained_frames": 237,
+          "raw_rows": 276,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode30.hdf5",
+          "task_id": 1,
+          "retained_frames": 253,
+          "raw_rows": 292,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode31.hdf5",
+          "task_id": 1,
+          "retained_frames": 250,
+          "raw_rows": 289,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode32.hdf5",
+          "task_id": 1,
+          "retained_frames": 248,
+          "raw_rows": 285,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode33.hdf5",
+          "task_id": 1,
+          "retained_frames": 239,
+          "raw_rows": 277,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode34.hdf5",
+          "task_id": 1,
+          "retained_frames": 250,
+          "raw_rows": 288,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode35.hdf5",
+          "task_id": 1,
+          "retained_frames": 249,
+          "raw_rows": 287,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode36.hdf5",
+          "task_id": 1,
+          "retained_frames": 238,
+          "raw_rows": 276,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode37.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 278,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode38.hdf5",
+          "task_id": 1,
+          "retained_frames": 241,
+          "raw_rows": 278,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode38.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode39.hdf5",
+          "task_id": 1,
+          "retained_frames": 259,
+          "raw_rows": 299,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode4.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 277,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode40.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 278,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode41.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 279,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode42.hdf5",
+          "task_id": 1,
+          "retained_frames": 247,
+          "raw_rows": 285,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode43.hdf5",
+          "task_id": 1,
+          "retained_frames": 240,
+          "raw_rows": 277,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode44.hdf5",
+          "task_id": 1,
+          "retained_frames": 237,
+          "raw_rows": 276,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode44.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode45.hdf5",
+          "task_id": 1,
+          "retained_frames": 248,
+          "raw_rows": 286,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode46.hdf5",
+          "task_id": 1,
+          "retained_frames": 239,
+          "raw_rows": 277,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode46.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode47.hdf5",
+          "task_id": 1,
+          "retained_frames": 244,
+          "raw_rows": 284,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode48.hdf5",
+          "task_id": 1,
+          "retained_frames": 237,
+          "raw_rows": 275,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode49.hdf5",
+          "task_id": 1,
+          "retained_frames": 239,
+          "raw_rows": 275,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode5.hdf5",
+          "task_id": 1,
+          "retained_frames": 243,
+          "raw_rows": 280,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode6.hdf5",
+          "task_id": 1,
+          "retained_frames": 239,
+          "raw_rows": 279,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode7.hdf5",
+          "task_id": 1,
+          "retained_frames": 246,
+          "raw_rows": 286,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode8.hdf5",
+          "task_id": 1,
+          "retained_frames": 256,
+          "raw_rows": 295,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "handover_block/demo_clean/data/episode9.hdf5",
+          "task_id": 1,
+          "retained_frames": 246,
+          "raw_rows": 283,
+          "source": "data/robotwin_v2_qpos/raw/handover_block/demo_clean/episode9.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode0.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 152,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode1.hdf5",
+          "task_id": 2,
+          "retained_frames": 137,
+          "raw_rows": 157,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode10.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode11.hdf5",
+          "task_id": 2,
+          "retained_frames": 125,
+          "raw_rows": 142,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode12.hdf5",
+          "task_id": 2,
+          "retained_frames": 121,
+          "raw_rows": 139,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode13.hdf5",
+          "task_id": 2,
+          "retained_frames": 137,
+          "raw_rows": 158,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode14.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode15.hdf5",
+          "task_id": 2,
+          "retained_frames": 125,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode16.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 153,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode17.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 149,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode18.hdf5",
+          "task_id": 2,
+          "retained_frames": 120,
+          "raw_rows": 140,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode19.hdf5",
+          "task_id": 2,
+          "retained_frames": 137,
+          "raw_rows": 158,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode2.hdf5",
+          "task_id": 2,
+          "retained_frames": 124,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode20.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 150,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode21.hdf5",
+          "task_id": 2,
+          "retained_frames": 125,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode22.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 152,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode23.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode24.hdf5",
+          "task_id": 2,
+          "retained_frames": 130,
+          "raw_rows": 150,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode25.hdf5",
+          "task_id": 2,
+          "retained_frames": 146,
+          "raw_rows": 167,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode26.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 152,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode27.hdf5",
+          "task_id": 2,
+          "retained_frames": 135,
+          "raw_rows": 157,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode28.hdf5",
+          "task_id": 2,
+          "retained_frames": 130,
+          "raw_rows": 150,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode29.hdf5",
+          "task_id": 2,
+          "retained_frames": 133,
+          "raw_rows": 154,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode29.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode3.hdf5",
+          "task_id": 2,
+          "retained_frames": 143,
+          "raw_rows": 164,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode30.hdf5",
+          "task_id": 2,
+          "retained_frames": 135,
+          "raw_rows": 157,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode31.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode32.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode33.hdf5",
+          "task_id": 2,
+          "retained_frames": 134,
+          "raw_rows": 154,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode34.hdf5",
+          "task_id": 2,
+          "retained_frames": 136,
+          "raw_rows": 157,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode35.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 152,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode36.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode37.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 149,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode38.hdf5",
+          "task_id": 2,
+          "retained_frames": 123,
+          "raw_rows": 142,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode38.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode39.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode4.hdf5",
+          "task_id": 2,
+          "retained_frames": 135,
+          "raw_rows": 153,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode40.hdf5",
+          "task_id": 2,
+          "retained_frames": 122,
+          "raw_rows": 142,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode41.hdf5",
+          "task_id": 2,
+          "retained_frames": 135,
+          "raw_rows": 154,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode42.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 149,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode43.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode45.hdf5",
+          "task_id": 2,
+          "retained_frames": 134,
+          "raw_rows": 155,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode46.hdf5",
+          "task_id": 2,
+          "retained_frames": 124,
+          "raw_rows": 142,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode46.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode47.hdf5",
+          "task_id": 2,
+          "retained_frames": 137,
+          "raw_rows": 157,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode48.hdf5",
+          "task_id": 2,
+          "retained_frames": 136,
+          "raw_rows": 156,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode49.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode5.hdf5",
+          "task_id": 2,
+          "retained_frames": 141,
+          "raw_rows": 161,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode6.hdf5",
+          "task_id": 2,
+          "retained_frames": 124,
+          "raw_rows": 143,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode7.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 151,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode8.hdf5",
+          "task_id": 2,
+          "retained_frames": 137,
+          "raw_rows": 158,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "place_a2b_left/demo_clean/data/episode9.hdf5",
+          "task_id": 2,
+          "retained_frames": 134,
+          "raw_rows": 155,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_left/demo_clean/episode9.npz"
+        }
+      ]
+    },
+    "val": {
+      "split": "val",
+      "frames": 3280,
+      "episodes": 48,
+      "qpos_dim": 14,
+      "qpos_order": [
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "left_gripper_norm",
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "right_gripper_norm"
+      ],
+      "qpos_sha256": "5a6fc1ea54ff44c964618b28c5a7eb51a674c3e0d6334e2f8a3e28ef3f0bad6b",
+      "qpos_state_path": "/home/weiqi/Roll-JEPA/data/robotwin_v2_cache_val/qpos_state.f32",
+      "stats_path": "/home/weiqi/Roll-JEPA/data/robotwin_v2_cache_val/robotwin_stats_qpos.json",
+      "qpos_min": [
+        -1.1493027210235596,
+        -4.686140982812503e-06,
+        -0.0033642889466136694,
+        -1.0873235396502423e-06,
+        -1.074791431427002,
+        -0.34527280926704407,
+        0.1818181872367859,
+        -0.04425117000937462,
+        -4.722942776425043e-06,
+        -0.027297794818878174,
+        -0.005610840395092964,
+        -0.6852221488952637,
+        -0.18175259232521057,
+        0.1818181872367859
+      ],
+      "qpos_max": [
+        0.21978427469730377,
+        2.780677556991577,
+        1.9141942262649536,
+        1.7709366083145142,
+        0.9541890621185303,
+        0.146018847823143,
+        0.9998752474784851,
+        1.0330506563186646,
+        2.9679739475250244,
+        2.2913832664489746,
+        1.765451431274414,
+        1.0592076778411865,
+        0.28722789883613586,
+        0.9998752474784851
+      ],
+      "align_note": "source npz arrays are ordered by raw HDF5 rows; frames.i32 selects retained rows",
+      "episodes_meta": [
+        {
+          "rel": "turn_switch/demo_clean/data/episode0.hdf5",
+          "task_id": 0,
+          "retained_frames": 64,
+          "raw_rows": 93,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode1.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode10.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 102,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode11.hdf5",
+          "task_id": 0,
+          "retained_frames": 63,
+          "raw_rows": 92,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode12.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 99,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode13.hdf5",
+          "task_id": 0,
+          "retained_frames": 72,
+          "raw_rows": 103,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode14.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 98,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode15.hdf5",
+          "task_id": 0,
+          "retained_frames": 80,
+          "raw_rows": 110,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode16.hdf5",
+          "task_id": 0,
+          "retained_frames": 64,
+          "raw_rows": 94,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode17.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode18.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode19.hdf5",
+          "task_id": 0,
+          "retained_frames": 65,
+          "raw_rows": 95,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode2.hdf5",
+          "task_id": 0,
+          "retained_frames": 63,
+          "raw_rows": 92,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode20.hdf5",
+          "task_id": 0,
+          "retained_frames": 62,
+          "raw_rows": 91,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode21.hdf5",
+          "task_id": 0,
+          "retained_frames": 65,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode22.hdf5",
+          "task_id": 0,
+          "retained_frames": 76,
+          "raw_rows": 106,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode23.hdf5",
+          "task_id": 0,
+          "retained_frames": 76,
+          "raw_rows": 107,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode24.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode25.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 99,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode26.hdf5",
+          "task_id": 0,
+          "retained_frames": 65,
+          "raw_rows": 95,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode27.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 99,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode28.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 100,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode29.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 107,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode29.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode3.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 98,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode30.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode31.hdf5",
+          "task_id": 0,
+          "retained_frames": 63,
+          "raw_rows": 93,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode32.hdf5",
+          "task_id": 0,
+          "retained_frames": 78,
+          "raw_rows": 108,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode33.hdf5",
+          "task_id": 0,
+          "retained_frames": 76,
+          "raw_rows": 106,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode34.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 102,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode35.hdf5",
+          "task_id": 0,
+          "retained_frames": 65,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode36.hdf5",
+          "task_id": 0,
+          "retained_frames": 62,
+          "raw_rows": 91,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode37.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 101,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode39.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode4.hdf5",
+          "task_id": 0,
+          "retained_frames": 63,
+          "raw_rows": 93,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode40.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 102,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode41.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode42.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode43.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 105,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode44.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode44.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode45.hdf5",
+          "task_id": 0,
+          "retained_frames": 64,
+          "raw_rows": 94,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode47.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 102,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode48.hdf5",
+          "task_id": 0,
+          "retained_frames": 64,
+          "raw_rows": 94,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode49.hdf5",
+          "task_id": 0,
+          "retained_frames": 68,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode5.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 101,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode6.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode7.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 102,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode8.hdf5",
+          "task_id": 0,
+          "retained_frames": 66,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "turn_switch/demo_clean/data/episode9.hdf5",
+          "task_id": 0,
+          "retained_frames": 67,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/turn_switch/demo_clean/episode9.npz"
+        }
+      ]
+    },
+    "blind": {
+      "split": "blind",
+      "frames": 19832,
+      "episodes": 149,
+      "qpos_dim": 14,
+      "qpos_order": [
+        "left_arm_joint1",
+        "left_arm_joint2",
+        "left_arm_joint3",
+        "left_arm_joint4",
+        "left_arm_joint5",
+        "left_arm_joint6",
+        "left_gripper_norm",
+        "right_arm_joint1",
+        "right_arm_joint2",
+        "right_arm_joint3",
+        "right_arm_joint4",
+        "right_arm_joint5",
+        "right_arm_joint6",
+        "right_gripper_norm"
+      ],
+      "qpos_sha256": "854035ad1b7b0da119cd65e6b00e6b9eb025ce8d393d5c28bf44384d2dbd2155",
+      "qpos_state_path": "/home/weiqi/Roll-JEPA/data/robotwin_v2_cache_blind/qpos_state.f32",
+      "stats_path": "/home/weiqi/Roll-JEPA/data/robotwin_v2_cache_blind/robotwin_stats_qpos.json",
+      "qpos_min": [
+        -0.8995184898376465,
+        -3.5309108170622494e-06,
+        -0.04123729467391968,
+        -1.8293378353118896,
+        -0.11110223829746246,
+        -1.689287543296814,
+        0.1818181872367859,
+        -0.0005389908328652382,
+        -0.0053890845738351345,
+        -4.838918357563671e-06,
+        -1.8294566869735718,
+        -0.8727794885635376,
+        -1.5957751274108887,
+        0.1818181872367859
+      ],
+      "qpos_max": [
+        5.988226803310681e-07,
+        2.4431159496307373,
+        2.8572874069213867,
+        1.52772855758667,
+        0.9783908724784851,
+        2.1396889686584473,
+        1.0,
+        0.8799190521240234,
+        2.5001485347747803,
+        2.964080572128296,
+        1.1492501497268677,
+        0.4133108854293823,
+        2.924935817718506,
+        1.0
+      ],
+      "align_note": "source npz arrays are ordered by raw HDF5 rows; frames.i32 selects retained rows",
+      "episodes_meta": [
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode0.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode1.hdf5",
+          "task_id": 0,
+          "retained_frames": 88,
+          "raw_rows": 98,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode10.hdf5",
+          "task_id": 0,
+          "retained_frames": 87,
+          "raw_rows": 98,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode11.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode12.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode13.hdf5",
+          "task_id": 0,
+          "retained_frames": 88,
+          "raw_rows": 99,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode14.hdf5",
+          "task_id": 0,
+          "retained_frames": 74,
+          "raw_rows": 85,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode15.hdf5",
+          "task_id": 0,
+          "retained_frames": 72,
+          "raw_rows": 82,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode16.hdf5",
+          "task_id": 0,
+          "retained_frames": 92,
+          "raw_rows": 104,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode17.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode18.hdf5",
+          "task_id": 0,
+          "retained_frames": 77,
+          "raw_rows": 88,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode19.hdf5",
+          "task_id": 0,
+          "retained_frames": 92,
+          "raw_rows": 103,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode2.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 84,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode20.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 82,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode21.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode22.hdf5",
+          "task_id": 0,
+          "retained_frames": 76,
+          "raw_rows": 87,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode23.hdf5",
+          "task_id": 0,
+          "retained_frames": 84,
+          "raw_rows": 95,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode24.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode25.hdf5",
+          "task_id": 0,
+          "retained_frames": 69,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode26.hdf5",
+          "task_id": 0,
+          "retained_frames": 72,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode27.hdf5",
+          "task_id": 0,
+          "retained_frames": 87,
+          "raw_rows": 97,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode28.hdf5",
+          "task_id": 0,
+          "retained_frames": 74,
+          "raw_rows": 83,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode29.hdf5",
+          "task_id": 0,
+          "retained_frames": 82,
+          "raw_rows": 93,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode29.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode3.hdf5",
+          "task_id": 0,
+          "retained_frames": 79,
+          "raw_rows": 90,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode30.hdf5",
+          "task_id": 0,
+          "retained_frames": 76,
+          "raw_rows": 87,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode31.hdf5",
+          "task_id": 0,
+          "retained_frames": 87,
+          "raw_rows": 98,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode32.hdf5",
+          "task_id": 0,
+          "retained_frames": 88,
+          "raw_rows": 100,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode33.hdf5",
+          "task_id": 0,
+          "retained_frames": 71,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode34.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 85,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode35.hdf5",
+          "task_id": 0,
+          "retained_frames": 74,
+          "raw_rows": 83,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode36.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 84,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode37.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 78,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode38.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 83,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode38.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode39.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 84,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode4.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 80,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode40.hdf5",
+          "task_id": 0,
+          "retained_frames": 77,
+          "raw_rows": 88,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode41.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode42.hdf5",
+          "task_id": 0,
+          "retained_frames": 72,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode43.hdf5",
+          "task_id": 0,
+          "retained_frames": 72,
+          "raw_rows": 81,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode44.hdf5",
+          "task_id": 0,
+          "retained_frames": 74,
+          "raw_rows": 83,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode44.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode45.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 84,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode46.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 85,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode46.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode47.hdf5",
+          "task_id": 0,
+          "retained_frames": 86,
+          "raw_rows": 96,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode48.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 86,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode49.hdf5",
+          "task_id": 0,
+          "retained_frames": 72,
+          "raw_rows": 82,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode5.hdf5",
+          "task_id": 0,
+          "retained_frames": 73,
+          "raw_rows": 84,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode6.hdf5",
+          "task_id": 0,
+          "retained_frames": 75,
+          "raw_rows": 86,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode7.hdf5",
+          "task_id": 0,
+          "retained_frames": 70,
+          "raw_rows": 79,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode8.hdf5",
+          "task_id": 0,
+          "retained_frames": 82,
+          "raw_rows": 94,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "click_alarmclock/demo_clean/data/episode9.hdf5",
+          "task_id": 0,
+          "retained_frames": 74,
+          "raw_rows": 85,
+          "source": "data/robotwin_v2_qpos/raw/click_alarmclock/demo_clean/episode9.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode0.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode1.hdf5",
+          "task_id": 1,
+          "retained_frames": 191,
+          "raw_rows": 220,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode10.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 225,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode11.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 226,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode12.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode13.hdf5",
+          "task_id": 1,
+          "retained_frames": 191,
+          "raw_rows": 220,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode14.hdf5",
+          "task_id": 1,
+          "retained_frames": 195,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode15.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 225,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode16.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode17.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode18.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode19.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode2.hdf5",
+          "task_id": 1,
+          "retained_frames": 191,
+          "raw_rows": 221,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode20.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode21.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode22.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode23.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode24.hdf5",
+          "task_id": 1,
+          "retained_frames": 190,
+          "raw_rows": 218,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode25.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode26.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode27.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode28.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 221,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode29.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode29.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode3.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 225,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode30.hdf5",
+          "task_id": 1,
+          "retained_frames": 195,
+          "raw_rows": 226,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode31.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 219,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode32.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 221,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode33.hdf5",
+          "task_id": 1,
+          "retained_frames": 199,
+          "raw_rows": 230,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode34.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 227,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode35.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode36.hdf5",
+          "task_id": 1,
+          "retained_frames": 200,
+          "raw_rows": 230,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode37.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 225,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode38.hdf5",
+          "task_id": 1,
+          "retained_frames": 198,
+          "raw_rows": 226,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode38.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode39.hdf5",
+          "task_id": 1,
+          "retained_frames": 195,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode4.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 220,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode40.hdf5",
+          "task_id": 1,
+          "retained_frames": 191,
+          "raw_rows": 220,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode41.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode42.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 223,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode43.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 225,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode44.hdf5",
+          "task_id": 1,
+          "retained_frames": 192,
+          "raw_rows": 221,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode44.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode45.hdf5",
+          "task_id": 1,
+          "retained_frames": 195,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode46.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode46.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode47.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode48.hdf5",
+          "task_id": 1,
+          "retained_frames": 191,
+          "raw_rows": 218,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode49.hdf5",
+          "task_id": 1,
+          "retained_frames": 196,
+          "raw_rows": 224,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode5.hdf5",
+          "task_id": 1,
+          "retained_frames": 193,
+          "raw_rows": 221,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode6.hdf5",
+          "task_id": 1,
+          "retained_frames": 191,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode7.hdf5",
+          "task_id": 1,
+          "retained_frames": 198,
+          "raw_rows": 229,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode8.hdf5",
+          "task_id": 1,
+          "retained_frames": 198,
+          "raw_rows": 229,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "handover_mic/demo_clean/data/episode9.hdf5",
+          "task_id": 1,
+          "retained_frames": 194,
+          "raw_rows": 222,
+          "source": "data/robotwin_v2_qpos/raw/handover_mic/demo_clean/episode9.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode0.hdf5",
+          "task_id": 2,
+          "retained_frames": 136,
+          "raw_rows": 154,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode0.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode1.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode1.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode10.hdf5",
+          "task_id": 2,
+          "retained_frames": 137,
+          "raw_rows": 157,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode10.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode11.hdf5",
+          "task_id": 2,
+          "retained_frames": 128,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode11.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode12.hdf5",
+          "task_id": 2,
+          "retained_frames": 140,
+          "raw_rows": 161,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode12.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode13.hdf5",
+          "task_id": 2,
+          "retained_frames": 123,
+          "raw_rows": 141,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode13.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode14.hdf5",
+          "task_id": 2,
+          "retained_frames": 124,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode14.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode15.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode15.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode16.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 149,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode16.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode17.hdf5",
+          "task_id": 2,
+          "retained_frames": 121,
+          "raw_rows": 140,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode17.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode18.hdf5",
+          "task_id": 2,
+          "retained_frames": 120,
+          "raw_rows": 140,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode18.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode19.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 150,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode19.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode2.hdf5",
+          "task_id": 2,
+          "retained_frames": 121,
+          "raw_rows": 139,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode2.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode20.hdf5",
+          "task_id": 2,
+          "retained_frames": 122,
+          "raw_rows": 142,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode20.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode21.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode21.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode22.hdf5",
+          "task_id": 2,
+          "retained_frames": 125,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode22.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode23.hdf5",
+          "task_id": 2,
+          "retained_frames": 141,
+          "raw_rows": 161,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode23.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode24.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 150,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode24.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode25.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode25.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode26.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 153,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode26.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode27.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode27.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode28.hdf5",
+          "task_id": 2,
+          "retained_frames": 147,
+          "raw_rows": 169,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode28.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode29.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 149,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode29.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode3.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 151,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode3.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode30.hdf5",
+          "task_id": 2,
+          "retained_frames": 139,
+          "raw_rows": 158,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode30.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode31.hdf5",
+          "task_id": 2,
+          "retained_frames": 128,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode31.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode32.hdf5",
+          "task_id": 2,
+          "retained_frames": 120,
+          "raw_rows": 141,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode32.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode33.hdf5",
+          "task_id": 2,
+          "retained_frames": 138,
+          "raw_rows": 158,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode33.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode34.hdf5",
+          "task_id": 2,
+          "retained_frames": 130,
+          "raw_rows": 151,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode34.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode35.hdf5",
+          "task_id": 2,
+          "retained_frames": 133,
+          "raw_rows": 154,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode35.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode36.hdf5",
+          "task_id": 2,
+          "retained_frames": 119,
+          "raw_rows": 140,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode36.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode37.hdf5",
+          "task_id": 2,
+          "retained_frames": 129,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode37.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode38.hdf5",
+          "task_id": 2,
+          "retained_frames": 124,
+          "raw_rows": 143,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode38.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode39.hdf5",
+          "task_id": 2,
+          "retained_frames": 128,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode39.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode4.hdf5",
+          "task_id": 2,
+          "retained_frames": 125,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode4.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode40.hdf5",
+          "task_id": 2,
+          "retained_frames": 149,
+          "raw_rows": 168,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode40.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode41.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 146,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode41.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode42.hdf5",
+          "task_id": 2,
+          "retained_frames": 123,
+          "raw_rows": 142,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode42.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode43.hdf5",
+          "task_id": 2,
+          "retained_frames": 133,
+          "raw_rows": 152,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode43.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode44.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode44.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode45.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 144,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode45.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode47.hdf5",
+          "task_id": 2,
+          "retained_frames": 132,
+          "raw_rows": 154,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode47.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode48.hdf5",
+          "task_id": 2,
+          "retained_frames": 131,
+          "raw_rows": 151,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode48.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode49.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode49.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode5.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode5.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode6.hdf5",
+          "task_id": 2,
+          "retained_frames": 128,
+          "raw_rows": 148,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode6.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode7.hdf5",
+          "task_id": 2,
+          "retained_frames": 128,
+          "raw_rows": 146,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode7.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode8.hdf5",
+          "task_id": 2,
+          "retained_frames": 127,
+          "raw_rows": 147,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode8.npz"
+        },
+        {
+          "rel": "place_a2b_right/demo_clean/data/episode9.hdf5",
+          "task_id": 2,
+          "retained_frames": 126,
+          "raw_rows": 145,
+          "source": "data/robotwin_v2_qpos/raw/place_a2b_right/demo_clean/episode9.npz"
+        }
+      ]
+    }
+  }
+}

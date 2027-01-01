@@ -1,0 +1,559 @@
+{
+  "variant": "full_v2_prev_action_no_language",
+  "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_no_language/best.pt",
+  "checkpoint_epoch": 3,
+  "splits": {
+    "val": {
+      "tasks": [
+        "turn_switch"
+      ],
+      "by_task": {
+        "turn_switch": {
+          "task": "turn_switch",
+          "frames": 3280,
+          "episodes": 48,
+          "metrics": {
+            "l1": {
+              "frame_weighted": 0.18493166474920766,
+              "task_equal": 0.18493166474920766,
+              "episode_equal": 0.18456456421206566
+            },
+            "raw": {
+              "frame_weighted": 0.19755710048328448,
+              "task_equal": 0.19755710048328448,
+              "episode_equal": 0.19727650919894915
+            },
+            "arm_left": {
+              "frame_weighted": 0.20044412829078415,
+              "task_equal": 0.20044412829078415,
+              "episode_equal": 0.20044982262813182
+            },
+            "arm_right": {
+              "frame_weighted": 0.2053269548233735,
+              "task_equal": 0.2053269548233735,
+              "episode_equal": 0.2047336211624037
+            },
+            "gripper": {
+              "frame_weighted": 0.16558645405258599,
+              "task_equal": 0.16558645405258599,
+              "episode_equal": 0.16538523305189143
+            },
+            "arm_left16": {
+              "frame_weighted": 0.15273679433981094,
+              "task_equal": 0.15273679433981094,
+              "episode_equal": 0.152697771323044
+            },
+            "arm_right16": {
+              "frame_weighted": 0.14707375441836876,
+              "task_equal": 0.14707375441836876,
+              "episode_equal": 0.14677710796574978
+            },
+            "gripper16": {
+              "frame_weighted": 0.1301399508927006,
+              "task_equal": 0.1301399508927006,
+              "episode_equal": 0.12993592283766695
+            },
+            "raw16": {
+              "frame_weighted": 0.1470816564360043,
+              "task_equal": 0.1470816564360043,
+              "episode_equal": 0.14690865121207058
+            },
+            "prefix_1_l1": {
+              "frame_weighted": 0.11337400579586535,
+              "task_equal": 0.11337400579586535,
+              "episode_equal": 0.11320020671888749
+            },
+            "prefix_1_raw": {
+              "frame_weighted": 0.12389549231951738,
+              "task_equal": 0.12389549231951738,
+              "episode_equal": 0.12381760432473149
+            },
+            "prefix_4_l1": {
+              "frame_weighted": 0.11390888333468266,
+              "task_equal": 0.11390888333468266,
+              "episode_equal": 0.11369953488427705
+            },
+            "prefix_4_raw": {
+              "frame_weighted": 0.12289534785001108,
+              "task_equal": 0.12289534785001108,
+              "episode_equal": 0.12278099765862686
+            },
+            "prefix_8_l1": {
+              "frame_weighted": 0.11850944410714252,
+              "task_equal": 0.11850944410714252,
+              "episode_equal": 0.11828699547977155
+            },
+            "prefix_8_raw": {
+              "frame_weighted": 0.12712262980867087,
+              "task_equal": 0.12712262980867087,
+              "episode_equal": 0.12698863469803345
+            },
+            "prefix_16_l1": {
+              "frame_weighted": 0.137298295783197,
+              "task_equal": 0.137298295783197,
+              "episode_equal": 0.1370461899495272
+            },
+            "prefix_16_raw": {
+              "frame_weighted": 0.14708166231810138,
+              "task_equal": 0.14708166231810138,
+              "episode_equal": 0.14690865708302234
+            },
+            "prefix_32_l1": {
+              "frame_weighted": 0.18493166595651972,
+              "task_equal": 0.18493166595651972,
+              "episode_equal": 0.18456456542234323
+            },
+            "prefix_32_raw": {
+              "frame_weighted": 0.19755710735803517,
+              "task_equal": 0.19755710735803517,
+              "episode_equal": 0.19727651604988003
+            }
+          },
+          "gripper_events": {
+            "left": {
+              "tp": 0,
+              "fp": 1045,
+              "fn": 208,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matched_events": 0,
+              "mean_abs_timing_error": null
+            },
+            "right": {
+              "tp": 0,
+              "fp": 1016,
+              "fn": 176,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matched_events": 0,
+              "mean_abs_timing_error": null
+            },
+            "overall": {
+              "tp": 0,
+              "fp": 2061,
+              "fn": 384,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "matched_events": 0,
+              "mean_abs_timing_error": null
+            }
+          }
+        }
+      }
+    },
+    "blind": {
+      "tasks": [
+        "click_alarmclock",
+        "place_a2b_right",
+        "handover_mic"
+      ],
+      "by_task": {
+        "click_alarmclock": {
+          "task": "click_alarmclock",
+          "frames": 3811,
+          "episodes": 50,
+          "metrics": {
+            "l1": {
+              "frame_weighted": 0.07014049036461079,
+              "task_equal": 0.07014049036461079,
+              "episode_equal": 0.06890013670350527
+            },
+            "raw": {
+              "frame_weighted": 0.08326039948664181,
+              "task_equal": 0.08326039948664181,
+              "episode_equal": 0.08193471526275753
+            },
+            "arm_left": {
+              "frame_weighted": 0.07938780581771182,
+              "task_equal": 0.07938780581771182,
+              "episode_equal": 0.07828935449400543
+            },
+            "arm_right": {
+              "frame_weighted": 0.09674220767880957,
+              "task_equal": 0.09674220767880957,
+              "episode_equal": 0.09463725296109216
+            },
+            "gripper": {
+              "frame_weighted": 0.05443275623706301,
+              "task_equal": 0.05443275623706301,
+              "episode_equal": 0.05476318486917219
+            },
+            "arm_left16": {
+              "frame_weighted": 0.06177751424621446,
+              "task_equal": 0.06177751424621446,
+              "episode_equal": 0.06083488144529967
+            },
+            "arm_right16": {
+              "frame_weighted": 0.08396558266513565,
+              "task_equal": 0.08396558266513565,
+              "episode_equal": 0.08222657966509685
+            },
+            "gripper16": {
+              "frame_weighted": 0.04981636894244639,
+              "task_equal": 0.04981636894244639,
+              "episode_equal": 0.05001217056956337
+            },
+            "raw16": {
+              "frame_weighted": 0.06957795141727648,
+              "task_equal": 0.06957795141727648,
+              "episode_equal": 0.06845665058261222
+            },
+            "prefix_1_l1": {
+              "frame_weighted": 0.04413225081263194,
+              "task_equal": 0.04413225081263194,
+              "episode_equal": 0.043111656574923655
+            },
+            "prefix_1_raw": {
+              "frame_weighted": 0.050772580796888386,
+              "task_equal": 0.050772580796888386,
+              "episode_equal": 0.04965309343948012
+            },
+            "prefix_4_l1": {
+              "frame_weighted": 0.04589180036662261,
+              "task_equal": 0.04589180036662261,
+              "episode_equal": 0.04486509687921981
+            },
+            "prefix_4_raw": {
+              "frame_weighted": 0.05300153811674588,
+              "task_equal": 0.05300153811674588,
+              "episode_equal": 0.0518896127946154
+            },
+            "prefix_8_l1": {
+              "frame_weighted": 0.050223890674400445,
+              "task_equal": 0.050223890674400445,
+              "episode_equal": 0.049201427780522514
+            },
+            "prefix_8_raw": {
+              "frame_weighted": 0.058477384108650235,
+              "task_equal": 0.058477384108650235,
+              "episode_equal": 0.057384369513653624
+            },
+            "prefix_16_l1": {
+              "frame_weighted": 0.05904024488621811,
+              "task_equal": 0.05904024488621811,
+              "episode_equal": 0.05797078800807027
+            },
+            "prefix_16_raw": {
+              "frame_weighted": 0.06957795424423516,
+              "task_equal": 0.06957795424423516,
+              "episode_equal": 0.06845665335897101
+            },
+            "prefix_32_l1": {
+              "frame_weighted": 0.07014049078005251,
+              "task_equal": 0.07014049078005251,
+              "episode_equal": 0.06890013711020047
+            },
+            "prefix_32_raw": {
+              "frame_weighted": 0.08326040245094064,
+              "task_equal": 0.08326040245094064,
+              "episode_equal": 0.08193471817289823
+            }
+          },
+          "gripper_events": {
+            "left": {
+              "tp": 9,
+              "fp": 554,
+              "fn": 673,
+              "precision": 0.015985790408525755,
+              "recall": 0.013196480938416423,
+              "f1": 0.014457831325301205,
+              "matched_events": 9,
+              "mean_abs_timing_error": 0.7777777777777778
+            },
+            "right": {
+              "tp": 182,
+              "fp": 662,
+              "fn": 686,
+              "precision": 0.2156398104265403,
+              "recall": 0.20967741935483872,
+              "f1": 0.21261682242990654,
+              "matched_events": 182,
+              "mean_abs_timing_error": 0.6043956043956044
+            },
+            "overall": {
+              "tp": 191,
+              "fp": 1216,
+              "fn": 1359,
+              "precision": 0.13574982231698648,
+              "recall": 0.12322580645161291,
+              "f1": 0.1291849847818735,
+              "matched_events": 191,
+              "mean_abs_timing_error": 0.612565445026178
+            }
+          }
+        },
+        "place_a2b_right": {
+          "task": "place_a2b_right",
+          "frames": 6330,
+          "episodes": 49,
+          "metrics": {
+            "l1": {
+              "frame_weighted": 0.06849869008214282,
+              "task_equal": 0.06849869008214282,
+              "episode_equal": 0.06828820043072358
+            },
+            "raw": {
+              "frame_weighted": 0.0813465214380038,
+              "task_equal": 0.0813465214380038,
+              "episode_equal": 0.08105819544063732
+            },
+            "arm_left": {
+              "frame_weighted": 0.053632443106518456,
+              "task_equal": 0.053632443106518456,
+              "episode_equal": 0.05362570716894153
+            },
+            "arm_right": {
+              "frame_weighted": 0.10327655344150996,
+              "task_equal": 0.10327655344150996,
+              "episode_equal": 0.10258862753986153
+            },
+            "gripper": {
+              "frame_weighted": 0.09869866036143489,
+              "task_equal": 0.09869866036143489,
+              "episode_equal": 0.09876436392311777
+            },
+            "arm_left16": {
+              "frame_weighted": 0.04234902045287127,
+              "task_equal": 0.04234902045287127,
+              "episode_equal": 0.04234700884624126
+            },
+            "arm_right16": {
+              "frame_weighted": 0.08772406122870861,
+              "task_equal": 0.08772406122870861,
+              "episode_equal": 0.08703682283503172
+            },
+            "gripper16": {
+              "frame_weighted": 0.07574616348551877,
+              "task_equal": 0.07574616348551877,
+              "episode_equal": 0.0758308357186863
+            },
+            "raw16": {
+              "frame_weighted": 0.06656648694871561,
+              "task_equal": 0.06656648694871561,
+              "episode_equal": 0.06628319012146715
+            },
+            "prefix_1_l1": {
+              "frame_weighted": 0.04019071654678509,
+              "task_equal": 0.04019071654678509,
+              "episode_equal": 0.03997534762357182
+            },
+            "prefix_1_raw": {
+              "frame_weighted": 0.04807080526536075,
+              "task_equal": 0.04807080526536075,
+              "episode_equal": 0.047780079441899895
+            },
+            "prefix_4_l1": {
+              "frame_weighted": 0.04240565049339904,
+              "task_equal": 0.04240565049339904,
+              "episode_equal": 0.042195352940329986
+            },
+            "prefix_4_raw": {
+              "frame_weighted": 0.05060650359921593,
+              "task_equal": 0.05060650359921593,
+              "episode_equal": 0.05032834885514938
+            },
+            "prefix_8_l1": {
+              "frame_weighted": 0.04690130636983185,
+              "task_equal": 0.04690130636983185,
+              "episode_equal": 0.04669113544061467
+            },
+            "prefix_8_raw": {
+              "frame_weighted": 0.056057177220381456,
+              "task_equal": 0.056057177220381456,
+              "episode_equal": 0.055786204791404136
+            },
+            "prefix_16_l1": {
+              "frame_weighted": 0.055711261339641605,
+              "task_equal": 0.055711261339641605,
+              "episode_equal": 0.05549347955889546
+            },
+            "prefix_16_raw": {
+              "frame_weighted": 0.0665664896942781,
+              "task_equal": 0.0665664896942781,
+              "episode_equal": 0.06628319285770068
+            },
+            "prefix_32_l1": {
+              "frame_weighted": 0.06849869026870159,
+              "task_equal": 0.06849869026870159,
+              "episode_equal": 0.06828820061789283
+            },
+            "prefix_32_raw": {
+              "frame_weighted": 0.08134652463348485,
+              "task_equal": 0.08134652463348485,
+              "episode_equal": 0.08105819862258046
+            }
+          },
+          "gripper_events": {
+            "left": {
+              "tp": 153,
+              "fp": 677,
+              "fn": 1025,
+              "precision": 0.18433734939759036,
+              "recall": 0.1298811544991511,
+              "f1": 0.15239043824701196,
+              "matched_events": 153,
+              "mean_abs_timing_error": 0.5686274509803921
+            },
+            "right": {
+              "tp": 134,
+              "fp": 1107,
+              "fn": 1726,
+              "precision": 0.10797743755036261,
+              "recall": 0.07204301075268817,
+              "f1": 0.08642373427926475,
+              "matched_events": 134,
+              "mean_abs_timing_error": 0.6865671641791045
+            },
+            "overall": {
+              "tp": 287,
+              "fp": 1784,
+              "fn": 2751,
+              "precision": 0.1385803959439884,
+              "recall": 0.0944700460829493,
+              "f1": 0.11235075357212762,
+              "matched_events": 287,
+              "mean_abs_timing_error": 0.6236933797909407
+            }
+          }
+        },
+        "handover_mic": {
+          "task": "handover_mic",
+          "frames": 9691,
+          "episodes": 50,
+          "metrics": {
+            "l1": {
+              "frame_weighted": 0.19193649037418511,
+              "task_equal": 0.19193649037418511,
+              "episode_equal": 0.19189297042869036
+            },
+            "raw": {
+              "frame_weighted": 0.19400009711716718,
+              "task_equal": 0.19400009711716718,
+              "episode_equal": 0.1939769132792361
+            },
+            "arm_left": {
+              "frame_weighted": 0.16220483019622797,
+              "task_equal": 0.16220483019622797,
+              "episode_equal": 0.16223793774585585
+            },
+            "arm_right": {
+              "frame_weighted": 0.24496932727482795,
+              "task_equal": 0.24496932727482795,
+              "episode_equal": 0.2448862545582702
+            },
+            "gripper": {
+              "frame_weighted": 0.13647820714781583,
+              "task_equal": 0.13647820714781583,
+              "episode_equal": 0.13646581576898834
+            },
+            "arm_left16": {
+              "frame_weighted": 0.11032842038137416,
+              "task_equal": 0.11032842038137416,
+              "episode_equal": 0.1103646567005562
+            },
+            "arm_right16": {
+              "frame_weighted": 0.19735399585249144,
+              "task_equal": 0.19735399585249144,
+              "episode_equal": 0.19728137288819872
+            },
+            "gripper16": {
+              "frame_weighted": 0.09884242859036008,
+              "task_equal": 0.09884242859036008,
+              "episode_equal": 0.09883496745367569
+            },
+            "raw16": {
+              "frame_weighted": 0.14598423958200657,
+              "task_equal": 0.14598423958200657,
+              "episode_equal": 0.14596757942832606
+            },
+            "prefix_1_l1": {
+              "frame_weighted": 0.10679949891368415,
+              "task_equal": 0.10679949891368415,
+              "episode_equal": 0.10677307126707804
+            },
+            "prefix_1_raw": {
+              "frame_weighted": 0.10615957143445795,
+              "task_equal": 0.10615957143445795,
+              "episode_equal": 0.1061454418940211
+            },
+            "prefix_4_l1": {
+              "frame_weighted": 0.11047503212269827,
+              "task_equal": 0.11047503212269827,
+              "episode_equal": 0.11044753662527854
+            },
+            "prefix_4_raw": {
+              "frame_weighted": 0.10954883504040426,
+              "task_equal": 0.10954883504040426,
+              "episode_equal": 0.10953509268989331
+            },
+            "prefix_8_l1": {
+              "frame_weighted": 0.12131910161557778,
+              "task_equal": 0.12131910161557778,
+              "episode_equal": 0.1212886615457899
+            },
+            "prefix_8_raw": {
+              "frame_weighted": 0.1208786689628774,
+              "task_equal": 0.1208786689628774,
+              "episode_equal": 0.12086378018997297
+            },
+            "prefix_16_l1": {
+              "frame_weighted": 0.14551552919340927,
+              "task_equal": 0.14551552919340927,
+              "episode_equal": 0.14548113194988063
+            },
+            "prefix_16_raw": {
+              "frame_weighted": 0.14598424605254098,
+              "task_equal": 0.14598424605254098,
+              "episode_equal": 0.1459675858992794
+            },
+            "prefix_32_l1": {
+              "frame_weighted": 0.19193649085776937,
+              "task_equal": 0.19193649085776937,
+              "episode_equal": 0.19189297091234991
+            },
+            "prefix_32_raw": {
+              "frame_weighted": 0.1940001051566596,
+              "task_equal": 0.1940001051566596,
+              "episode_equal": 0.19397692131671707
+            }
+          },
+          "gripper_events": {
+            "left": {
+              "tp": 238,
+              "fp": 1400,
+              "fn": 1808,
+              "precision": 0.1452991452991453,
+              "recall": 0.11632453567937438,
+              "f1": 0.12920738327904452,
+              "matched_events": 238,
+              "mean_abs_timing_error": 0.6470588235294118
+            },
+            "right": {
+              "tp": 146,
+              "fp": 2109,
+              "fn": 2458,
+              "precision": 0.0647450110864745,
+              "recall": 0.05606758832565284,
+              "f1": 0.060094669685120394,
+              "matched_events": 146,
+              "mean_abs_timing_error": 0.7328767123287672
+            },
+            "overall": {
+              "tp": 384,
+              "fp": 3509,
+              "fn": 4266,
+              "precision": 0.09863858207038274,
+              "recall": 0.08258064516129032,
+              "f1": 0.08989816223808966,
+              "matched_events": 384,
+              "mean_abs_timing_error": 0.6796875
+            }
+          }
+        }
+      }
+    }
+  }
+}

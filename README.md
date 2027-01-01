@@ -150,15 +150,29 @@ correct the earlier reading in several ways:
   persistence gap: even the best A1 run's exec16 is still 2.2–3.6x worse, val
   gripper accuracy drops, and offline evaluation teacher-forces expert history,
   so there is still no closed-loop or deployment-history evidence.
+- **P1 A2: real joint qpos was collected and tested, but is not yet a consistent
+  gain.** A rendering-free expert-action replay over all 345 clean episodes
+  (52,604 raw rows, 7 tasks) produced measured 14D joint qpos; the verified
+  convention is row t (after action row t) = HDF5 endpose row t (offset 0),
+  with pilot mean position error 1.89 mm vs 6.70/7.58 mm for offsets −1/+1.
+  Adding qpos to the per-arm state (8→15D; 30D total) gave mixed results in two
+  matched runs: val action L1 worsened by 2.6% (no_language) / 1.6% (full), while
+  blind improved by 3.1% / 4.2% (task-equal −2.5% / −3.2%). A qpos probe confirms
+  both models use it (replacing qpos with the train centre worsens val by 42–78%).
+  Replay qpos has dynamic-segment errors (train handover_block >5 mm on 9.4% of
+  retained frames; max 51 mm), so error-aware masking/weighting and better qpos
+  collection are the next steps. Relative-qpos actions (A3) are designed but not
+  trained; 35-task training remains deferred.
 
 These are offline demonstration metrics from 3 training tasks, one seed and
 3 epochs, not closed-loop success. Current plans are conditioned at step 0 only,
 the progress head is untrained, and the HDF5 data contain no measured joint qpos.
-A P1 probe now shows that true 14D joint qpos can be collected offline by
-rendering-free expert-action replay (~23–29 s/episode, seed from the archive),
-though a batch collector and retained-frame alignment remain to be built. The
-language and JEPA designs need revision before scaling to the full 35-task recipe
-(24 epochs), and 35-task training remains deferred. 63 V2 tests pass (208 combined
+A P1 batch collector now obtains measured 14D joint qpos for all 345 clean
+episodes (52,604 raw rows; ~11 min with 3 workers, seed from the archive) and
+retained-frame alignment is verified, but A2 shows mixed results (val worse,
+blind better) and replay qpos has dynamic-segment errors. The language and JEPA
+designs also need revision before scaling to the full 35-task recipe (24 epochs),
+and 35-task training remains deferred. 70 V2 tests pass (215 combined
 with the legacy suites; the optional `benchmarks/metaworld` test needs a separate
 `metaworld` environment). The
 downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;
@@ -172,6 +186,8 @@ See the [V2 guide](experiments/robotwin_v2/README.md), the
 [training and ablation report](experiments/robotwin_v2/TRAINING_AND_ABLATIONS.md),
 the [V2.1 P0 diagnostics and protocol corrections](experiments/robotwin_v2/V21_P0_DIAGNOSTICS.md),
 the [V2.1 P1 action-history report](experiments/robotwin_v2/V21_P1_ACTION_HISTORY.md),
+the [V2.1 P1 qpos/A2 report](experiments/robotwin_v2/V21_P1_QPOS_A2.md),
+the [full qpos collection audit](experiments/robotwin_v2/QPOS_COLLECTION.md),
 the [qpos replay probe](experiments/robotwin_v2/QPOS_PROBE.md),
 the [RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the
 [SigLIP audit](experiments/robotwin_v2/SIGLIP_AUDIT.md), the

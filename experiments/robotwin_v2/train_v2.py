@@ -33,6 +33,7 @@ _PATH_KEYS = (
     "dataset.norm_stats_path",
     "dataset.index_path",
     "dataset.vectors_path",
+    "dataset.qpos_vectors_path",
     "dataset.plans_path",
     "model.siglip.path",
     "training.progress_labels_path",
@@ -62,6 +63,7 @@ def resolve_config_paths(config: Any) -> Any:
                 "dataset_dir",
                 "index_path",
                 "vectors_path",
+                "qpos_vectors_path",
                 "norm_stats_path",
                 "plans_path",
             ):

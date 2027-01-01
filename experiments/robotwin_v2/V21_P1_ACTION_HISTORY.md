@@ -192,6 +192,13 @@ forward 缺历史时的报错、V2Inference 首帧无历史/执行后传上一�
   组合；若指“16D endpose + 14D qpos”，则为 30D。两者都需在 A2 前冻结定义，
   不能把 38 维实体 qpos 全量当状态。
 
+**P1 A2 跟进（2027-01-02，后续工作）**：本节的可行性已推进为全量采集：
+345/345 clean episodes（52,604 raw rows）完成实测 14D qpos 采集，offset 0
+对齐验证通过；A2 已把 qpos 接入 30D state 并训练两个匹配变体。结果见
+[V21_P1_QPOS_A2.md](V21_P1_QPOS_A2.md)：两个 A2 变体 val 变差
+（+2.6%/+1.6%）、blind 改善（−3.1%/−4.2%），qpos 被模型显著使用但尚无一致
+净收益；A3 只完成设计、未训练。
+
 ## 3. 结果
 
 ### 3.1 训练曲线与成本
@@ -402,12 +409,15 @@ suite 一致），与 §3.3 逐帧平均 raw 略有差异；L1 口径一致。
 
 ## 5. 下一步
 
-1. **A2：真实关节状态输入**：按 `QPOS_PROBE.md` 方案 A 写正式批量采集器，先用
-   FK/endpose 验证 qpos-retained 对齐与 seed 复现率；再把实测 14D qpos（或
-   16D endpose + 14D qpos = 30D）作为可选 state 输入，做匹配消融。
-2. **A3：相对 qpos 动作**：在拿到实测 qpos 后，把动作目标改为相对当前/上一
-   实测关节位置的增量（注意夹爪 raw 物理限位与归一化口径），与 A2 一起对照
-   persistence 和 A1；不要用专家当前目标动作作为“当前 qpos”参照。
+1. **A2：真实关节状态输入（首轮完成，结果 mixed）**：全量 qpos 已采集并对齐
+   （345/345，offset 0）；A2 两个匹配变体 val 变差、blind 改善，qpos 被模型
+   显著使用但净效应不一致；下一步按 `endpose_*_pos_err` 做误差 mask/加权、
+   独立 qpos encoder、夹爪分离或改进 qpos 采集后再评估（见
+   [V21_P1_QPOS_A2.md](V21_P1_QPOS_A2.md)）。
+2. **A3：相对 qpos 动作（设计完成，未训练）**：在拿到实测 qpos 后，把动作
+   目标改为相对当前/上一实测关节位置的增量（注意夹爪 raw 物理限位与归一化
+   口径），与 A2 一起对照 persistence 和 A1；不要用专家当前目标动作作为
+   “当前 qpos”参照。鉴于 A2 尚无一致净收益，A3 暂缓启动。
 3. **A1 的部署侧验证**：增加“自历史”（模型自己上一动作）与 16 步分块离线
    rollout 探针，量化 teacher-forcing 到部署历史的差距；在真实闭环可用后
    再判断收益。
@@ -457,4 +467,4 @@ bash scripts/collect_v21_p1_history.sh
   `checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action*/`（checkpoints
   不入库）。
 
-测试结果：V2 单测 **63 passed**（原有 57 + 新增 6 项 A1 测试）；V2 + 旧 Qwen/legacy/robotwin 套件 **208 passed**（2 个既有 multiprocessing fork DeprecationWarning）。直接运行裸 `pytest` 仍会在收集可选 `benchmarks/metaworld/test_mt50.py` 时因缺少 `metaworld` 包中断（历史问题，本轮未改）。
+测试结果：A1 本轮结束时 V2 单测 **63 passed**（原有 57 + 新增 6 项 A1 测试）；V2 + 旧 Qwen/legacy/robotwin 套件 **208 passed**（2 个既有 multiprocessing fork DeprecationWarning）。后续 A2 追加 7 项测试后增至 **70 / 215**，见 [V21_P1_QPOS_A2.md](V21_P1_QPOS_A2.md)。直接运行裸 `pytest` 仍会在收集可选 `benchmarks/metaworld/test_mt50.py` 时因缺少 `metaworld` 包中断（历史问题，未改）。
