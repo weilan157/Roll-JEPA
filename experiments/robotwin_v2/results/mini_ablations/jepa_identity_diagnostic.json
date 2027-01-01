@@ -1,0 +1,14 @@
+{
+  "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt",
+  "split": "val",
+  "max_batches": 0,
+  "device": "cuda",
+  "batches_with_valid_future": 470,
+  "frames_evaluated": 1744,
+  "identity_future_equals_current_mse": 0.19941324482184894,
+  "identity_future_equals_current_cosine": 0.8978117189686233,
+  "learned_jepa_mse": 0.15826170687743146,
+  "learned_jepa_cosine": 0.9178157060518177,
+  "mean_prediction_delta_rmse": 0.4604560480155843,
+  "note": "future_world is the target encoded by the same student encoder; identity predicts future_world=current world. Larger delta RMSE means the dynamics head moves away from the current world."
+}

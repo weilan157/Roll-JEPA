@@ -108,6 +108,9 @@ def summarize(
     device: str = "cuda" if torch.cuda.is_available() else "cpu",
     max_batches: int = 0,
     history_only: bool = False,
+    eval_batch_size: int = 8,
+    eval_num_workers: int = 4,
+    reuse_existing: bool = False,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     records: list[dict[str, Any]] = []
@@ -145,17 +148,25 @@ def summarize(
             continue
         for split in splits:
             print(f"[eval] {variant} split={split}", flush=True)
+            per_path = output_dir / f"{variant}_{split}.json"
             try:
-                result = evaluate_checkpoint(
-                    best_checkpoint, split=split, device=device, max_batches=max_batches
-                )
+                if reuse_existing and per_path.exists():
+                    print(f"[reuse] {per_path}", flush=True)
+                    result = json.loads(per_path.read_text(encoding="utf-8"))
+                else:
+                    result = evaluate_checkpoint(
+                        best_checkpoint,
+                        split=split,
+                        device=device,
+                        max_batches=max_batches,
+                        batch_size=eval_batch_size,
+                        num_workers=eval_num_workers,
+                    )
+                    per_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
             except Exception as error:  # noqa: BLE001 - report partial suite clearly
                 record[f"{split}_error"] = f"{type(error).__name__}: {error}"
                 print(f"[warn] {variant} {split} failed: {error}", flush=True)
                 continue
-            (output_dir / f"{variant}_{split}.json").write_text(
-                json.dumps(result, indent=2) + "\n", encoding="utf-8"
-            )
             compact = _compact_metrics(result["metrics"])
             record[split] = compact
             record[f"{split}_by_task"] = {
@@ -275,6 +286,9 @@ def main() -> None:
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--max_batches", type=int, default=0)
     parser.add_argument("--history-only", action="store_true")
+    parser.add_argument("--eval_batch_size", type=int, default=8)
+    parser.add_argument("--eval_num_workers", type=int, default=4)
+    parser.add_argument("--reuse_existing", action="store_true")
     args = parser.parse_args()
     summarize(
         args.variants,
@@ -284,6 +298,9 @@ def main() -> None:
         device=args.device,
         max_batches=args.max_batches,
         history_only=args.history_only,
+        eval_batch_size=args.eval_batch_size,
+        eval_num_workers=args.eval_num_workers,
+        reuse_existing=args.reuse_existing,
     )
 
 

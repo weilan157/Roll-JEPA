@@ -81,7 +81,7 @@ def _wrap(draw, text: str, font, max_width: int) -> list[str]:
 
 def draw_val_curves(records: list[dict[str, Any]], output: Path) -> None:
     width, height = 1200, 700
-    left, right, top, bottom = 100, 50, 100, 95
+    left, right, top, bottom = 95, 340, 105, 90
     image = Image.new("RGB", (width, height), BG)
     draw = ImageDraw.Draw(image)
     title_font = _font(26, bold=True)
@@ -116,7 +116,9 @@ def draw_val_curves(records: list[dict[str, Any]], output: Path) -> None:
         draw.text((left, height // 2), "No validation curves available", font=label_font, fill=AXIS)
         image.save(output)
         return
-    ticks = _nice_ticks(min(0.0, min_value * 0.9), max_value * 1.1)
+    span = max_value - min_value
+    pad = max(0.004, span * 0.18)
+    ticks = _nice_ticks(max(0.0, min_value - pad), max_value + pad)
     y_min, y_max = ticks[0], ticks[-1]
     plot_left, plot_right = left, width - right
     plot_top, plot_bottom = top, height - bottom
@@ -137,16 +139,14 @@ def draw_val_curves(records: list[dict[str, Any]], output: Path) -> None:
         _draw_text_center(draw, (x, plot_bottom + 24), f"Epoch {epoch}", tick_font)
     draw.line([(plot_left, plot_top), (plot_left, plot_bottom)], fill=AXIS, width=2)
     draw.line([(plot_left, plot_bottom), (plot_right, plot_bottom)], fill=AXIS, width=2)
-    draw.text((22, (plot_top + plot_bottom) / 2), "val action L1", font=label_font, fill=AXIS, anchor="lm")
-    legend_x, legend_y = plot_right - 330, plot_top + 10
+    legend_x, legend_y = plot_right + 24, plot_top + 10
     for index, (label, points) in enumerate(series):
         color = PALETTE[index % len(PALETTE)]
         coords = [(px(epoch), py(value)) for epoch, value in points]
         if len(coords) > 1:
             draw.line(coords, fill=color, width=4, joint="curve")
-        for point_index, (x, y) in enumerate(coords):
+        for x, y in coords:
             draw.ellipse([x - 6, y - 6, x + 6, y + 6], fill=color, outline=(255, 255, 255), width=2)
-            draw.text((x + 9, y - 16), f"{points[point_index][1]:.3f}", font=small_font, fill=color)
         ly = legend_y + index * 28
         draw.line([(legend_x, ly + 9), (legend_x + 28, ly + 9)], fill=color, width=4)
         draw.text((legend_x + 38, ly), label, font=tick_font, fill=AXIS)
@@ -195,7 +195,6 @@ def draw_ablation_bars(records: list[dict[str, Any]], output: Path) -> None:
         draw.text((plot_left - 12, y), f"{tick:.3f}", font=tick_font, fill=AXIS, anchor="rm")
     draw.line([(plot_left, plot_top), (plot_left, plot_bottom)], fill=AXIS, width=2)
     draw.line([(plot_left, plot_bottom), (plot_right, plot_bottom)], fill=AXIS, width=2)
-    draw.text((22, (plot_top + plot_bottom) / 2), "action L1", font=label_font, fill=AXIS, anchor="lm")
     group_width = (plot_right - plot_left) / len(rows)
     bar_width = min(64, group_width * 0.28)
     for group_index, (label, val, blind) in enumerate(rows):

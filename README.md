@@ -101,21 +101,39 @@ machine and low-rank adapter are removed from the V2 path; legacy experiments an
 checkpoints remain intact for reproduction.
 
 The current release includes the core architecture, a plan-conditioned
-`V2Inference` adapter, an offline Qwen V2 planner, and a four-task real-data
-development subset (`click_bell`, `handover_block`, `place_a2b_left`,
-`turn_switch`; 196 clean episodes / 25,065 retained frames). The real subset has
-a built cache and draft task plans, and both a stage-1 training smoke and
-checkpoint inference have run; 44 V2 tests pass (185 with the legacy suites).
-This is not the full 35-task training or a formal benchmark: there is no
-RoboTwin simulator on this machine, so no closed-loop V2 success rate is claimed.
-The downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;
-`SiglipModel` format) and is loaded offline; the audit documents the exact API
-and EOS-pooling requirement.
+`V2Inference` adapter, an offline Qwen V2 planner, and a strict real-data
+RoboTwin mini-benchmark: 3 train tasks (`click_bell`, `handover_block`,
+`place_a2b_left`; 148 clean episodes / 21,785 frames), 1 held-out validation
+task (`turn_switch`; 48 / 3,280), and 3 blind tasks (`click_alarmclock`,
+`handover_mic`, `place_a2b_right`; 149 / 19,832). Normalization bounds are
+recomputed from the training split only; the blind tasks are evaluated offline
+and never used for model selection.
+
+Five matched-budget runs were completed (3 epochs, one per progressive-unfreezing
+stage): full V2 plus four ablations (no JEPA, no next-action, no language/plan,
+frozen SigLIP towers). The best full-V2 checkpoint (stage2) reaches **val action
+L1 0.2606 / raw MAE 0.2994 / next-action L1 0.2629 / JEPA MSE 0.1583** on
+`turn_switch`, and blind aggregate action L1 **0.1549**. The ablations are
+informative and partly negative: removing the current task-level language/plan
+condition improves validation action L1 by **17.1%** and blind aggregate by
+**8.2%**, though it is worse on `click_alarmclock`; removing JEPA improves action
+by **1.7%** despite JEPA dynamics beating an identity baseline (MSE 0.1583 vs
+0.1994); next-action helps action; progressive unfreezing is roughly neutral.
+These are offline demonstration metrics from 3 training tasks, one seed and
+3 epochs, not closed-loop success. Current plans are conditioned at step 0 only
+and the progress head is untrained; the language and JEPA designs need revision
+before scaling to the full 35-task recipe (24 epochs). 54 V2 tests pass (195 with
+the legacy suites); no RoboTwin simulator is present, so no closed-loop V2
+success rate is claimed. The downloaded 224 checkpoint is a FixRes SigLIP 2 model
+(375M parameters; `SiglipModel` format) loaded offline; the audit documents its
+API and EOS-pooling requirement.
 
 See the [V2 guide](experiments/robotwin_v2/README.md), the
-[RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the
-[SigLIP audit](experiments/robotwin_v2/SIGLIP_AUDIT.md) and the
-[first real-weight probe](experiments/robotwin_v2/results/first_probe_siglip.json).
+[training and ablation report](experiments/robotwin_v2/TRAINING_AND_ABLATIONS.md),
+the [RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the
+[SigLIP audit](experiments/robotwin_v2/SIGLIP_AUDIT.md), the
+[mini-benchmark results](experiments/robotwin_v2/results/mini_ablations/table.md)
+and the [first real-weight probe](experiments/robotwin_v2/results/first_probe_siglip.json).
 
 <details>
 <summary><b>View the detailed results poster</b></summary>
