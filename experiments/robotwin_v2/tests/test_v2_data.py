@@ -291,3 +291,34 @@ def test_resolve_config_paths_resolves_evaluation_split_paths():
     assert resolved.evaluation.val.tasks == ["turn_switch"]
     assert resolved.evaluation.val.batch_size == 4
     assert config.evaluation.val.dataset_dir == "data/val"
+
+
+def test_resume_warmup_keeps_new_stage_warmup_and_handles_mid_stage():
+    from experiments.robotwin_v2.train_v2 import resume_warmup_steps
+
+    assert resume_warmup_steps(
+        resumed=False,
+        resume_stage=None,
+        stage_name="stage1",
+        start_epoch=1,
+        stage_start_epoch=1,
+        configured=20,
+    ) == 20
+    # Stage-boundary resume (full_v2: stage1 checkpoint -> start stage2) must keep warmup.
+    assert resume_warmup_steps(
+        resumed=True,
+        resume_stage="stage1",
+        stage_name="stage2",
+        start_epoch=2,
+        stage_start_epoch=2,
+        configured=20,
+    ) == 20
+    # Mid-stage resume rebuilds optimizer/scheduler and starts without warmup.
+    assert resume_warmup_steps(
+        resumed=True,
+        resume_stage="stage2",
+        stage_name="stage2",
+        start_epoch=3,
+        stage_start_epoch=2,
+        configured=20,
+    ) == 0

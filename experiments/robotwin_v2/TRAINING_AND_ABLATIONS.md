@@ -5,6 +5,21 @@
 > 范围：RoboTwin 2.0 **clean** 真实示范上的 3 训练 / 1 验证 / 3 盲测任务
 > mini-benchmark；3 个渐进解冻 epoch（每阶段 1 epoch）的匹配预算训练与 4 组消融。
 
+> [!WARNING]
+> **V2.1 P0 更正声明（2027-01-02）**：本文件是 **V2.0 的历史记录**，以下内容已被
+> [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md) 取代：
+> - `full_v2` 旧结果是中断恢复 run（stage2/3 跳过 warmup）。已修复 resume-warmup
+>   并在 `legacy_resumed_full_v2/` 保留旧结果；后续主对照使用**未中断重跑**的
+>   clean `full_v2`：val action L1 **0.2599**、raw MAE 0.2985、next L1 0.2622、
+>   JEPA MSE 0.1556、blind frame L1 0.1541（task-equal 0.1273）。排序与结论不变。
+> - **“next-action 优于 next-persistence（0.2629 vs 0.3583）”结论撤回**：旧基线
+>   时间不对齐。时间对齐后重复 `a_{t+31}` 的 val L1 仅 **0.0600**，仍远优于模型
+>   next-action 0.2622；详见 V2.1 报告 §2。
+> - JEPA 的 world MSE 优势主要来自 **robot 子空间**；**scene 子空间反而比恒等预测
+>   差 3.5–7.1 倍**。语言反事实（正确语言不优于错误语言、清空语言反而更好）与
+>   梯度诊断见 V2.1 报告 §5–§7。
+> 本文件其余 4 个变体的数值仍然有效；与 `full_v2` 的百分比差异请以 clean full 为准。
+
 ## 0. 结论先行
 
 - 本轮**完成了**：严格 3/1/3 任务划分与训练集独立归一化、三阶段渐进解冻训练、
@@ -13,14 +28,15 @@
 - 本轮**没有完成**：35/50 任务全量训练、24-epoch 生产配方、Progress Head 监督训练、
   RoboTwin/SAPIEN 闭环评测、Benchmark A–D 正式结果。本机没有仿真器，因此
   **没有任何闭环成功率**；下面所有数字都是真实示范上的离线预测指标。
-- `full_v2` 最佳验证 checkpoint（**stage2**）在留出任务 `turn_switch` 上取得
-  **action L1 0.2606 / raw MAE 0.2994 / next-action L1 0.2629 / JEPA MSE 0.1583**；
-  3 个盲测任务聚合的 action L1 为 **0.1549**（raw MAE 0.1755）。
+- `full_v2` 最佳验证 checkpoint（**stage3**，clean 未中断重跑）在留出任务
+  `turn_switch` 上取得 **action L1 0.2599 / raw MAE 0.2985 / next-action L1 0.2622 /
+  JEPA MSE 0.1556**；3 个盲测任务聚合 action L1 为 **0.1541**（raw MAE 0.1745）。
+  旧 resumed run（最佳 stage2，0.2606 / 0.1549）保留在 `legacy_resumed_full_v2/`。
 - 4 组消融的核心发现（均为同 split / seed / 3-epoch / 三阶段预算；越低越好）：
 
 | 被消融组件 | 最佳验证 action L1 | 相对 full_v2 | 盲测聚合 action L1 | 相对 full_v2 | 解释 |
 | --- | ---: | ---: | ---: | ---: | --- |
-| `full_v2`（参考） | 0.2606 | — | 0.1549 | — | 完整 V2 |
+| `full_v2`（旧 resumed；clean 重跑为 0.2599 / 0.1541） | 0.2606 | — | 0.1549 | — | 完整 V2 |
 | 去掉任务语言/结构化 plan（`no_language`） | **0.2160** | **−17.1%** | **0.1423** | **−8.2%** | 当前语言条件未带来收益；`full_v2` 在 `turn_switch`/`handover_mic` 上明显更差，但 `click_alarmclock` 上反而更好，不是一致结论 |
 | 去掉 JEPA（`no_jepa`） | 0.2562 | −1.7% | 0.1518 | −2.0% | JEPA 动力学本身优于恒等预测，但没有转化为动作收益 |
 | 冻结 SigLIP 双塔（`frozen_backbones`） | 0.2579 | −1.0% | 0.1564 | +0.9% | 渐进解冻在 val 上略优、盲测上略差，基本中性 |
@@ -30,12 +46,14 @@
   MSE **0.1583** / cosine **0.9178**，优于恒等预测（future world = current world）
   的 MSE **0.1994** / cosine **0.8978**。但在 `no_jepa` 中 action 指标反而更好，
   且 `no_next_action` 取得最低 JEPA MSE（0.1162）。这说明“能预测未来 latent”
-  尚未转化为“能改善动作预测”。
-- **离线基线提醒**：验证集上 persistence（重复当前 ground-truth action）的
-  action L1 为 **0.0968**，优于所有模型；而各模型对 t+32 next-action 的 L1
-  （0.20–0.26）都明显优于 next-persistence（0.3583）与训练均值（0.4660）。
-  因此本轮不能把当前 chunk 的进步解读为闭环可用性；next-action/JEPA 指标更能
-  区分策略。详见 §3.4。
+  尚未转化为“能改善动作预测”。**V2.1 进一步拆分**：world MSE 优势几乎全部来自
+  robot 子空间，scene 子空间预测反而比恒等差 3.5–7.1 倍（见 V2.1 §6）。
+- **离线基线提醒（V2.1 更正）**：验证集上 persistence（重复当前 ground-truth
+  action）的 action L1 为 **0.0968**（exec16 0.0498），仍优于所有模型；旧
+  “next-action 优于 next-persistence（0.3583）”的比较时间不对齐，**结论撤回**。
+  时间对齐的 `a_{t+31}` 参考 L1 仅 **0.0600**，远优于模型 next-action 0.2622；
+  因此 next-action/JEPA 指标目前也不能证明规划能力。详见
+  [V2.1 报告](V21_P0_DIAGNOSTICS.md) §2 与 §3.4。
 - **可复现性**：5 个 run 的验证指标与独立 `eval_v2` 复评在 1e-4 内一致；
   `frozen_backbones` 的 stage1 与 `full_v2` 的 stage1 配置相同，二者指标逐项
   完全一致（action L1 0.26485、raw MAE 0.30134、next-action L1 0.27095、JEPA
@@ -217,31 +235,35 @@
 训练集归一化 bounds 与 32 步 mask，计算了三个不使用图像/模型的动作 chunk 基线
 （`offline_baselines.py` → `results/mini_ablations/offline_baselines.json`）：
 
-| Baseline / Model | Val current L1 ↓ | Val next L1 ↓ | Blind current L1 ↓ | Blind next L1 ↓ |
+| Baseline / Model（旧版 next 列时间不对齐，仅保留作历史记录） | Val current L1 ↓ | Val old next L1 ↓ | Blind current L1 ↓ | Blind old next L1 ↓ |
 | --- | ---: | ---: | ---: | ---: |
 | Train-set mean action | 0.4204 | 0.4660 | 0.4018 | 0.4018 |
 | Zero normalized action | 0.5710 | 0.5791 | 0.4925 | 0.4859 |
 | Persistence（重复当前 ground-truth action） | **0.0968** | 0.3583 | **0.0781** | 0.2027 |
-| `full_v2` best | 0.2606 | **0.2629** | 0.1549 | **0.1793** |
+| `full_v2` old resumed best | 0.2606 | 0.2629 | 0.1549 | 0.1793 |
 | `w/o language/plan` best | 0.2160 | **0.2012** | 0.1423 | **0.1621** |
 | `w/o JEPA` best | 0.2562 | **0.2603** | 0.1518 | **0.1778** |
 
 - 对当前动作 chunk，所有策略都明显优于均值/零基线，但都**差于 persistence**
   （`full_v2` 0.2606 vs 0.0968）。原因是 persistence 直接使用 ground-truth
   当前动作，而策略输入只有当前图像与 state，没有上一时刻动作/指令；动作序列
-  本身很平滑，因此这是一个很强的离线参照。后续可测试把上一动作作为输入或
-  residual action head，预计能显著改善当前 chunk 指标。
-- 对未来 t+32 chunk，`full_v2` 的 0.2629 优于均值（0.4660）与 persistence
-  （0.3583）；`w/o language/plan` 进一步到 0.2012。next-action 是比当前 chunk
-  更有区分度的离线泛化指标；JEPA 指标也属于这一类。
+  本身很平滑，因此这是一个很强的离线参照（时间对齐的 exec16 仅 0.0498）；
+  后续可测试把上一动作作为输入或 residual action head。
+- **V2.1 更正**：`next-persistence` 两列（0.3583 / 0.2027）用 `a_t` 去预测
+  t+32..t+63 chunk，而 V2 next-action 分支输入的是 **t+32 真实未来观测**，二者
+  时间线不一致，**不能据此说模型 next-action 优于 persistence**。时间对齐的
+  参考（重复 `a_{t+31}`）val L1 仅 **0.0600**、blind **0.0631**，远优于模型
+  next-action（clean full 0.2622 / 0.1794）。完整时间对齐对照见
+  [V2.1 报告](V21_P0_DIAGNOSTICS.md) §2.1 与
+  `results/mini_ablations/v21/time_aligned_baselines.json`。
 - 分任务看（盲测）：`click_alarmclock` 的 persistence 为 0.0758，`full_v2`
   0.0698（略优），`no_language` 0.0773（略差）；`place_a2b_right` 的
   persistence 0.0704，`full_v2` 0.0758、`no_language` 0.0736、`no_jepa` 0.0709；
   `handover_mic` 的 persistence 0.0841，所有模型均明显更差（0.21–0.24），说明
   handover 的跨任务泛化仍远未解决。
-- 因此消融比较不应只看当前 action L1：若各变体都接近均值/受 persistence 主导，
-  语言/JEPA 的差异可能在 next-action、JEPA 与盲测任务上更容易观察。上表也说明
-  不能把“比 train-mean 好”直接解读为闭环可用性。
+- 因此消融比较不应只看当前 action L1；但也不能把 next-action/JEPA 指标当成
+  规划能力的证据（见上条更正）。语言/JEPA 的因果作用需要 V2.1 的反事实与
+  分项诊断；上表也说明不能把“比 train-mean 好”直接解读为闭环可用性。
 
 ### 3.5 JEPA 动力学诊断
 

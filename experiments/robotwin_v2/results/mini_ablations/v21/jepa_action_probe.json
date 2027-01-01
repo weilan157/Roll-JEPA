@@ -1,0 +1,425 @@
+{
+  "variants": {
+    "full_v2": {
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt",
+      "checkpoint_epoch": 3,
+      "by_task": {
+        "turn_switch": {
+          "task": "turn_switch",
+          "batches": 410,
+          "scene_dim": 384,
+          "robot_dim": 256,
+          "conditions": {
+            "correct": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.15554209618931722,
+                "cosine": 0.9190497031315751
+              },
+              "scene": {
+                "mse": 0.015378277938131568,
+                "cosine": 0.9922878137627326
+              },
+              "robot": {
+                "mse": 0.3657878199805839,
+                "cosine": 0.8100549681197613
+              }
+            },
+            "zero": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.32019317679859083,
+                "cosine": 0.8360996138338649
+              },
+              "scene": {
+                "mse": 0.05846169592872467,
+                "cosine": 0.9910694531276139
+              },
+              "robot": {
+                "mse": 0.7127903810266508,
+                "cosine": 0.5484158543852764
+              }
+            },
+            "shuffled_batch": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.163568868798443,
+                "cosine": 0.9147101216223261
+              },
+              "scene": {
+                "mse": 0.015500293292186369,
+                "cosine": 0.9922125254065619
+              },
+              "robot": {
+                "mse": 0.38567172283084566,
+                "cosine": 0.7987908113730746
+              }
+            },
+            "reversed_time": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.3335456853185635,
+                "cosine": 0.8228739402983167
+              },
+              "scene": {
+                "mse": 0.018764273257372868,
+                "cosine": 0.9903242705612008
+              },
+              "robot": {
+                "mse": 0.8057177922850766,
+                "cosine": 0.5585321713273131
+              }
+            },
+            "repeat_first": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.3204221319986097,
+                "cosine": 0.8283451363581036
+              },
+              "scene": {
+                "mse": 0.01878884326161415,
+                "cosine": 0.9901239063009757
+              },
+              "robot": {
+                "mse": 0.7728720500920002,
+                "cosine": 0.5694878143557441
+              }
+            },
+            "policy_prediction": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.32993320730694253,
+                "cosine": 0.830280465543817
+              },
+              "scene": {
+                "mse": 0.014911197455933129,
+                "cosine": 0.9929250481820434
+              },
+              "robot": {
+                "mse": 0.8024662069446586,
+                "cosine": 0.5813464171834153
+              }
+            }
+          },
+          "note": "All dynamics calls use the same current world latent and future target; only the action condition changes. shuffled_batch is a placeholder for single-sample batches. Scene/Robot MSE are split by the world latent layout [scene(384); robot_state(256)]."
+        }
+      }
+    },
+    "no_next_action": {
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/no_next_action/best.pt",
+      "checkpoint_epoch": 2,
+      "by_task": {
+        "turn_switch": {
+          "task": "turn_switch",
+          "batches": 410,
+          "scene_dim": 384,
+          "robot_dim": 256,
+          "conditions": {
+            "correct": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.11614206144073551,
+                "cosine": 0.9394626957834313
+              },
+              "scene": {
+                "mse": 0.008930959017870417,
+                "cosine": 0.9956287290866769
+              },
+              "robot": {
+                "mse": 0.27695871165893765,
+                "cosine": 0.8547880179975011
+              }
+            },
+            "zero": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.27019812505897306,
+                "cosine": 0.8599254104454036
+              },
+              "scene": {
+                "mse": 0.039182994978228976,
+                "cosine": 0.9931277830939774
+              },
+              "robot": {
+                "mse": 0.6167208133350819,
+                "cosine": 0.6215100337605958
+              }
+            },
+            "shuffled_batch": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.12371725300989123,
+                "cosine": 0.9353889075167682
+              },
+              "scene": {
+                "mse": 0.00905297445923671,
+                "cosine": 0.9955574603187382
+              },
+              "robot": {
+                "mse": 0.2957136678411155,
+                "cosine": 0.8442324130761719
+              }
+            },
+            "reversed_time": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.2671528272362802,
+                "cosine": 0.8588965652390904
+              },
+              "scene": {
+                "mse": 0.010931648361259524,
+                "cosine": 0.9945197852858163
+              },
+              "robot": {
+                "mse": 0.6514845803687606,
+                "cosine": 0.6423338501449298
+              }
+            },
+            "repeat_first": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.2591104247124541,
+                "cosine": 0.8624218148991055
+              },
+              "scene": {
+                "mse": 0.011096321621620301,
+                "cosine": 0.9943955267583011
+              },
+              "robot": {
+                "mse": 0.631131569568683,
+                "cosine": 0.6485120220742094
+              }
+            },
+            "policy_prediction": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.2284094759715943,
+                "cosine": 0.882269277177546
+              },
+              "scene": {
+                "mse": 0.008686859318529952,
+                "cosine": 0.9959689783735559
+              },
+              "robot": {
+                "mse": 0.5579933913065753,
+                "cosine": 0.7073694078866904
+              }
+            }
+          },
+          "note": "All dynamics calls use the same current world latent and future target; only the action condition changes. shuffled_batch is a placeholder for single-sample batches. Scene/Robot MSE are split by the world latent layout [scene(384); robot_state(256)]."
+        }
+      }
+    },
+    "no_language": {
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/no_language/best.pt",
+      "checkpoint_epoch": 3,
+      "by_task": {
+        "turn_switch": {
+          "task": "turn_switch",
+          "batches": 410,
+          "scene_dim": 384,
+          "robot_dim": 256,
+          "conditions": {
+            "correct": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.1539200177542233,
+                "cosine": 0.9201574858722337
+              },
+              "scene": {
+                "mse": 0.012823454497132125,
+                "cosine": 0.9937387907176937
+              },
+              "robot": {
+                "mse": 0.36556485539233874,
+                "cosine": 0.8111213299385999
+              }
+            },
+            "zero": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.31595036961616724,
+                "cosine": 0.8385712336577954
+              },
+              "scene": {
+                "mse": 0.059325434895522826,
+                "cosine": 0.9915702141684677
+              },
+              "robot": {
+                "mse": 0.7008877637531232,
+                "cosine": 0.5576979360039082
+              }
+            },
+            "shuffled_batch": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.16146207425568185,
+                "cosine": 0.9160602020971272
+              },
+              "scene": {
+                "mse": 0.012966069845704857,
+                "cosine": 0.9936541048553559
+              },
+              "robot": {
+                "mse": 0.38420607398238477,
+                "cosine": 0.8004613727365338
+              }
+            },
+            "reversed_time": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.3233725096616005,
+                "cosine": 0.8277842008397667
+              },
+              "scene": {
+                "mse": 0.01458411415346787,
+                "cosine": 0.9924414156500353
+              },
+              "robot": {
+                "mse": 0.786555095473219,
+                "cosine": 0.5702591921894922
+              }
+            },
+            "repeat_first": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.31163332937071697,
+                "cosine": 0.8331195783519417
+              },
+              "scene": {
+                "mse": 0.014277459190594494,
+                "cosine": 0.9924974547135174
+              },
+              "robot": {
+                "mse": 0.7576671190465878,
+                "cosine": 0.5799887874804506
+              }
+            },
+            "policy_prediction": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.34850152208119495,
+                "cosine": 0.8186881118411318
+              },
+              "scene": {
+                "mse": 0.011411882852847098,
+                "cosine": 0.9948816455969023
+              },
+              "robot": {
+                "mse": 0.8541359684233545,
+                "cosine": 0.5432795906415927
+              }
+            }
+          },
+          "note": "All dynamics calls use the same current world latent and future target; only the action condition changes. shuffled_batch is a placeholder for single-sample batches. Scene/Robot MSE are split by the world latent layout [scene(384); robot_state(256)]."
+        }
+      }
+    },
+    "frozen_backbones": {
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/frozen_backbones/best.pt",
+      "checkpoint_epoch": 2,
+      "by_task": {
+        "turn_switch": {
+          "task": "turn_switch",
+          "batches": 410,
+          "scene_dim": 384,
+          "robot_dim": 256,
+          "conditions": {
+            "correct": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.15177321433059768,
+                "cosine": 0.9211167619999395
+              },
+              "scene": {
+                "mse": 0.01618078469999408,
+                "cosine": 0.9920189390215305
+              },
+              "robot": {
+                "mse": 0.35516185283131146,
+                "cosine": 0.8143296725022684
+              }
+            },
+            "zero": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.31573588047347484,
+                "cosine": 0.8372304969287794
+              },
+              "scene": {
+                "mse": 0.05502133260463971,
+                "cosine": 0.9902956585886828
+              },
+              "robot": {
+                "mse": 0.7068076939279333,
+                "cosine": 0.5529119878187092
+              }
+            },
+            "shuffled_batch": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.15954892581901214,
+                "cosine": 0.9169189409105056
+              },
+              "scene": {
+                "mse": 0.01629689393149595,
+                "cosine": 0.9919455245889108
+              },
+              "robot": {
+                "mse": 0.374426970920534,
+                "cosine": 0.8033556195035781
+              }
+            },
+            "reversed_time": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.32470043079389277,
+                "cosine": 0.8289556882660324
+              },
+              "scene": {
+                "mse": 0.018303939262020546,
+                "cosine": 0.9906974224322432
+              },
+              "robot": {
+                "mse": 0.7842951466995847,
+                "cosine": 0.5726997565580617
+              }
+            },
+            "repeat_first": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.31258697876356406,
+                "cosine": 0.8340903047232999
+              },
+              "scene": {
+                "mse": 0.01812875613761391,
+                "cosine": 0.9906677191205527
+              },
+              "robot": {
+                "mse": 0.7542743037770921,
+                "cosine": 0.5828585409038111
+              }
+            },
+            "policy_prediction": {
+              "frames": 1744,
+              "world": {
+                "mse": 0.3181298753169767,
+                "cosine": 0.8374182629749316
+              },
+              "scene": {
+                "mse": 0.016128378573280693,
+                "cosine": 0.9925311936766182
+              },
+              "robot": {
+                "mse": 0.771132106311756,
+                "cosine": 0.5997254011315216
+              }
+            }
+          },
+          "note": "All dynamics calls use the same current world latent and future target; only the action condition changes. shuffled_batch is a placeholder for single-sample batches. Scene/Robot MSE are split by the world latent layout [scene(384); robot_state(256)]."
+        }
+      }
+    }
+  },
+  "split": "val"
+}

@@ -25,9 +25,11 @@
   checkpoint 保存加载、配置构建）。
 - [x] 源任务训练脚手架：RoboTwin 数据包装器、结构化 plan 表、阶段式解冻与
   分组学习率、SigLIP 图像预处理接入、官方评测/未知任务盲测仍待接入真实数据。
-- [x] CPU 单测（**54 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
-  过滤、离线指标、语义/损失消融开关、推理与规划器）与完整 V2 smoke；全仓测试
-  （旧 LIBERO/Qwen + V2）**195 passed**。
+- [x] CPU 单测（**57 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
+  过滤、离线指标、语义/损失消融开关、推理与规划器、V2.1 诊断与 resume-warmup）
+  与完整 V2 smoke；V2 + 旧 Qwen/legacy/robotwin 测试 **202 passed**（可选
+  `benchmarks/metaworld` 需单独的 metaworld 环境；裸 `pytest` 会在收集该文件时
+  报缺包）。
 - [x] 两份基础设施审计：`ROBOTWIN_AUDIT.md`（数据/训练/评测接口、任务划分提案）
   与 `SIGLIP_AUDIT.md`（真实 224 权重加载、FixRes/NaFlex API、EOS 池化、
   参数/冻结）；真实 SigLIP 权重已下载到 `/home/weiqi/models/SigLIP2-base`。
@@ -53,20 +55,31 @@
   val/train/blind；`summarize_mini_ablations.py` + `plot_mini_ablations.py`
   生成逐 run JSON、汇总表与 PNG 图表。
 - [x] **完整三阶段训练（mini-benchmark 预算）**：`full_v2` 跑完 stage1（vision/
-  text 冻结）→ stage2（vision 末 4 层）→ stage3（全部解冻），每阶段 1 epoch；
-  按验证 action L1 选出最佳 stage2 checkpoint（**0.2606** raw MAE **0.2995**）。
+  text 冻结）→ stage2（vision 末 4 层）→ stage3（全部解冻），每阶段 1 epoch。
+  V2.1 修复 resume-warmup 后**未中断重跑**：验证 action L1 0.26485 → 0.25998 →
+  **0.25988**，按验证 action L1 选出最佳 **stage3** checkpoint（raw MAE 0.29851）。
 - [x] **4 组同预算消融**：`no_jepa`、`no_next_action`、`no_language`、
   `frozen_backbones`；与 `full_v2` 使用相同 split、seed、3-epoch/三阶段预算；
   离线 val + 3 个盲测任务结果见 `results/mini_ablations/` 与
   [训练与消融报告](TRAINING_AND_ABLATIONS.md)。
 - [x] **推理兼容性复验**：从 `/tmp` 工作目录加载 `full_v2/best.pt` + 真实验证帧，
   CPU 上输出有限 `[32,14]` chunk，`step` 后 queue 剩余 15（progress 未启用）。
+- [x] **V2.1 P0 诊断与评测修正（2027-01-02）**：时间对齐 persistence 基线、
+  task/episode 等权、exec16/prefix、分臂、夹爪事件 F1、语言反事实与注意力、
+  JEPA scene/robot 拆分与动作条件、梯度余弦、HDF5 真实 qpos 审计、RoboTwin
+  闭环环境调查。核心结论和全部数据见
+  [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md)。
 
 本轮**没有**执行 35/50 任务全量训练、24-epoch 生产配方、Progress Head 监督训练
-或 RoboTwin 闭环评测：本机仍没有 SAPIEN/RoboTwin 仿真器。mini-benchmark 只有
-3 个训练任务、148 episodes、单 seed、每阶段 1 epoch；盲测是在真实示范上的离线
-预测指标，不是闭环成功率。完整 50 任务 plan 表、progress 标签、全量 35 任务
-archives（约 155.5 GiB）、多 seed 与 Benchmark A–D 仍待后续阶段。
+或 RoboTwin 闭环 rollout。V2.1 已把 RoboTwin 2.0 环境、依赖与最小 clean 资产
+装好（`/home/weiqi/RoboTwin`、`/home/weiqi/robotwin_env`），仓库 `check_env` 与
+SAPIEN 软件渲染通过；但 WSL2 没有 NVIDIA Vulkan ICD，SAPIEN 光线追踪相机在
+`take_picture()` 报 `Vulkan Device is not visible to CUDA`，参考闭环评测仍被硬
+阻塞，详见 [SIM_SETUP_AUDIT.md](SIM_SETUP_AUDIT.md) 与 V2.1 报告 §8。因此
+**没有任何闭环成功率**。mini-benchmark 只有 3 个训练任务、148 episodes、单 seed、
+每阶段 1 epoch；盲测是在真实示范上的离线预测指标，不是闭环成功率。完整 50 任务
+plan 表、progress 标签、全量 35 任务 archives（约 155.5 GiB）、多 seed 与
+Benchmark A–D 仍待后续阶段。
 
 ## 2. 架构与用户方案的对应关系
 
@@ -373,18 +386,20 @@ stage-1 冻结 vision/text，batch=2，bf16 autocast）：
 本地生成器通过 `QwenPlanGenerator.generate()` 返回 `PlanGeneration`；解析器
 `parse_plan_output()` 支持代码块/附带说明文字的 JSON 提取。
 
-### 5.4 Mini-benchmark 训练、离线基线与消融结果
+### 5.4 Mini-benchmark 训练、离线基线与消融结果（含 V2.1 P0 修正）
 
 严格 3 训练 / 1 验证 / 3 盲测（148 / 48 / 149 episodes；21,785 / 3,280 / 19,832
 retained frames）上，5 个变体各训练 3 个 epoch（stage1 vision/text frozen →
 stage2 vision last-4 → stage3 all；每阶段 1 epoch），按验证 action L1 选
-`best.pt`。完整数据、训练成本、逐任务盲测、离线基线与 JEPA 诊断见
-[训练与消融报告](TRAINING_AND_ABLATIONS.md) 及
-`results/mini_ablations/`。
+`best.pt`。V2.1 修复 resume-warmup 后对 `full_v2` 做了**未中断重跑**（旧 resumed
+结果保留在 `results/mini_ablations/legacy_resumed_full_v2/`），下表 full 行为
+clean full；其余 4 个变体 checkpoint 未变。完整数据、时间对齐基线、语言/JEPA
+反事实、梯度与逐任务明细见
+[V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md)。
 
 | Variant | Best epoch | Val action L1 ↓ | Val raw MAE ↓ | Val next L1 ↓ | Val JEPA MSE ↓ | Blind action L1 ↓ | Blind raw MAE ↓ | Blind next L1 ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Full V2 | 2 | 0.2606 | 0.2994 | 0.2629 | 0.1583 | 0.1549 | 0.1755 | 0.1793 |
+| Full V2 (clean) | 3 | 0.2599 | 0.2985 | 0.2622 | 0.1556 | 0.1541 | 0.1745 | 0.1794 |
 | w/o JEPA | 3 | 0.2562 | 0.2941 | 0.2603 | - | 0.1518 | 0.1727 | 0.1778 |
 | w/o next-action | 2 | 0.2677 | 0.3080 | - | 0.1162 | 0.1576 | 0.1781 | - |
 | w/o language/plan | 3 | **0.2160** | **0.2490** | **0.2012** | 0.1540 | **0.1423** | **0.1560** | **0.1621** |
@@ -392,39 +407,44 @@ stage2 vision last-4 → stage3 all；每阶段 1 epoch），按验证 action L1
 
 ![Validation curves](results/mini_ablations/val_curves.png)
 
-关键结论（均为离线示范预测指标，**不是闭环成功率**）：
+关键结论（均为离线示范预测指标，**不是闭环成功率**；V2.1 修正后）：
 
-- **`full_v2`**：验证曲线 0.2648 → 0.2606 → 0.2607，最佳为 stage2；
-  独立复评 val action L1 **0.2606** / raw MAE 0.2994 / next L1 0.2629 /
-  JEPA MSE 0.1583。盲测聚合 action L1 0.1549；分任务为
-  `click_alarmclock` 0.0698、`place_a2b_right` 0.0758、`handover_mic` 0.2401。
-- **语言/结构化 plan 条件没有通过本轮消融检验**：`no_language` 验证
-  action L1 0.2160（相对 full −17.1%），盲测聚合 0.1423（−8.2%），
-  next-action L1 也明显更好。但分任务并不一致：`handover_mic` 从 0.2401
-  降到 0.2127、`place_a2b_right` 0.0758→0.0736，而 `click_alarmclock` 反而
-  0.0698→0.0773（更差）。这主要说明当前“3 个训练任务 + 冻结文本 + step-0
-  task-level phrase”的条件方式不稳，而不是语言在 V2 中普遍无用；盲测多步
-  计划也只按 step 0 条件。
-- **JEPA 学到了非平凡动力学，但没有转化为动作收益**：`full_v2` 在 1,744 个
-  有效验证 future 帧上 MSE 0.1583 / cos 0.9178，优于恒等预测的 0.1994 /
-  0.8978；但 `no_jepa` 的 val/盲测 action 均略好（val −1.7%、blind −2.0%）。
-  `no_next_action` 取得最低 JEPA MSE 0.1162 / cos 0.9394，但动作变差。当前
-  单 horizon、无 EMA target 的 JEPA 目标与动作目标存在落差，需继续改进。
-- **next-action 辅助对动作有帮助**：去掉后 val action L1 +2.7%、blind +1.8%；
-  但其 JEPA 指标更好，说明两者共享 future encoder 时存在 trade-off。
-- **渐进解冻收益不明确**：`frozen_backbones` 与 `full_v2` stage1 指标逐项完全
-  一致（受控复现检查）；frozen 在 val 上略好（0.2579 vs 0.2606）、blind 上
-  略差（0.1564 vs 0.1549），基本中性。在 148 episodes / 每阶段 1 epoch 的
-  预算下，解冻 28M–392M 参数未显示预期收益。
-- **离线基线警示**：persistence（重复 ground-truth 当前动作）在 val 上 action
-  L1 0.0968、盲测 0.0781，优于所有模型；但各模型对 t+32 next-action 的 L1
-  明显优于 next-persistence（val 0.3583 / blind 0.2027）。因此不能仅凭当前
-  chunk 的 L1 判断策略可用性；当前输入不含上一动作/指令，后续可测试
-  previous-action/residual 输入。
-- `no_language` 与 `no_jepa` 的优势在单 seed、3 epochs、单验证任务下仍需多
-  seed/完整 5 任务验证集复核；`full_v2` 首次 stage2 有一次瞬态 CUDA 失败并从
-  stage1 checkpoint 恢复，严格对比可优先看未中断的 stage1（该阶段
-  `no_language` 0.2271、`no_jepa` 0.2630 均已优于 full 0.2648）。
+- **`full_v2`（clean）**：验证曲线 0.26485 → 0.25998 → **0.25988**，最佳 stage3；
+  独立复评 val action L1 0.2599 / raw MAE 0.2985 / next L1 0.2622 / JEPA MSE
+  0.1556。盲测帧加权 action L1 0.1541（task-equal 0.1273 / episode-equal 0.1270）；
+  分任务 `click_alarmclock` 0.0670、`place_a2b_right` 0.0747、`handover_mic`
+  0.2402。exec16（实际执行 16 步）val 0.2234 / blind 0.1317。
+- **离线 persistence 参照远强于所有模型**：重复当前专家动作 L1 为 val 0.09685
+  （exec16 0.04975）、blind 0.07814（exec16 0.04489）；重复上一动作 0.10439 /
+  0.08305。即使只看 exec16，所有模型仍差 2.5–3.5 倍。旧“next-action 优于
+  next-persistence”结论因时间不对齐已撤回；时间对齐 `a_{t+31}` 参考仅
+  0.0600（val）/ 0.0631（blind），远优于模型 next-action 0.2622 / 0.1794。
+- **当前语言/结构化 plan 条件没有通过消融与反事实检验**：`no_language` 验证
+  action L1 0.2160（−16.9%），盲测帧加权 0.1423（−7.7%），但 task-equal 仅
+  0.1212（−4.8%），改善几乎全部来自 `handover_mic`；`click_alarmclock` 上反而
+  变差，前两任务均值 full 0.07083 优于 no_language 0.07543。反事实探针中，
+  correct 语言 L1 0.2599，**空语言 0.1769**，错物体 0.2597、错技能 0.2587；
+  语义 token 改变但融合注意力与 correct 的余弦 >0.9989、scene token/attention
+  逐位不变。即正确语言没有优于错误语言，注意力几乎不随语言变化。仅单验证
+  任务/单 seed，不能外推为“语言普遍无用”（`click_alarmclock` 上语言有正作用）。
+- **夹爪时序基本没有学会**：连续 gripper MAE 虽低（blind 0.1248），但事件 F1
+  在 val 上约 0（clean full TP=0/FP=785/FN=384），blind 仅 0.077–0.127
+  （clean full 0.1265）；手臂右侧误差在 blind 上大于左侧（0.2151 vs 0.1390）。
+- **JEPA 的 world MSE 优势主要来自 robot 自身状态**：clean full world MSE
+  0.1556 优于恒等 0.1983，但拆分后 robot 0.4911→0.3658，scene 反而
+  0.0030→0.0154（比恒等差 5.1 倍）；`no_jepa` 的 val/blind 动作略好（val
+  −1.4%、blind frame −1.5%、task-equal −2.0%），`no_next_action` 的 JEPA 更低
+  （0.1162）但 action 更差。动作扰动显示 dynamics 确实条件于动作（正确专家
+  动作最好），但策略预测动作使误差大幅上升（world 0.1555→0.3299），尚不能
+  用于在线规划。梯度余弦 overall action-vs-JEPA 为 +0.046（18.75% batch 为
+  负），无强直接冲突；伤害更可能来自目标/表示不匹配。
+- **next-action 辅助与渐进解冻**：去掉 next-action 后 val action +3.0%、blind
+  +2.3%，但其 JEPA 指标更好，说明共享 future encoder 存在 trade-off；frozen
+  与 clean full 相比 val −0.75%、blind +1.5%，基本中性。148 episodes / 单 seed /
+  每阶段 1 epoch 下，解冻 28M–392M 参数未显示预期收益。
+- **next-action/JEPA 不再是规划或闭环可用性的证据**：二者都不再支持“提前规划”
+  或“世界模型已学会环境 dynamics”；需先修动作表示/历史、语言接地与 JEPA 目标
+  （见 V2.1 报告 §9）。
 
 ### 5.5 尚未完成（下一阶段）
 
@@ -443,20 +463,34 @@ stage2 vision last-4 → stage3 all；每阶段 1 epoch），按验证 action L1
 3. **Progress 标签与训练**：需要专家轨迹的阶段边界、失败轨迹和人工抽查；
    目前只提供头、管理器与标签生成工具，尚未在 RoboTwin 上生成标签；
    `progress_enabled=False`，progress 头未训练。
-4. **RoboTwin 闭环与 Benchmark A/B/C/D**：`V2Inference` 已实现并做过 checkpoint
-   推理 smoke，但还没有把 `eval_robotwin_roll_jepa.py` 的评测循环接到 V2
-   （需要仿真器/任务指令/plan 注册表）；本机无 SAPIEN/RoboTwin，因此没有
-   任何闭环成功率、语言改写/反事实或 few-shot 结果。
+4. **RoboTwin 闭环与 Benchmark A/B/C/D**：V2.1 已搭建 RoboTwin 2.0 冻结环境
+   （commit `5fafb0e`、Python 3.10、SAPIEN 3.0.0b1、cuRobo/pytorch3d、clean
+   资产），`check_env` 与软件渲染通过，`V2Inference` 在仿真环境内 CPU 实测可
+   加载并输出 action chunk。但 WSL2 无 NVIDIA Vulkan ICD，参考 RT 路径
+   `env.get_obs()` 报 `Vulkan Device is not visible to CUDA`；未运行闭环
+   rollout，也没有任何成功率/语言改写/反事实/few-shot 结果。需在原生 Linux+
+   NVIDIA Vulkan 主机复现（或先用 raster 回退仅验证协议），再给
+   `eval_robotwin_roll_jepa.py` 接 V2 backend；详见
+   [SIM_SETUP_AUDIT.md](SIM_SETUP_AUDIT.md)。
 5. **SigLIP 完整基准与训练预算**：已完成权重/API/冻结审计、首批单步/短测与
-   mini-benchmark 的三阶段真实训练（stage3 一个 epoch 953 s）；但
+   mini-benchmark 的三阶段真实训练（clean full stage3 epoch 782 s、阶段 827 s）；
+   但
    `SIGLIP_AUDIT.md` §9 的完整 `bench.py`（fp32/bf16、CPU、末 4 层训练）尚未
    全跑；24-epoch 级别的长时稳定性、显存/checkpoint 预算仍未知。
 6. **灵巧手**：本版只做 RoboTwin 双臂夹爪；未来按 §3.3 的共享主干 + 机器人专属
    输入/输出适配扩展，不提前构建未验证的多指控制。
-7. **多时域 JEPA、EMA target encoder、在线 MPC**：模块支持多 horizon，但本轮
-   `no_jepa` 消融反而略优于 `full_v2`（见 §5.4 / 报告），说明当前单 horizon、
-   无 EMA target 的 JEPA 配方没有转化为动作收益；需优先做 EMA/multi-horizon/
-   λ/表征探针消融，再考虑在线 MPC。
+7. **动作表示与历史输入（P1）**：现有 HDF5 没有真实测量 qpos，只有 endpose 与
+   专家 target actions；因此先做 A1（把上一时刻已执行命令作为历史输入，训练
+   用专家上一动作 teacher forcing，部署用策略上一动作），并明确它不是真实
+   qpos。28 维真实关节状态与相对 qpos 动作需等仿真器采集到 qpos 后再做；不能
+   把 `joint_action` 当作当前状态。当前输入不含上一动作，是 persistence 大幅
+   领先的根因之一。
+8. **语言（P2）与 JEPA（P3）重设计、在线 MPC 暂缓**：语言需 episode 级计划、
+   阶段可审计标签、更强视觉接地监督，并修复 next-action 的跨阶段条件；JEPA
+   需先做 scene/robot 分项 loss、EMA target、λ 与 multi-horizon sweep 及表征
+   探针。当前单 horizon、无 EMA target 的配方没有转化为动作收益，梯度诊断也未
+   发现强直接冲突；在 scene 预测仍差于恒等时不应继续把 world MSE 当作世界模型
+   证据，在线 MPC 与 35 任务训练继续暂缓。
 
 ## 6. 快速验证
 
@@ -464,6 +498,9 @@ stage2 vision last-4 → stage3 all；每阶段 1 epoch），按验证 action L1
 cd /home/weiqi/Roll-JEPA
 # CPU 单测（随机 tiny SigLIP，不加载 375M 权重）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests -q
+# V2 + 旧 Qwen/legacy/robotwin 测试（当前 202 passed；裸 pytest 会因可选
+# benchmarks/metaworld 缺少 metaworld 包在收集阶段中断）
+.venv/bin/python -m pytest experiments/robotwin_v2/tests experiments/qwen35_fusion benchmarks/robotwin -q
 # 端到端前向/反传/checkpoint smoke（tiny SigLIP；CPU 或 GPU）
 .venv/bin/python -m experiments.robotwin_v2.smoke_v2 --steps 3 --batch-size 2
 # 真实 SigLIP 权重 + V2 policy 探针（需要本地权重；不同时跑其他 GPU 任务）
@@ -499,15 +536,24 @@ bash scripts/prepare_robotwin_v2_mini_data.sh
 bash scripts/run_robotwin_v2_mini_ablations.sh
 # 重新加载每个 best.pt 做 val + blind 独立复评；生成 suite/table/基线/JEPA 诊断/图
 bash scripts/collect_robotwin_v2_mini_results.sh
+# V2.1：约 30 min 的未中断 full_v2 重跑（已修复 stage-boundary resume warmup）
+.venv/bin/python -m experiments.robotwin_v2.train_v2 \
+  --config experiments/robotwin_v2/configs/ablations/full_v2.yaml \
+  --run_name full_v2 --save_dir checkpoints/robotwin_v2/mini_ablations
+# V2.1：全部 P0 诊断（时间对齐基线、detailed、语言反事实、JEPA 动作/拆分、梯度）
+bash scripts/run_v21_p0_diagnostics.sh
 
 # 单独离线评估一个 checkpoint
 .venv/bin/python -m experiments.robotwin_v2.eval_v2 \
   --checkpoint checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt --split val
 ```
 
-本轮结果与解释见 [TRAINING_AND_ABLATIONS.md](TRAINING_AND_ABLATIONS.md)，
-原始指标/图表在 `results/mini_ablations/`。核心负结果：当前 task-level
-step-0 语言条件与 JEPA 目标没有带来动作收益、渐进解冻也未被验证；详见 §5.4。
+本轮结果与解释见 [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md) 与
+[TRAINING_AND_ABLATIONS.md](TRAINING_AND_ABLATIONS.md)（后者为 V2.0 历史记录，
+顶部有更正声明），原始指标/图表在 `results/mini_ablations/` 与
+`results/mini_ablations/v21/`。核心负结果：当前 task-level step-0 语言条件
+未被验证有效、JEPA 的 world 优势主要来自 robot 状态、渐进解冻未被验证，且
+所有模型仍远落后于时间对齐 persistence；详见 §5.4 与 V2.1 报告。
 
 完整 50 任务训练（后续，需要先准备 35 任务 cache、完整 plan 表与数据预算）：
 
@@ -517,7 +563,6 @@ step-0 语言条件与 JEPA 目标没有带来动作收益、渐进解冻也未�
   --run_name robotwin_v2 --batch_size 4 --max_batches 2 --stop_epoch 1   # smoke 示例
 ```
 
-闭环评测（下一阶段）：把现有 `eval_robotwin_roll_jepa.py` 的评测循环接到
-`V2Inference`（plan 注册表替代 task ID、SigLIP 预处理、Progress Head 阶段切换与
-action chunk 清理）；当前本机没有 RoboTwin 仿真器，因此没有运行，也不声称任何
-闭环结果。
+闭环评测（下一阶段）：环境审计与接入清单见 [SIM_SETUP_AUDIT.md](SIM_SETUP_AUDIT.md)。
+参考 RT 评测在 WSL 上被 `Vulkan Device is not visible to CUDA` 阻塞，目前没有
+运行任何闭环 rollout，也不声称任何闭环结果；协议验证与接入步骤见 V2.1 报告 §8。

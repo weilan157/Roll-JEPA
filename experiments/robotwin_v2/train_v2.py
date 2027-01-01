@@ -104,6 +104,31 @@ def stage_schedule(config: Any) -> list[dict[str, Any]]:
     return schedule
 
 
+def resume_warmup_steps(
+    *,
+    resumed: bool,
+    resume_stage: str | None,
+    stage_name: str,
+    start_epoch: int,
+    stage_start_epoch: int,
+    configured: int,
+) -> int:
+    """Warmup steps for a possibly resumed stage.
+
+    A stage-boundary resume starts a fresh stage and must keep the configured
+    warmup (skipping it was a confound in the first full_v2 run).  Only a
+    mid-stage resume, where optimizer/scheduler state is rebuilt, uses warmup=0.
+    Mid-stage resume still restarts the remaining cosine schedule; matched
+    conclusions should use uninterrupted runs.
+    """
+    resumes_mid_stage = bool(
+        resumed
+        and resume_stage == stage_name
+        and start_epoch > stage_start_epoch
+    )
+    return 0 if resumes_mid_stage else int(configured)
+
+
 def apply_stage(policy, stage_config: Any) -> None:
     """Apply vision/text trainability for a progressive-unfreezing stage."""
     vision = str(stage_config.vision)
@@ -363,12 +388,17 @@ def main() -> None:
     policy = build_v2_policy(config, device=device)
     start_epoch = 1
     resumed_global_step = 0
+    resume_stage: str | None = None
     if args.resume:
         payload = torch.load(args.resume, map_location="cpu", weights_only=False)
         policy.load_state_dict(payload["model_state_dict"])
         start_epoch = int(payload.get("epoch") or 0) + 1
         resumed_global_step = int(payload.get("global_step") or 0)
-        print("Resume: model weights loaded; optimizer/scheduler are rebuilt for the stage.")
+        resume_stage = str((payload.get("metadata") or {}).get("stage") or "") or None
+        print(
+            "Resume: model weights loaded; optimizer/scheduler are rebuilt for the stage. "
+            "A stage-boundary resume keeps the configured warmup for the new stage."
+        )
     policy.train()
     schedule = stage_schedule(config)
     schedule = [stage for stage in schedule if stage["end_epoch"] >= start_epoch]
@@ -405,15 +435,24 @@ def main() -> None:
         first_epoch = max(stage["start_epoch"], start_epoch)
         last_epoch = min(stage["end_epoch"], stop_epoch)
         effective_epochs = max(0, last_epoch - first_epoch + 1)
+        warmup_steps = resume_warmup_steps(
+            resumed=bool(args.resume),
+            resume_stage=resume_stage,
+            stage_name=stage["name"],
+            start_epoch=start_epoch,
+            stage_start_epoch=stage["start_epoch"],
+            configured=int(config.training.get("warmup_steps", 0)),
+        )
         total_steps = max(1, (effective_epochs * len(loader)) // grad_accum)
         scheduler = build_scheduler(
             optimizer,
             total_steps=total_steps,
-            warmup_steps=0 if args.resume else int(config.training.get("warmup_steps", 0)),
+            warmup_steps=warmup_steps,
             lr_min_ratio=float(config.training.get("lr_min_ratio", 0.05)),
         )
         print(
             f"[stage {stage['name']}] epochs {stage['start_epoch']}-{stage['end_epoch']} "
+            f"warmup={warmup_steps} "
             + " ".join(f"{group['group_name']}={group['lr']:.2e}" for group in optimizer.param_groups),
             flush=True,
         )
@@ -610,6 +649,7 @@ __all__ = [
     "parameter_groups",
     "prepare_batch",
     "resolve_config_paths",
+    "resume_warmup_steps",
     "stage_schedule",
     "sync_frozen_eval",
 ]

@@ -1,0 +1,20 @@
+{
+  "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/frozen_backbones/best.pt",
+  "split": "val",
+  "max_batches": 0,
+  "device": "cuda",
+  "batches_with_valid_future": 470,
+  "frames_evaluated": 1744,
+  "identity_future_equals_current_mse": 0.19584239569467005,
+  "identity_future_equals_current_cosine": 0.899596588839905,
+  "learned_jepa_mse": 0.15185660926770383,
+  "learned_jepa_cosine": 0.9210775624448007,
+  "mean_prediction_delta_rmse": 0.4535418433394838,
+  "scene_dim": 384,
+  "robot_dim": 256,
+  "identity_scene_mse": 0.004634805284269633,
+  "identity_robot_mse": 0.4826537731761506,
+  "learned_scene_mse": 0.01617939148654674,
+  "learned_robot_mse": 0.3553724292336767,
+  "note": "future_world is the target encoded by the same student encoder; identity predicts future_world=current world. Larger delta RMSE means the dynamics head moves away from the current world."
+}

@@ -52,6 +52,7 @@ def main() -> None:
         persistent_workers=args.num_workers > 0,
     )
     use_bf16 = device.type == "cuda" and torch.cuda.is_bf16_supported()
+    scene_dim = int(policy.fusion.model_dim)
     rows: list[dict[str, float]] = []
     with torch.inference_mode():
         for batch_index, batch in enumerate(loader):
@@ -74,6 +75,10 @@ def main() -> None:
             learned_mse = (prediction - target).pow(2).mean(dim=-1)[mask]
             identity_cos = F.cosine_similarity(current, target, dim=-1)[mask]
             learned_cos = F.cosine_similarity(prediction, target, dim=-1)[mask]
+            id_scene = (current[..., :scene_dim] - target[..., :scene_dim]).pow(2).mean(dim=-1)[mask]
+            id_robot = (current[..., scene_dim:] - target[..., scene_dim:]).pow(2).mean(dim=-1)[mask]
+            lr_scene = (prediction[..., :scene_dim] - target[..., :scene_dim]).pow(2).mean(dim=-1)[mask]
+            lr_robot = (prediction[..., scene_dim:] - target[..., scene_dim:]).pow(2).mean(dim=-1)[mask]
             rows.append(
                 {
                     "frames": int(mask.sum().item()),
@@ -81,6 +86,10 @@ def main() -> None:
                     "identity_cosine": float(identity_cos.mean().item()),
                     "learned_mse": float(learned_mse.mean().item()),
                     "learned_cosine": float(learned_cos.mean().item()),
+                    "identity_scene_mse": float(id_scene.mean().item()),
+                    "identity_robot_mse": float(id_robot.mean().item()),
+                    "learned_scene_mse": float(lr_scene.mean().item()),
+                    "learned_robot_mse": float(lr_robot.mean().item()),
                     "prediction_delta_rmse": float(
                         (prediction - current).pow(2).mean().sqrt().item()
                     ),
@@ -109,6 +118,16 @@ def main() -> None:
         / frames,
         "mean_prediction_delta_rmse": sum(row["prediction_delta_rmse"] for row in rows)
         / len(rows),
+        "scene_dim": scene_dim,
+        "robot_dim": int(output["world"].shape[-1]) - scene_dim,
+        "identity_scene_mse": sum(row["identity_scene_mse"] * row["frames"] for row in rows)
+        / frames,
+        "identity_robot_mse": sum(row["identity_robot_mse"] * row["frames"] for row in rows)
+        / frames,
+        "learned_scene_mse": sum(row["learned_scene_mse"] * row["frames"] for row in rows)
+        / frames,
+        "learned_robot_mse": sum(row["learned_robot_mse"] * row["frames"] for row in rows)
+        / frames,
         "note": (
             "future_world is the target encoded by the same student encoder; identity "
             "predicts future_world=current world. Larger delta RMSE means the dynamics "

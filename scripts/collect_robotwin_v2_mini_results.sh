@@ -20,9 +20,14 @@ for variant in full_v2 no_jepa no_next_action no_language frozen_backbones; do
   fi
 done
 
-.venv/bin/python -m experiments.robotwin_v2.summarize_mini_ablations \
-  --variants full_v2 no_jepa no_next_action no_language frozen_backbones \
+SUMMARIZE_ARGS=(
+  --variants full_v2 no_jepa no_next_action no_language frozen_backbones
   --save_dir "$SAVE_DIR" --output_dir "$RESULT_DIR" --splits val blind
+)
+if [ "${REUSE_EVAL:-0}" = "1" ]; then
+  SUMMARIZE_ARGS+=(--reuse_existing)
+fi
+.venv/bin/python -m experiments.robotwin_v2.summarize_mini_ablations "${SUMMARIZE_ARGS[@]}"
 .venv/bin/python -m experiments.robotwin_v2.offline_baselines \
   --config experiments/robotwin_v2/configs/robotwin_v2_mini.yaml \
   --splits val blind --output "$RESULT_DIR/offline_baselines.json"

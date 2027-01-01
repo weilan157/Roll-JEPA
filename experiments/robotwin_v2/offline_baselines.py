@@ -192,6 +192,11 @@ def main() -> None:
             "Trivial action-chunk baselines on cached targets using training-split "
             "normalization bounds; not a policy and not closed-loop success."
         ),
+        "time_alignment_warning": (
+            "next_action_chunk in this legacy file repeats a_t and is NOT time-aligned "
+            "with V2's next-action head, which receives the future observation at t+32. "
+            "Use v21/time_aligned_baselines.json for time-aligned persistence references."
+        ),
         "metric": "same masked 32-step chunk metrics as metrics.evaluate_policy",
         "normalization": "training-split action min/max",
         "train_mean_action_raw": [float(value) for value in train_mean_raw],

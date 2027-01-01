@@ -1,0 +1,119 @@
+{
+  "variant": "full_v2",
+  "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt",
+  "checkpoint_epoch": 3,
+  "stage": "stage3",
+  "split": "val",
+  "task": "turn_switch",
+  "batches": 24,
+  "shared_parameters": {
+    "semantic": 315648,
+    "fusion": 8583168,
+    "state": 17952,
+    "vision": 92884224
+  },
+  "losses_compared": "unweighted action L1, next-action L1 and JEPA MSE terms from forward()",
+  "overall": {
+    "action_vs_jepa": {
+      "n": 16,
+      "mean": 0.04640927747823298,
+      "median": 0.043751273304224014,
+      "negative_fraction": 0.1875
+    },
+    "action_vs_next_action": {
+      "n": 16,
+      "mean": 0.14449259173125029,
+      "median": 0.10293318331241608,
+      "negative_fraction": 0.0
+    },
+    "jepa_vs_next_action": {
+      "n": 16,
+      "mean": 0.03844244341598824,
+      "median": 0.0450294204056263,
+      "negative_fraction": 0.125
+    }
+  },
+  "by_module": {
+    "semantic": {
+      "action_vs_jepa": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "negative_fraction": null
+      },
+      "action_vs_next_action": {
+        "n": 16,
+        "mean": 0.30493132025003433,
+        "median": 0.36113154888153076,
+        "negative_fraction": 0.0
+      },
+      "jepa_vs_next_action": {
+        "n": 0,
+        "mean": null,
+        "median": null,
+        "negative_fraction": null
+      }
+    },
+    "fusion": {
+      "action_vs_jepa": {
+        "n": 16,
+        "mean": 0.049277783735306,
+        "median": 0.022602703422307968,
+        "negative_fraction": 0.3125
+      },
+      "action_vs_next_action": {
+        "n": 16,
+        "mean": 0.22418486792594194,
+        "median": 0.24717716872692108,
+        "negative_fraction": 0.0
+      },
+      "jepa_vs_next_action": {
+        "n": 16,
+        "mean": -0.003312924673082307,
+        "median": -0.006504473742097616,
+        "negative_fraction": 0.625
+      }
+    },
+    "state": {
+      "action_vs_jepa": {
+        "n": 16,
+        "mean": -0.014936581254005432,
+        "median": 0.02065948210656643,
+        "negative_fraction": 0.5
+      },
+      "action_vs_next_action": {
+        "n": 16,
+        "mean": -0.07938898110296577,
+        "median": 0.03377479314804077,
+        "negative_fraction": 0.4375
+      },
+      "jepa_vs_next_action": {
+        "n": 16,
+        "mean": -0.01945360410172725,
+        "median": -0.014760484918951988,
+        "negative_fraction": 0.875
+      }
+    },
+    "vision": {
+      "action_vs_jepa": {
+        "n": 16,
+        "mean": 0.07653144910000265,
+        "median": 0.07689005881547928,
+        "negative_fraction": 0.1875
+      },
+      "action_vs_next_action": {
+        "n": 16,
+        "mean": 0.14885027636773884,
+        "median": 0.11724163591861725,
+        "negative_fraction": 0.0
+      },
+      "jepa_vs_next_action": {
+        "n": 16,
+        "mean": 0.06379648268921301,
+        "median": 0.0733194649219513,
+        "negative_fraction": 0.0625
+      }
+    }
+  },
+  "note": "Cosine computed per batch on shared trainable parameters. Negative values are consistent with gradient conflict; use as a diagnostic, not proof."
+}

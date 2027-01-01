@@ -1,0 +1,574 @@
+{
+  "variants": {
+    "full_v2": {
+      "variant": "full_v2",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt",
+      "split": "val",
+      "task": "turn_switch",
+      "conditions": {
+        "correct": "validation plan (press switch; arm both)",
+        "empty": "'source/target/goal: none' phrases, zero field IDs",
+        "shuffled_object": "training click_bell plan (press bell)",
+        "counterfactual_skill": "synthetic pick-switch plan (same object, different skill)"
+      },
+      "batches": 410,
+      "frames": 3280,
+      "action_metrics": {
+        "correct": {
+          "action_normalized_weighted_l1": 0.25987387870143097,
+          "action_raw_mae": 0.2985060796806435,
+          "gripper_accuracy": 0.9135203075709779,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "empty": {
+          "action_normalized_weighted_l1": 0.17685550132357492,
+          "action_raw_mae": 0.20379529651648937,
+          "gripper_accuracy": 0.8387470425867508,
+          "diff_vs_correct_normalized_l1": 0.2101390837169275,
+          "diff_vs_correct_raw_mae": 0.24063361232992012
+        },
+        "shuffled_object": {
+          "action_normalized_weighted_l1": 0.25970676065218157,
+          "action_raw_mae": 0.2977526272777611,
+          "gripper_accuracy": 0.9147525630914827,
+          "diff_vs_correct_normalized_l1": 0.005314933142920092,
+          "diff_vs_correct_raw_mae": 0.006574388601829362
+        },
+        "counterfactual_skill": {
+          "action_normalized_weighted_l1": 0.2587392296369483,
+          "action_raw_mae": 0.3007727671966944,
+          "gripper_accuracy": 0.9032802641955836,
+          "diff_vs_correct_normalized_l1": 0.03322046984713979,
+          "diff_vs_correct_raw_mae": 0.03803757935889995
+        }
+      },
+      "probe_frames": 32,
+      "probe": {
+        "empty": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 1.4510350227355957,
+            "target": 0.025293506681919098,
+            "task": 17.039024353027344,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00015147622252698056,
+            "target_l1": 0.00014122744687483646,
+            "task_l1": 0.0028310600318945944,
+            "source_cosine": 0.9996195882558823,
+            "target_cosine": 0.9995481967926025,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.007364513934589922,
+            "target": 0.005297682713717222,
+            "task": 0.01432221382856369
+          }
+        },
+        "shuffled_object": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 3.037266969680786,
+            "target": 0.0,
+            "task": 0.20787125825881958,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00012200984383525793,
+            "target_l1": 3.0630048513557995e-05,
+            "task_l1": 2.8415418455551844e-05,
+            "source_cosine": 0.9996864050626755,
+            "target_cosine": 0.9999730587005615,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.007476202328689396,
+            "target": 0.005448626121506095,
+            "task": 0.005986325908452272
+          }
+        },
+        "counterfactual_skill": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 11.751490592956543,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00016375073755625635,
+            "target_l1": 0.0001443021319573745,
+            "task_l1": 0.0008876007050275803,
+            "source_cosine": 0.9994681477546692,
+            "target_cosine": 0.9996053576469421,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.007793104974552989,
+            "target": 0.005674317246302962,
+            "task": 0.008455150527879596
+          }
+        }
+      },
+      "sample_attention_dir": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/results/mini_ablations/v21/attention_maps/full_v2"
+    },
+    "no_jepa": {
+      "variant": "no_jepa",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/no_jepa/best.pt",
+      "split": "val",
+      "task": "turn_switch",
+      "conditions": {
+        "correct": "validation plan (press switch; arm both)",
+        "empty": "'source/target/goal: none' phrases, zero field IDs",
+        "shuffled_object": "training click_bell plan (press bell)",
+        "counterfactual_skill": "synthetic pick-switch plan (same object, different skill)"
+      },
+      "batches": 410,
+      "frames": 3280,
+      "action_metrics": {
+        "correct": {
+          "action_normalized_weighted_l1": 0.25619533109228787,
+          "action_raw_mae": 0.2941099844466678,
+          "gripper_accuracy": 0.9149497239747634,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "empty": {
+          "action_normalized_weighted_l1": 0.1868090662832667,
+          "action_raw_mae": 0.21452668270598987,
+          "gripper_accuracy": 0.849338278785489,
+          "diff_vs_correct_normalized_l1": 0.21064313181289812,
+          "diff_vs_correct_raw_mae": 0.23777132157325315
+        },
+        "shuffled_object": {
+          "action_normalized_weighted_l1": 0.2563906416296959,
+          "action_raw_mae": 0.29400549667839965,
+          "gripper_accuracy": 0.9164592369873817,
+          "diff_vs_correct_normalized_l1": 0.003565305072200916,
+          "diff_vs_correct_raw_mae": 0.004147163250640122
+        },
+        "counterfactual_skill": {
+          "action_normalized_weighted_l1": 0.2549761737628681,
+          "action_raw_mae": 0.2961634489035703,
+          "gripper_accuracy": 0.9059542586750788,
+          "diff_vs_correct_normalized_l1": 0.031582115922214056,
+          "diff_vs_correct_raw_mae": 0.03446508192261257
+        }
+      },
+      "probe_frames": 32,
+      "probe": {
+        "empty": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 1.3668830394744873,
+            "target": 0.025884568691253662,
+            "task": 16.98111915588379,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.000162983218615409,
+            "target_l1": 0.00011057824485760648,
+            "task_l1": 0.003645193122792989,
+            "source_cosine": 0.9995158612728119,
+            "target_cosine": 0.9997746348381042,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.010726849781349301,
+            "target": 0.008694556076079607,
+            "task": 0.01424135803245008
+          }
+        },
+        "shuffled_object": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 3.0228335857391357,
+            "target": 0.0,
+            "task": 0.1920609325170517,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 9.90132521110354e-05,
+            "target_l1": 2.4260274585685693e-05,
+            "task_l1": 3.068997921218397e-05,
+            "source_cosine": 0.9997938573360443,
+            "target_cosine": 0.9999803751707077,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.009658371331170201,
+            "target": 0.008362815948203206,
+            "task": 0.005513928132131696
+          }
+        },
+        "counterfactual_skill": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 11.889739990234375,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.0001208343619509833,
+            "target_l1": 7.875137089286e-05,
+            "task_l1": 0.0008994322561193258,
+            "source_cosine": 0.9997118264436722,
+            "target_cosine": 0.9998617768287659,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.010516309645026922,
+            "target": 0.008324375376105309,
+            "task": 0.005120426183566451
+          }
+        }
+      },
+      "sample_attention_dir": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/results/mini_ablations/v21/attention_maps/no_jepa"
+    },
+    "no_next_action": {
+      "variant": "no_next_action",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/no_next_action/best.pt",
+      "split": "val",
+      "task": "turn_switch",
+      "conditions": {
+        "correct": "validation plan (press switch; arm both)",
+        "empty": "'source/target/goal: none' phrases, zero field IDs",
+        "shuffled_object": "training click_bell plan (press bell)",
+        "counterfactual_skill": "synthetic pick-switch plan (same object, different skill)"
+      },
+      "batches": 410,
+      "frames": 3280,
+      "action_metrics": {
+        "correct": {
+          "action_normalized_weighted_l1": 0.26770226166742606,
+          "action_raw_mae": 0.308028087322107,
+          "gripper_accuracy": 0.8709766857255521,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "empty": {
+          "action_normalized_weighted_l1": 0.18510348085404896,
+          "action_raw_mae": 0.21210050915626857,
+          "gripper_accuracy": 0.8429243888012619,
+          "diff_vs_correct_normalized_l1": 0.21121294571132196,
+          "diff_vs_correct_raw_mae": 0.23905154651030058
+        },
+        "shuffled_object": {
+          "action_normalized_weighted_l1": 0.2683687322386881,
+          "action_raw_mae": 0.30860695782117126,
+          "gripper_accuracy": 0.874987677444795,
+          "diff_vs_correct_normalized_l1": 0.003169717541441503,
+          "diff_vs_correct_raw_mae": 0.003713502725435202
+        },
+        "counterfactual_skill": {
+          "action_normalized_weighted_l1": 0.26167461861197544,
+          "action_raw_mae": 0.3033699468214698,
+          "gripper_accuracy": 0.8558261041009464,
+          "diff_vs_correct_normalized_l1": 0.022932080899524254,
+          "diff_vs_correct_raw_mae": 0.024289210793260466
+        }
+      },
+      "probe_frames": 32,
+      "probe": {
+        "empty": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 1.6575517654418945,
+            "target": 0.02593037858605385,
+            "task": 16.92005157470703,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00014932675185264088,
+            "target_l1": 0.00010244889199384488,
+            "task_l1": 0.003673433733638376,
+            "source_cosine": 0.9995270520448685,
+            "target_cosine": 0.9998068958520889,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.008166801068000495,
+            "target": 0.004949013935402036,
+            "task": 0.01264752633869648
+          }
+        },
+        "shuffled_object": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 3.041440486907959,
+            "target": 0.0,
+            "task": 0.26613616943359375,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00014287620797404088,
+            "target_l1": 3.567348358046729e-05,
+            "task_l1": 3.240349542465992e-05,
+            "source_cosine": 0.9996559321880341,
+            "target_cosine": 0.9999694526195526,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.008458081632852554,
+            "target": 0.005125243333168328,
+            "task": 0.004117220058105886
+          }
+        },
+        "counterfactual_skill": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 11.670660018920898,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00011461703616078012,
+            "target_l1": 8.49185380502604e-05,
+            "task_l1": 0.0010358324216213077,
+            "source_cosine": 0.9998258650302887,
+            "target_cosine": 0.9999109506607056,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.008598711341619492,
+            "target": 0.00531714444514364,
+            "task": 0.0072232442907989025
+          }
+        }
+      },
+      "sample_attention_dir": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/results/mini_ablations/v21/attention_maps/no_next_action"
+    },
+    "no_language": {
+      "variant": "no_language",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/no_language/best.pt",
+      "split": "val",
+      "task": "turn_switch",
+      "conditions": {
+        "correct": "validation plan (press switch; arm both)",
+        "empty": "'source/target/goal: none' phrases, zero field IDs",
+        "shuffled_object": "training click_bell plan (press bell)",
+        "counterfactual_skill": "synthetic pick-switch plan (same object, different skill)"
+      },
+      "batches": 410,
+      "frames": 3280,
+      "action_metrics": {
+        "correct": {
+          "action_normalized_weighted_l1": 0.21604501039880078,
+          "action_raw_mae": 0.2490175569639006,
+          "gripper_accuracy": 0.8820546628548895,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "empty": {
+          "action_normalized_weighted_l1": 0.21604501039880078,
+          "action_raw_mae": 0.2490175569639006,
+          "gripper_accuracy": 0.8820546628548895,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "shuffled_object": {
+          "action_normalized_weighted_l1": 0.21604501039880078,
+          "action_raw_mae": 0.2490175569639006,
+          "gripper_accuracy": 0.8820546628548895,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "counterfactual_skill": {
+          "action_normalized_weighted_l1": 0.21604501039880078,
+          "action_raw_mae": 0.2490175569639006,
+          "gripper_accuracy": 0.8820546628548895,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        }
+      },
+      "probe_frames": 32,
+      "probe": {
+        "empty": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 0.0,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.0,
+            "target_l1": 0.0,
+            "task_l1": 0.0,
+            "source_cosine": 0.9999999701976776,
+            "target_cosine": 1.0,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.00766886246856302,
+            "target": 0.00969601352699101,
+            "task": 0.009897040668874979
+          }
+        },
+        "shuffled_object": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 0.0,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.0,
+            "target_l1": 0.0,
+            "task_l1": 0.0,
+            "source_cosine": 0.9999999701976776,
+            "target_cosine": 1.0,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.00766886246856302,
+            "target": 0.00969601352699101,
+            "task": 0.009897040668874979
+          }
+        },
+        "counterfactual_skill": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 0.0,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.0,
+            "target_l1": 0.0,
+            "task_l1": 0.0,
+            "source_cosine": 0.9999999701976776,
+            "target_cosine": 1.0,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.00766886246856302,
+            "target": 0.00969601352699101,
+            "task": 0.009897040668874979
+          }
+        }
+      },
+      "sample_attention_dir": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/results/mini_ablations/v21/attention_maps/no_language"
+    },
+    "frozen_backbones": {
+      "variant": "frozen_backbones",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/frozen_backbones/best.pt",
+      "split": "val",
+      "task": "turn_switch",
+      "conditions": {
+        "correct": "validation plan (press switch; arm both)",
+        "empty": "'source/target/goal: none' phrases, zero field IDs",
+        "shuffled_object": "training click_bell plan (press bell)",
+        "counterfactual_skill": "synthetic pick-switch plan (same object, different skill)"
+      },
+      "batches": 410,
+      "frames": 3280,
+      "action_metrics": {
+        "correct": {
+          "action_normalized_weighted_l1": 0.2579369479926621,
+          "action_raw_mae": 0.2955057065650223,
+          "gripper_accuracy": 0.9163052050473186,
+          "diff_vs_correct_normalized_l1": 0.0,
+          "diff_vs_correct_raw_mae": 0.0
+        },
+        "empty": {
+          "action_normalized_weighted_l1": 0.17821587794801083,
+          "action_raw_mae": 0.20276699517360405,
+          "gripper_accuracy": 0.8544274940851735,
+          "diff_vs_correct_normalized_l1": 0.20241515709132682,
+          "diff_vs_correct_raw_mae": 0.22964492009104023
+        },
+        "shuffled_object": {
+          "action_normalized_weighted_l1": 0.2578703687321849,
+          "action_raw_mae": 0.294919472427828,
+          "gripper_accuracy": 0.9171616226340694,
+          "diff_vs_correct_normalized_l1": 0.005404713597693821,
+          "diff_vs_correct_raw_mae": 0.006647927548594474
+        },
+        "counterfactual_skill": {
+          "action_normalized_weighted_l1": 0.2556651046363319,
+          "action_raw_mae": 0.2954033360106819,
+          "gripper_accuracy": 0.9092012519716088,
+          "diff_vs_correct_normalized_l1": 0.030634902138262986,
+          "diff_vs_correct_raw_mae": 0.033312493439137586
+        }
+      },
+      "probe_frames": 32,
+      "probe": {
+        "empty": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 1.658069372177124,
+            "target": 0.02582789771258831,
+            "task": 16.831710815429688,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00022935456945560873,
+            "target_l1": 0.00020055257846252061,
+            "task_l1": 0.0028295983793213964,
+            "source_cosine": 0.9988762438297272,
+            "target_cosine": 0.999201774597168,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.003338246955536306,
+            "target": 0.002935645403340459,
+            "task": 0.006535031599923968
+          }
+        },
+        "shuffled_object": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 2.9520087242126465,
+            "target": 0.0,
+            "task": 0.26424434781074524,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.00016319543647114187,
+            "target_l1": 3.7034248634881806e-05,
+            "task_l1": 3.124769546047901e-05,
+            "source_cosine": 0.9993628263473511,
+            "target_cosine": 0.9999581277370453,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.0036722132936120033,
+            "target": 0.003138133790344,
+            "task": 0.004302404238842428
+          }
+        },
+        "counterfactual_skill": {
+          "frames": 3280,
+          "semantic_token_l2_vs_correct": {
+            "source": 0.0,
+            "target": 0.0,
+            "task": 11.486771583557129,
+            "scene_max_abs": 0.0
+          },
+          "attention_vs_correct": {
+            "source_l1": 0.0001908451049530413,
+            "target_l1": 0.00013539001520257443,
+            "task_l1": 0.000882732289028354,
+            "source_cosine": 0.9994123429059982,
+            "target_cosine": 0.9996997565031052,
+            "scene_attention_max_abs": 0.0
+          },
+          "scene_attention_mass": {
+            "source": 0.0034260902903042734,
+            "target": 0.003134876547846943,
+            "task": 0.005616627284325659
+          }
+        }
+      },
+      "sample_attention_dir": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/results/mini_ablations/v21/attention_maps/frozen_backbones"
+    }
+  }
+}

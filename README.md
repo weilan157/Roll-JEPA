@@ -111,25 +111,52 @@ and never used for model selection.
 
 Five matched-budget runs were completed (3 epochs, one per progressive-unfreezing
 stage): full V2 plus four ablations (no JEPA, no next-action, no language/plan,
-frozen SigLIP towers). The best full-V2 checkpoint (stage2) reaches **val action
-L1 0.2606 / raw MAE 0.2994 / next-action L1 0.2629 / JEPA MSE 0.1583** on
-`turn_switch`, and blind aggregate action L1 **0.1549**. The ablations are
-informative and partly negative: removing the current task-level language/plan
-condition improves validation action L1 by **17.1%** and blind aggregate by
-**8.2%**, though it is worse on `click_alarmclock`; removing JEPA improves action
-by **1.7%** despite JEPA dynamics beating an identity baseline (MSE 0.1583 vs
-0.1994); next-action helps action; progressive unfreezing is roughly neutral.
+frozen SigLIP towers). After fixing a resume-warmup confound, a clean uninterrupted
+full-V2 rerun selected **stage 3** and reaches **val action L1 0.2599 / raw MAE
+0.2985 / next-action L1 0.2622 / JEPA MSE 0.1556** on `turn_switch`, with blind
+frame-aggregate action L1 **0.1541** (task-equal 0.1273). The V2.1 P0 diagnostics
+correct the earlier reading in several ways:
+
+- **Persistence is still far stronger than every model.** Repeating the current
+  expert action gives val L1 0.09685 (exec16 0.04975) and blind 0.07814 (exec16
+  0.04489); the previous-action version gives 0.10439 / 0.08305. Even on the
+  executed 16-step horizon, all models remain 2.5–3.5x worse. The earlier
+  "next-action beats next-persistence" claim is retracted: it compared against a
+  time-misaligned `a_t` baseline. The time-aligned `a_{t+31}` reference is 0.0600
+  (val) / 0.0631 (blind), far below the model's 0.2622 / 0.1794.
+- **The current language condition is not validated.** `no_language` still improves
+  val action L1 by 16.9%, but the blind gain is 7.7% frame-weighted and only 4.8%
+  task-equal, almost all from `handover_mic`; `click_alarmclock` is worse without
+  language and the first-two-task mean is better for full V2. On counterfactual
+  inputs, empty language improves val action L1 from 0.2599 to **0.1769**, wrong
+  object/skill barely changes the predicted actions, and visual attention is nearly
+  invariant to language (cosine > 0.9989; scene tokens/attention unchanged).
+- **JEPA's world-MSE advantage is mostly robot state.** World MSE falls from 0.1983
+  (identity) to 0.1556, but the split shows robot 0.4911→0.3658 while scene
+  prediction becomes **5.1x worse than identity** (0.0030→0.0154). The dynamics
+  head is action-conditioned (correct expert actions are best), yet policy-predicted
+  actions degrade it; the overall action-vs-JEPA gradient cosine is weakly positive
+  (+0.046), not a simple cancellation. Gripper transition F1 is ~0 on val and
+  0.077–0.127 on blind despite low MAE, so the model still fails contact timing.
+
 These are offline demonstration metrics from 3 training tasks, one seed and
-3 epochs, not closed-loop success. Current plans are conditioned at step 0 only
-and the progress head is untrained; the language and JEPA designs need revision
-before scaling to the full 35-task recipe (24 epochs). 54 V2 tests pass (195 with
-the legacy suites); no RoboTwin simulator is present, so no closed-loop V2
-success rate is claimed. The downloaded 224 checkpoint is a FixRes SigLIP 2 model
-(375M parameters; `SiglipModel` format) loaded offline; the audit documents its
-API and EOS-pooling requirement.
+3 epochs, not closed-loop success. Current plans are conditioned at step 0 only,
+the progress head is untrained, and the HDF5 data contain no measured joint qpos
+(only endpose and expert target actions), so true joint-state and relative-qpos
+inputs require simulator telemetry. The language and JEPA designs need revision
+before scaling to the full 35-task recipe (24 epochs), and 35-task training remains
+deferred. 57 V2 tests pass (202 combined with the legacy suites; the optional
+`benchmarks/metaworld` test needs a separate `metaworld` environment). The
+downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;
+`SiglipModel` format) loaded offline; the audit documents its API and EOS-pooling
+requirement. A RoboTwin 2.0 environment was also set up on WSL and its
+`check_env` passes, but SAPIEN ray tracing fails with `Vulkan Device is not
+visible to CUDA`, so no closed-loop rollout has been run and no success rate is
+claimed (see the V2.1 report §8 and the [simulator setup audit](experiments/robotwin_v2/SIM_SETUP_AUDIT.md)).
 
 See the [V2 guide](experiments/robotwin_v2/README.md), the
 [training and ablation report](experiments/robotwin_v2/TRAINING_AND_ABLATIONS.md),
+the [V2.1 P0 diagnostics and protocol corrections](experiments/robotwin_v2/V21_P0_DIAGNOSTICS.md),
 the [RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the
 [SigLIP audit](experiments/robotwin_v2/SIGLIP_AUDIT.md), the
 [mini-benchmark results](experiments/robotwin_v2/results/mini_ablations/table.md)
