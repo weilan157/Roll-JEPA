@@ -1,0 +1,156 @@
+# Roll-JEPA V2: structured language-guided predictive action model (RoboTwin 2.0)
+# First-release reference configuration. Values are starting points, not tuned
+# hyperparameters; see experiments/robotwin_v2/README.md for the staged plan.
+
+common:
+  action_dim: 14
+  state_dim: 16
+  action_chunk_size: 32
+
+dataset:
+  domain: robotwin2
+  dataset_dir: data/robotwin
+  data_mode: both
+  camera_names: [head_camera]
+  # Raw RoboTwin head camera is 320x240. SiglipProcessor's default resizes it
+  # directly to 224x224 (aspect ratio is not preserved); aspect-preserving
+  # letterboxing is an explicit later ablation.
+  image_size: [320, 240]
+  siglip_image_size: [224, 224]
+  norm_stats_path: data/robotwin_cache/robotwin_stats.json
+  index_path: data/robotwin_cache/episodes.json
+  vectors_path: data/robotwin_cache/action_state.f32
+  verify_reference: true
+  task_suites: [robotwin2]
+  plans_path: experiments/robotwin_v2/plans/robotwin_task_plans.json
+  role_max_length: 64
+
+model:
+  use_proprio: true
+  siglip:
+    # Download with ModelScope (HF is blocked on the reference machine):
+    #   python -m modelscope download --model google/siglip2-base-patch16-224 \
+    #       --local_dir /home/weiqi/models/SigLIP2-base
+    # This fixed-resolution checkpoint has config.model_type=siglip and is loaded
+    # by transformers' SiglipModel (standard [B,3,224,224] inputs, 196 patches).
+    # SigLIP2Backbone also supports NaFlex Siglip2Model configs automatically.
+    path: /home/weiqi/models/SigLIP2-base
+    model_id: google/siglip2-base-patch16-224
+    image_size: [224, 224]
+    # Training stages control trainability; inference always runs eval().
+    freeze_vision: true
+    freeze_text: true
+  fusion:
+    vision_dim: 768
+    model_dim: 384
+    num_heads: 8
+    num_layers: 2
+    num_scene_layers: 2
+    ffn_dim: 1536
+    dropout: 0.0
+  semantic:
+    dropout: 0.0
+  state:
+    per_arm_dim: 8
+    embed_dim: 128
+    hidden_dim: 128
+    dropout: 0.0
+  action:
+    hidden_dims: [1024, 1024, 1024, 1024]
+    action_chunk_size: 32
+    action_dim: 14
+    dropout: 0.0
+  dynamics:
+    horizons: [32]          # V2.0: final-horizon JEPA; later [8, 16, 24, 32]
+    group_size: 8
+    action_embed_dim: 384
+    hidden_dim: 1024
+    action_hidden_dim: 512
+    dropout: 0.0
+  progress:
+    hidden_dim: 256
+    dropout: 0.1
+
+training:
+  action_loss: l1
+  use_action_mask: true
+  gripper_loss_weight: 0.2
+  lambdas:
+    action: 1.0
+    next_action: 1.0
+    jepa: 0.5
+    progress: 0.1
+    # Grounding supervision is intentionally disabled in V2.0: it requires
+    # reliable object/target masks or keypoints that RoboTwin does not provide.
+    grounding: 0.0
+  epochs: 24
+  batch_size: 4
+  grad_accum_steps: 4
+  num_workers: 4
+  bf16: true
+  grad_clip_norm: 1.0
+  weight_decay: 0.01
+  betas: [0.9, 0.99]
+  lr_min_ratio: 0.05
+  warmup_steps: 500
+  seed: 8
+  save_interval_epoch: 1
+  # Progressive unfreezing (not a permanent freeze). Stage order is epoch-based:
+  #   Stage 1: epochs 1..3   vision frozen, text frozen
+  #   Stage 2: epochs 4..12  vision last 4 layers, text frozen
+  #   Stage 3: epochs 13..24 all vision, all text
+  stages:
+    - name: stage1
+      epochs: 3
+      vision: frozen
+      text: frozen
+      lrs:
+        vision: 0.0
+        text: 0.0
+        fusion: 1.0e-4
+        state: 1.0e-4
+        action: 1.0e-4
+        dynamics: 1.0e-4
+        progress: 1.0e-4
+    - name: stage2
+      epochs: 9
+      vision: last_4
+      text: frozen
+      lrs:
+        vision: 1.0e-5
+        text: 0.0
+        fusion: 1.0e-4
+        state: 1.0e-4
+        action: 1.0e-4
+        dynamics: 1.0e-4
+        progress: 1.0e-4
+    - name: stage3
+      epochs: 12
+      vision: all
+      text: all
+      lrs:
+        vision: 5.0e-6
+        text: 1.0e-6
+        fusion: 2.0e-5
+        state: 2.0e-5
+        action: 2.0e-5
+        dynamics: 2.0e-5
+        progress: 2.0e-5
+  # Progress labels: set to a path once audited expert subtask boundaries and
+  # failure trajectories exist. Until then the head is present but untrained.
+  progress_labels_path: null
+
+inference:
+  action_execution_horizon: 16
+  progress:
+    success_threshold: 0.5
+    failure_threshold: 0.5
+    success_patience: 2
+    failure_patience: 2
+    max_retries: 1
+
+system:
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 2

@@ -89,6 +89,30 @@ versus **38/50 (76%)** for the previous recipe (paired McNemar p≈0.022); at k=
 action-module variants. See the [ablation report](experiments/qwen35_fusion/ADAPTER_CENTRIC_ABLATIONS.md)
 and the [adapter-centric architecture report](experiments/qwen35_fusion/ADAPTER_CENTRIC_ARCH.md).
 
+## Roll-JEPA V2 (RoboTwin 2.0, in progress)
+
+A new branch, `experiment/rolljepa-v2`, starts a from-scratch bimanual architecture
+for RoboTwin 2.0 rather than adding modules to the frozen LIBERO policy. The V2
+policy combines a SigLIP 2 vision/text encoder, a task-guided fusion adapter with
+an independent scene token, a shared bimanual state encoder, a fully trainable
+32x14 action head, an action-conditioned JEPA latent dynamics model, and a learned
+progress head plus subtask manager. The geometry adapter, hand-written phase
+machine and low-rank adapter are removed from the V2 path; legacy experiments and
+checkpoints remain intact for reproduction.
+
+The current release is the core architecture and verification scaffold: structured
+bimanual task schema, SigLIP 2 FixRes and NaFlex backbones, progressive-unfreezing
+config/trainer, plan-conditioned data wrapper, 37 V2 tests, tiny-SigLIP smoke, and
+real-weight probes. No RoboTwin data, simulator or checkpoint exists locally yet,
+so no RoboTwin closed-loop V2 result is claimed. The downloaded 224 checkpoint is
+a FixRes SigLIP 2 model (375M parameters; `SiglipModel` format) and is loaded
+offline; the audit documents the exact API and EOS-pooling requirement.
+
+See the [V2 guide](experiments/robotwin_v2/README.md), the
+[RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the
+[SigLIP audit](experiments/robotwin_v2/SIGLIP_AUDIT.md) and the
+[first real-weight probe](experiments/robotwin_v2/results/first_probe_siglip.json).
+
 <details>
 <summary><b>View the detailed results poster</b></summary>
 

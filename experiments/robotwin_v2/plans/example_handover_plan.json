@@ -1,0 +1,27 @@
+{
+  "version": "roll_jepa.v2.task_plan.v1",
+  "goal": "hand the red block from the left arm to the right arm and place it on the blue target",
+  "steps": [
+    {
+      "skill": "pick",
+      "arm": "left",
+      "source": "red block",
+      "gripper": "close"
+    },
+    {
+      "skill": "handover",
+      "arm": "both",
+      "source": "red block",
+      "from_arm": "left",
+      "to_arm": "right"
+    },
+    {
+      "skill": "place",
+      "arm": "right",
+      "source": "red block",
+      "target": "blue target",
+      "relation": "on",
+      "gripper": "open"
+    }
+  ]
+}

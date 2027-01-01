@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-01",
+  "branch": "experiment/rolljepa-v2",
+  "model": "google/siglip2-base-patch16-224 (ModelScope, FixRes/SiglipModel format)",
+  "weights_path": "/home/weiqi/models/SigLIP2-base",
+  "weights_sha256": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+  "siglip_probe": {
+    "architecture": "siglip",
+    "naflex": false,
+    "vision_dim": 768,
+    "text_dim": 768,
+    "parameters": {
+      "vision_total": 92884224,
+      "text_total": 282303744,
+      "vision_trainable": 92884224,
+      "text_trainable": 282303744
+    },
+    "load_seconds": 1.9853087849999724,
+    "vision_ms": {
+      "1": 5.5435530000143745,
+      "4": 13.208664333338524
+    },
+    "text_ms": {
+      "1": 4.100119333334836,
+      "4": 5.596999666674189
+    },
+    "policy": {
+      "params_total": 392054214,
+      "trainable_stage1": 16866246,
+      "loss": 2.1059868335723877,
+      "forward_backward_seconds": 0.3691469409999968,
+      "peak_gb": 1.5552163124084473,
+      "action_shape": [
+        1,
+        32,
+        14
+      ]
+    },
+    "vision_peak_gb": {
+      "1": 1.4103994369506836,
+      "4": 1.429274082183838
+    },
+    "text_peak_gb": {
+      "1": 1.4103994369506836,
+      "4": 1.429274082183838
+    }
+  },
+  "stage_step_probe": {
+    "stage1_B4": {
+      "seconds": 0.8571111700000529,
+      "peak_gb": 1.667050838470459,
+      "base_gb": 1.467794418334961,
+      "trainable_m": 16.866244,
+      "loss": 1.993575096130371
+    },
+    "stage1_B8": {
+      "seconds": 0.08540273999994952,
+      "peak_gb": 1.7332048416137695,
+      "base_gb": 1.6052160263061523,
+      "trainable_m": 16.866244,
+      "loss": 1.849249005317688
+    },
+    "stage2_B1": {
+      "seconds": 0.08526972899994689,
+      "peak_gb": 1.9950265884399414,
+      "base_gb": 1.4708061218261719,
+      "trainable_m": 45.219268,
+      "loss": 1.7512023448944092
+    },
+    "stage2_B2": {
+      "seconds": 0.06862872800002151,
+      "peak_gb": 2.088662624359131,
+      "base_gb": 1.8244099617004395,
+      "trainable_m": 45.219268,
+      "loss": 1.7405951023101807
+    },
+    "stage2_B4": {
+      "seconds": 0.06228782300001967,
+      "peak_gb": 2.1946349143981934,
+      "base_gb": 1.827260971069336,
+      "trainable_m": 45.219268,
+      "loss": 1.6748403310775757
+    },
+    "stage3_B1": {
+      "seconds": 0.24657306800008882,
+      "peak_gb": 5.799280166625977,
+      "base_gb": 1.4829001426696777,
+      "trainable_m": 392.054212,
+      "loss": 1.6319670677185059
+    },
+    "stage3_B2": {
+      "seconds": 0.19935048199999983,
+      "peak_gb": 5.802297115325928,
+      "base_gb": 4.3550848960876465,
+      "trainable_m": 392.054212,
+      "loss": 1.5992560386657715
+    },
+    "stage3_B4": {
+      "seconds": 0.14216168699999798,
+      "peak_gb": 5.8101806640625,
+      "base_gb": 4.359225749969482,
+      "trainable_m": 392.054212,
+      "loss": 1.5616966485977173
+    }
+  },
+  "notes": [
+    "siglip_probe: fp32 weights, fp32 inference, 3 repeats after warmup; policy stage-1 forward+backward batch=1 without optimizer step.",
+    "stage_step_probe: bf16 autocast, fp32 weights, AdamW with optimizer states, synthetic repeated current/future images, one step per stage/batch; warm timings are not sustained throughput.",
+    "Not a RoboTwin training benchmark; no real data/simulator was used."
+  ]
+}
