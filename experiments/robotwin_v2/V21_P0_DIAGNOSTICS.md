@@ -393,6 +393,15 @@ semantic 0.32M、fusion 8.58M、state 0.02M、vision 92.88M；text 不计入）�
   相对动作也应以“上一命令”或当前可测量状态为参考，不能以当前专家目标动作
   为参考。
 
+**P1 跟进（2027-01-02，task-8，见 [QPOS_PROBE.md](QPOS_PROBE.md)）**：真实关节
+qpos 并非不可获得。WSL 上可跳过渲染、回放专家命令读取实测 qpos：主动关节真值
+为 **14D（6×2 臂 rad + 2 夹爪 raw/norm）**，每臂实体 qpos 共 38 维（含被动/
+手指关节，不应全量当状态）；单条 episode 约 23–29 s，seed 需从 archive
+`seed.txt` 读取。A2 若按“16D endpose + 14D qpos”则为 30D；若评审的 28 维指
+`14D 当前 qpos + 14D 命令/上一时刻`，也可由新采集 qpos 与已有命令组合，但需在
+训练前冻结定义。A1 已先完成（见 [V21_P1_ACTION_HISTORY.md](V21_P1_ACTION_HISTORY.md)），
+它只使用已有命令历史，不依赖真实 qpos；批量采集与 retained-frame 对齐仍待做。
+
 ## 8. RoboTwin 闭环仿真环境调查
 
 由独立子任务完成，详版见 [SIM_SETUP_AUDIT.md](SIM_SETUP_AUDIT.md) 与机器可读的

@@ -106,12 +106,20 @@ def main() -> None:
     parser.add_argument(
         "--output_dir", default="experiments/robotwin_v2/results/mini_ablations/v21"
     )
+    parser.add_argument(
+        "--variants", nargs="+", default=list(VARIANTS),
+        help="Variant names to read from input_dir (default: P0 five-variant list).",
+    )
+    parser.add_argument(
+        "--title", default="V2.1 P0 detailed evaluation summary",
+        help="Heading line for the generated detailed_table.md.",
+    )
     args = parser.parse_args()
     input_dir = Path(args.input_dir)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     payload: dict[str, Any] = {"variants": {}}
-    for variant in VARIANTS:
+    for variant in args.variants:
         path = input_dir / f"{variant}.json"
         if not path.exists():
             print(f"[warn] missing {path}", flush=True)
@@ -123,7 +131,7 @@ def main() -> None:
         json.dumps(payload, indent=2) + "\n", encoding="utf-8"
     )
     lines: list[str] = [
-        "# V2.1 P0 detailed evaluation summary",
+        f"# {args.title}",
         "",
         "All numbers are offline demonstration-prediction metrics; not closed-loop success.",
         "",

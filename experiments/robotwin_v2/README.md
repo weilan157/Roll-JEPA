@@ -25,9 +25,10 @@
   checkpoint 保存加载、配置构建）。
 - [x] 源任务训练脚手架：RoboTwin 数据包装器、结构化 plan 表、阶段式解冻与
   分组学习率、SigLIP 图像预处理接入、官方评测/未知任务盲测仍待接入真实数据。
-- [x] CPU 单测（**57 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
-  过滤、离线指标、语义/损失消融开关、推理与规划器、V2.1 诊断与 resume-warmup）
-  与完整 V2 smoke；V2 + 旧 Qwen/legacy/robotwin 测试 **202 passed**（可选
+- [x] CPU 单测（**63 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
+  过滤、离线指标、语义/损失消融开关、推理与规划器、V2.1 诊断、resume-warmup
+  与 A1 历史动作）与完整 V2 smoke；V2 + 旧 Qwen/legacy/robotwin 测试
+  **208 passed**（可选
   `benchmarks/metaworld` 需单独的 metaworld 环境；裸 `pytest` 会在收集该文件时
   报缺包）。
 - [x] 两份基础设施审计：`ROBOTWIN_AUDIT.md`（数据/训练/评测接口、任务划分提案）
@@ -69,6 +70,13 @@
   JEPA scene/robot 拆分与动作条件、梯度余弦、HDF5 真实 qpos 审计、RoboTwin
   闭环环境调查。核心结论和全部数据见
   [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md)。
+- [x] **V2.1 P1 A1 历史动作输入（2027-01-02）**：`PreviousActionEncoder` 把上一
+  时刻已执行命令（14D）编码后仅追加到 action/progress head 的 joint；JEPA world
+  不变。匹配训练 `full_v2_prev_action`（val 0.2288 / blind 0.1335）与
+  `full_v2_prev_action_no_language`（val 0.1849 / blind 0.1291），均优于 P0 锚点；
+  因果探针确认历史被使用；仍落后 persistence 2.2–3.6×（exec16）。真实 qpos 可
+  不渲染回放采集（14D，单条约 23–29 s），A2/A3 待做。详见
+  [V2.1 P1 报告](V21_P1_ACTION_HISTORY.md) 与 [QPOS_PROBE.md](QPOS_PROBE.md)。
 
 本轮**没有**执行 35/50 任务全量训练、24-epoch 生产配方、Progress Head 监督训练
 或 RoboTwin 闭环 rollout。V2.1 已把 RoboTwin 2.0 环境、依赖与最小 clean 资产
@@ -480,12 +488,15 @@ clean full；其余 4 个变体 checkpoint 未变。完整数据、时间对齐�
    全跑；24-epoch 级别的长时稳定性、显存/checkpoint 预算仍未知。
 6. **灵巧手**：本版只做 RoboTwin 双臂夹爪；未来按 §3.3 的共享主干 + 机器人专属
    输入/输出适配扩展，不提前构建未验证的多指控制。
-7. **动作表示与历史输入（P1）**：现有 HDF5 没有真实测量 qpos，只有 endpose 与
-   专家 target actions；因此先做 A1（把上一时刻已执行命令作为历史输入，训练
-   用专家上一动作 teacher forcing，部署用策略上一动作），并明确它不是真实
-   qpos。28 维真实关节状态与相对 qpos 动作需等仿真器采集到 qpos 后再做；不能
-   把 `joint_action` 当作当前状态。当前输入不含上一动作，是 persistence 大幅
-   领先的根因之一。
+7. **动作表示、历史输入与真实 qpos（P1）**：A1（上一时刻已执行命令历史输入）
+   已完成并验证（§5.6）；离线 val/blind 均明显改善，但 exec16 仍落后
+   persistence 2.2–3.6×，且离线使用专家历史 teacher forcing。真实 qpos 采集
+   可行性已由 [QPOS_PROBE.md](QPOS_PROBE.md) 证明：主动关节真值为 14D（6×2 臂
+   + 2 夹爪），可在 WSL 不渲染回放读取，单条约 23–29 s，seed 来自 archive。
+   下一步写正式批量采集器并验证 qpos 与 retained-frame 对齐，再做 A2（真 qpos
+   输入；16D endpose + 14D qpos = 30D，或先冻结 28D 定义）与 A3（相对 qpos
+   动作）；A2/A3 尚无语料/训练结果。不能把 `joint_action`（14D 命令）当作
+   当前真实 qpos。
 8. **语言（P2）与 JEPA（P3）重设计、在线 MPC 暂缓**：语言需 episode 级计划、
    阶段可审计标签、更强视觉接地监督，并修复 next-action 的跨阶段条件；JEPA
    需先做 scene/robot 分项 loss、EMA target、λ 与 multi-horizon sweep 及表征
@@ -493,13 +504,44 @@ clean full；其余 4 个变体 checkpoint 未变。完整数据、时间对齐�
    发现强直接冲突；在 scene 预测仍差于恒等时不应继续把 world MSE 当作世界模型
    证据，在线 MPC 与 35 任务训练继续暂缓。
 
+### 5.6 V2.1 P1 A1：历史动作输入（2027-01-02）
+
+A1 把上一时刻已执行命令（14D）编码为 128D 历史向量，只追加到 action/progress
+head 的 joint 输入；JEPA world 仍为 `[scene(384); robot(256)]`，旧配置默认关闭、
+旧 checkpoint 严格兼容。两个匹配 3-epoch 变体与 P0 锚点（L1，越低越好）：
+
+| Variant | Val action L1 | Val exec16 | Blind action L1 | Blind task-eq | Blind exec16 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `full_v2`（P0 锚点） | 0.2599 | 0.2234 | 0.1541 | 0.1273 | 0.1317 |
+| `full_v2_prev_action` | **0.2288（−12.0%）** | **0.1774（−20.6%）** | **0.1335（−13.4%）** | **0.1114（−12.5%）** | **0.1058（−19.6%）** |
+| `no_language`（P0 锚点） | 0.2160 | 0.1766 | 0.1423 | 0.1212 | 0.1159 |
+| `full_v2_prev_action_no_language` | **0.1849（−14.4%）** | **0.1373（−22.2%）** | **0.1291（−9.2%）** | **0.1102（−9.1%）** | **0.1002（−13.5%）** |
+
+- **因果探针**：full+history 的 val L1 在 teacher-forced / no-history /
+  mismatched-history 下为 **0.2288 / 0.2604 / 0.2832**，blind 为
+  **0.1335 / 0.1602 / 0.1728**；no_language+history 的 val 为
+  **0.1849 / 0.2109 / 0.2552**，blind 为 **0.1291 / 0.1566 / 0.1662**。
+  去掉历史后回到接近 P0 锚点的水平，错历史更差——正确历史确实被使用。
+- **仍未跨过 persistence**：最好的 A1 变体 exec16 仍为 persistence 的
+  2.76×（val）/2.23×（blind）；full-chunk L1 为 1.91×/1.65×。
+- **代价**：val 上 gripper MAE/accuracy 变差（full：0.1233→0.1588，
+  0.9135→0.8431）；blind 上 gripper 略好，事件 F1 full+history 0.1317（最高）、
+  no_language+history 0.1038；val 事件 F1 仍为 0。
+- **限制**：离线用专家上一动作（teacher forcing），部署用模型自己上一动作；
+  本轮未测自历史/分块 rollout；retained-frame 历史是近似；无闭环结果；
+  A1 不改变语言/JEPA 结论。
+
+完整训练曲线、prefix/分臂/夹爪事件明细、因果探针与 qpos 审计见
+[V2.1 P1 报告](V21_P1_ACTION_HISTORY.md) 与
+[detailed_table.md](results/mini_ablations/v21/p1/detailed_table.md)。
+
 ## 6. 快速验证
 
 ```bash
 cd /home/weiqi/Roll-JEPA
 # CPU 单测（随机 tiny SigLIP，不加载 375M 权重）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests -q
-# V2 + 旧 Qwen/legacy/robotwin 测试（当前 202 passed；裸 pytest 会因可选
+# V2 + 旧 Qwen/legacy/robotwin 测试（当前 208 passed；裸 pytest 会因可选
 # benchmarks/metaworld 缺少 metaworld 包在收集阶段中断）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests experiments/qwen35_fusion benchmarks/robotwin -q
 # 端到端前向/反传/checkpoint smoke（tiny SigLIP；CPU 或 GPU）
@@ -543,18 +585,24 @@ bash scripts/collect_robotwin_v2_mini_results.sh
   --run_name full_v2 --save_dir checkpoints/robotwin_v2/mini_ablations
 # V2.1：全部 P0 诊断（时间对齐基线、detailed、语言反事实、JEPA 动作/拆分、梯度）
 bash scripts/run_v21_p0_diagnostics.sh
+# V2.1 P1：A1 历史动作两个变体训练（约 30 min/个）
+bash scripts/run_v21_p1_history.sh
+# V2.1 P1：A1 val/blind、detailed 与历史因果探针
+bash scripts/collect_v21_p1_history.sh
 
 # 单独离线评估一个 checkpoint
 .venv/bin/python -m experiments.robotwin_v2.eval_v2 \
   --checkpoint checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt --split val
 ```
 
-本轮结果与解释见 [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md) 与
+本轮结果与解释见 [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md)、
+[V2.1 P1 历史动作报告](V21_P1_ACTION_HISTORY.md) 与
 [TRAINING_AND_ABLATIONS.md](TRAINING_AND_ABLATIONS.md)（后者为 V2.0 历史记录，
 顶部有更正声明），原始指标/图表在 `results/mini_ablations/` 与
-`results/mini_ablations/v21/`。核心负结果：当前 task-level step-0 语言条件
-未被验证有效、JEPA 的 world 优势主要来自 robot 状态、渐进解冻未被验证，且
-所有模型仍远落后于时间对齐 persistence；详见 §5.4 与 V2.1 报告。
+`results/mini_ablations/v21/`（P1 在 `v21/p1/`）。核心结论：当前 task-level
+step-0 语言条件未被验证有效、JEPA 的 world 优势主要来自 robot 状态、渐进解冻
+未被验证；P1 的历史动作输入带来首个一致离线动作收益，但所有模型仍落后于
+persistence，且没有闭环结果；详见 §5.4、§5.6 与 V2.1 报告。
 
 完整 50 任务训练（后续，需要先准备 35 任务 cache、完整 plan 表与数据预算）：
 

@@ -184,6 +184,8 @@ def evaluate_task(
                     "pixel_attention_mask",
                     "spatial_shapes",
                     "phrase_embeddings",
+                    "previous_action",
+                    "previous_action_mask",
                 )
                 output = policy.predict(
                     **{key: inputs[key] for key in predict_keys if key in inputs}

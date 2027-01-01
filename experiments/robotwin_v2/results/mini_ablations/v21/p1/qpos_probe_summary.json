@@ -1,0 +1,329 @@
+{
+  "schema": "rolljepa.robotwin_qpos_probe.v1",
+  "date": "2027-01-02",
+  "scope": "click_bell clean episode0 only; qpos replay feasibility, not policy rollout",
+  "meaning": {
+    "joint_action": "14D drive target command [left6, left_gripper_norm, right6, right_gripper_norm]; gripper is normalized command, not measured qpos",
+    "arm_qpos": "true joint positions in rad from get_*_arm_real_jointState()[:-1] or entity.get_qpos(); 6 per arm",
+    "gripper_qpos": "true prismatic joint position in m from entity.get_qpos() with fl_joint7/fr_joint7; normalized via clip((raw+0.01)/0.055, 0, 1); physical lower bound differs from command scale",
+    "arm_qpos_dim_available": 12,
+    "gripper_qpos_dim_available": 2,
+    "total_true_qpos_dim": 14,
+    "entity_qpos_dim_per_arm": 38
+  },
+  "seed_metadata": {
+    "hdf5_has_seed": false,
+    "archive_seed_source": "data/robotwin_v2_archives/click_bell.zip -> click_bell/demo_clean/seed.txt (episode i -> seed i for click_bell)"
+  },
+  "runs": {
+    "seed0_exact_scene": {
+      "seed": 0,
+      "steps": 100,
+      "action_start": 1,
+      "n_replayed": 62,
+      "timings": {
+        "setup_demo_s": 27.31,
+        "read_initial_state_s": 0.0001,
+        "replay_wall_s": 1.99,
+        "total_s": 29.3
+      },
+      "errors": [
+        "row 63: success path called env.get_obs (guard fired)"
+      ],
+      "final": {
+        "take_action_cnt": 63,
+        "eval_success": true,
+        "plan_success": true,
+        "stage_success_tag": true
+      },
+      "obs_calls": 1,
+      "has_qpos_in_hdf5": false,
+      "qpos_like_datasets": [],
+      "robot_info": {
+        "left_arm_joint_names": [
+          "fl_joint1",
+          "fl_joint2",
+          "fl_joint3",
+          "fl_joint4",
+          "fl_joint5",
+          "fl_joint6"
+        ],
+        "right_arm_joint_names": [
+          "fr_joint1",
+          "fr_joint2",
+          "fr_joint3",
+          "fr_joint4",
+          "fr_joint5",
+          "fr_joint6"
+        ],
+        "left_entity_qpos_dim": 38,
+        "right_entity_qpos_dim": 38,
+        "left_active_joint_count": 38,
+        "right_active_joint_count": 38,
+        "left_gripper_scale": [
+          -0.01,
+          0.045
+        ],
+        "right_gripper_scale": [
+          -0.01,
+          0.045
+        ]
+      },
+      "initial_vs_hdf5_row0": {
+        "env_target_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hdf5_row0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "max_abs_diff_target_vs_row0": 0.0,
+        "env_left_real_minus_target": [
+          -0.0,
+          -1e-06,
+          -5e-06,
+          0.0,
+          0.0,
+          -1e-06
+        ],
+        "env_right_real_minus_target": [
+          -0.0,
+          -1e-06,
+          -5e-06,
+          0.0,
+          0.0,
+          -1e-06
+        ]
+      },
+      "summary": {
+        "n_replayed": 62,
+        "step_dt_s": {
+          "mean": 0.031,
+          "median": 0.029,
+          "max": 0.059,
+          "sum": 1.94
+        },
+        "read_state_mean_ms": 0.145,
+        "command_vs_drive_target_absmax_left": 0.0,
+        "command_vs_drive_target_absmax_right": 0.0,
+        "real_qpos_vs_command_mae_left_rad": [
+          0.00345,
+          0.00258,
+          0.00218,
+          0.00127,
+          3e-05,
+          0.00046
+        ],
+        "real_qpos_vs_command_max_abs_left_rad": [
+          0.00646,
+          0.00527,
+          0.00436,
+          0.00285,
+          0.0001,
+          0.00106
+        ],
+        "real_qpos_vs_command_absmax_overall_left_rad": 0.00646,
+        "real_qpos_vs_command_mae_right_rad": [
+          0.0,
+          0.0,
+          1e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_qpos_vs_command_absmax_overall_right_rad": 9e-06,
+        "real_qpos_vs_command_mae_all_joints_rad": 0.00083,
+        "gripper_real_norm_minus_cmd_left": {
+          "mean": 0.0521,
+          "absmax": 0.1818
+        },
+        "gripper_real_norm_minus_cmd_right": {
+          "mean": -0.001,
+          "absmax": 0.0113
+        }
+      }
+    },
+    "seed100000_control": {
+      "seed": 100000,
+      "steps": 100,
+      "action_start": 1,
+      "n_replayed": 80,
+      "timings": {
+        "setup_demo_s": 21.13,
+        "read_initial_state_s": 0.0001,
+        "replay_wall_s": 1.77,
+        "total_s": 22.9
+      },
+      "errors": [],
+      "final": {
+        "take_action_cnt": 80,
+        "eval_success": false,
+        "plan_success": true,
+        "stage_success_tag": false
+      },
+      "obs_calls": 0,
+      "has_qpos_in_hdf5": false,
+      "qpos_like_datasets": [],
+      "robot_info": {
+        "left_arm_joint_names": [
+          "fl_joint1",
+          "fl_joint2",
+          "fl_joint3",
+          "fl_joint4",
+          "fl_joint5",
+          "fl_joint6"
+        ],
+        "right_arm_joint_names": [
+          "fr_joint1",
+          "fr_joint2",
+          "fr_joint3",
+          "fr_joint4",
+          "fr_joint5",
+          "fr_joint6"
+        ],
+        "left_entity_qpos_dim": 38,
+        "right_entity_qpos_dim": 38,
+        "left_active_joint_count": 38,
+        "right_active_joint_count": 38,
+        "left_gripper_scale": [
+          -0.01,
+          0.045
+        ],
+        "right_gripper_scale": [
+          -0.01,
+          0.045
+        ]
+      },
+      "initial_vs_hdf5_row0": {
+        "env_target_vector": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hdf5_row0": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "max_abs_diff_target_vs_row0": 0.0,
+        "env_left_real_minus_target": [
+          -0.0,
+          -1e-06,
+          -5e-06,
+          0.0,
+          0.0,
+          -1e-06
+        ],
+        "env_right_real_minus_target": [
+          -0.0,
+          -1e-06,
+          -5e-06,
+          0.0,
+          0.0,
+          -1e-06
+        ]
+      },
+      "summary": {
+        "n_replayed": 80,
+        "step_dt_s": {
+          "mean": 0.022,
+          "median": 0.018,
+          "max": 0.043,
+          "sum": 1.76
+        },
+        "read_state_mean_ms": 0.113,
+        "command_vs_drive_target_absmax_left": 0.0,
+        "command_vs_drive_target_absmax_right": 0.0,
+        "real_qpos_vs_command_mae_left_rad": [
+          0.00286,
+          0.00236,
+          0.00221,
+          0.00139,
+          5e-05,
+          0.00038
+        ],
+        "real_qpos_vs_command_max_abs_left_rad": [
+          0.00646,
+          0.00527,
+          0.00436,
+          0.00307,
+          0.00022,
+          0.00106
+        ],
+        "real_qpos_vs_command_absmax_overall_left_rad": 0.00646,
+        "real_qpos_vs_command_mae_right_rad": [
+          0.0,
+          0.0,
+          1e-05,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "real_qpos_vs_command_absmax_overall_right_rad": 9e-06,
+        "real_qpos_vs_command_mae_all_joints_rad": 0.00077,
+        "gripper_real_norm_minus_cmd_left": {
+          "mean": 0.0813,
+          "absmax": 0.1818
+        },
+        "gripper_real_norm_minus_cmd_right": {
+          "mean": -0.0008,
+          "absmax": 0.0113
+        }
+      }
+    }
+  },
+  "notes": [
+    "qpos read/replay does not call env.get_obs() and needs no rendering; success branch of take_action can call get_obs() and must be guarded on WSL",
+    "single episode setup_demo 21.1-27.3 s; 80-step replay 1.77 s; ~23-29 s/episode",
+    "seed is absent from HDF5 and must come from archive seed.txt; seed=0 reproduced episode0 success at step 63, seed=100000 did not",
+    "qpos-to-retained-frame alignment is not yet validated; HDF5 has 81 raw rows while cache episode0 has 70 retained frames",
+    "no V2 policy rollout was run; eval_success=True above is from replaying expert HDF5 commands"
+  ]
+}

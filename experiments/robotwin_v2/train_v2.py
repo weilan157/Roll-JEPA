@@ -299,6 +299,10 @@ def prepare_batch(
             if key in future:
                 output[target] = future[key]
     for key in (
+        "previous_action",
+        "previous_action_mask",
+        "next_previous_action",
+        "next_previous_action_mask",
         "action_sequence",
         "action_mask",
         "next_action_sequence",

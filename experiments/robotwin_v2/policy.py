@@ -16,7 +16,7 @@ from .fusion import TaskGuidedFusionAdapter
 from .losses import action_chunk_loss, jepa_world_loss
 from .progress import ProgressHead, ProgressOutput, progress_loss
 from .schema import TaskPlan
-from .state import BimanualStateEncoder
+from .state import BimanualStateEncoder, PreviousActionEncoder
 from .text import (
     FIELD_VOCABS,
     PlanSemanticEncoder,
@@ -90,6 +90,7 @@ class RollJEPAV2Policy(nn.Module):
         semantic_encoder: PlanSemanticEncoder,
         fusion: TaskGuidedFusionAdapter,
         state_encoder: BimanualStateEncoder,
+        previous_action_encoder: PreviousActionEncoder | None = None,
         action_head: BimanualActionHead,
         dynamics: DynamicsPredictor,
         progress_head: ProgressHead | None,
@@ -111,6 +112,7 @@ class RollJEPAV2Policy(nn.Module):
         self.semantic_encoder = semantic_encoder
         self.fusion = fusion
         self.state_encoder = state_encoder
+        self.previous_action_encoder = previous_action_encoder
         self.action_head = action_head
         self.dynamics = dynamics
         self.progress_head = progress_head
@@ -142,7 +144,12 @@ class RollJEPAV2Policy(nn.Module):
             )
         if semantic_encoder.model_dim != fusion.model_dim:
             raise ValueError("semantic model_dim must match fusion model_dim")
-        expected_action_input = 4 * fusion.model_dim + state_encoder.output_dim
+        history_dim = (
+            previous_action_encoder.output_dim
+            if previous_action_encoder is not None
+            else 0
+        )
+        expected_action_input = 4 * fusion.model_dim + state_encoder.output_dim + history_dim
         if action_head.input_dim != expected_action_input:
             raise ValueError(
                 f"action head input_dim={action_head.input_dim}, expected {expected_action_input}"
@@ -192,6 +199,10 @@ class RollJEPAV2Policy(nn.Module):
         expected_state_dim = state_encoder.num_arms * state_encoder.per_arm_dim
         if self.state_min.numel() != expected_state_dim or self.state_max.numel() != expected_state_dim:
             raise ValueError(f"Expected {expected_state_dim} state bounds")
+
+    @property
+    def uses_action_history(self) -> bool:
+        return self.previous_action_encoder is not None
 
     # ------------------------------------------------------------------
     # Normalization
@@ -264,6 +275,8 @@ class RollJEPAV2Policy(nn.Module):
         *,
         pixel_attention_mask: torch.Tensor | None = None,
         spatial_shapes: torch.Tensor | None = None,
+        previous_action: torch.Tensor | None = None,
+        previous_action_mask: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         vision = self.backbone.encode_vision(
             pixel_values,
@@ -273,10 +286,26 @@ class RollJEPAV2Policy(nn.Module):
         fused = self.fusion(vision.patch_tokens, semantic_tokens, vision.mask)
         robot = self.state_encoder(self.normalize_state(state))
         robot_flat = robot["flat"]
-        joint = torch.cat(
-            [fused["source"], fused["target"], fused["scene"], fused["task"], robot_flat],
-            dim=-1,
-        )
+        history = None
+        if self.previous_action_encoder is not None:
+            if previous_action is None:
+                raise ValueError(
+                    "previous_action is required when action_history is enabled"
+                )
+            history = self.previous_action_encoder(
+                self.normalize_action(previous_action),
+                previous_action_mask,
+            )
+        joint_parts = [
+            fused["source"],
+            fused["target"],
+            fused["scene"],
+            fused["task"],
+            robot_flat,
+        ]
+        if history is not None:
+            joint_parts.append(history)
+        joint = torch.cat(joint_parts, dim=-1)
         world = torch.cat([fused["scene"], robot_flat], dim=-1)
         return {
             "joint": joint,
@@ -287,6 +316,7 @@ class RollJEPAV2Policy(nn.Module):
             "task": fused["task"],
             "robot_state": robot_flat,
             "robot_arms": robot["per_arm"],
+            "previous_action_embedding": history,
             "vision": vision,
             "fusion": fused,
         }
@@ -302,6 +332,8 @@ class RollJEPAV2Policy(nn.Module):
         field_ids: Mapping[str, torch.Tensor] | None = None,
         pixel_attention_mask: torch.Tensor | None = None,
         spatial_shapes: torch.Tensor | None = None,
+        previous_action: torch.Tensor | None = None,
+        previous_action_mask: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
         semantics = self.encode_semantics(
             phrase_embeddings=phrase_embeddings,
@@ -315,6 +347,8 @@ class RollJEPAV2Policy(nn.Module):
             semantics,
             pixel_attention_mask=pixel_attention_mask,
             spatial_shapes=spatial_shapes,
+            previous_action=previous_action,
+            previous_action_mask=previous_action_mask,
         )
 
     # ------------------------------------------------------------------
@@ -331,6 +365,8 @@ class RollJEPAV2Policy(nn.Module):
         field_ids: Mapping[str, torch.Tensor] | None = None,
         pixel_attention_mask: torch.Tensor | None = None,
         spatial_shapes: torch.Tensor | None = None,
+        previous_action: torch.Tensor | None = None,
+        previous_action_mask: torch.Tensor | None = None,
     ) -> dict[str, Any]:
         encoded = self.encode(
             pixel_values,
@@ -341,6 +377,8 @@ class RollJEPAV2Policy(nn.Module):
             field_ids=field_ids,
             pixel_attention_mask=pixel_attention_mask,
             spatial_shapes=spatial_shapes,
+            previous_action=previous_action,
+            previous_action_mask=previous_action_mask,
         )
         action = self.action_head(encoded["joint"])
         progress = self.progress_head(encoded["joint"]) if self.progress_head is not None else None
@@ -372,12 +410,16 @@ class RollJEPAV2Policy(nn.Module):
         field_ids: Mapping[str, torch.Tensor] | None = None,
         pixel_attention_mask: torch.Tensor | None = None,
         spatial_shapes: torch.Tensor | None = None,
+        previous_action: torch.Tensor | None = None,
+        previous_action_mask: torch.Tensor | None = None,
         action_sequence: torch.Tensor | None = None,
         action_mask: torch.Tensor | None = None,
         future_pixel_values: torch.Tensor | None = None,
         future_state: torch.Tensor | None = None,
         future_pixel_attention_mask: torch.Tensor | None = None,
         future_spatial_shapes: torch.Tensor | None = None,
+        next_previous_action: torch.Tensor | None = None,
+        next_previous_action_mask: torch.Tensor | None = None,
         next_action_sequence: torch.Tensor | None = None,
         next_action_mask: torch.Tensor | None = None,
         future_observation_mask: torch.Tensor | None = None,
@@ -397,6 +439,8 @@ class RollJEPAV2Policy(nn.Module):
             semantics,
             pixel_attention_mask=pixel_attention_mask,
             spatial_shapes=spatial_shapes,
+            previous_action=previous_action,
+            previous_action_mask=previous_action_mask,
         )
         joint = current["joint"]
         world = current["world"]
@@ -465,12 +509,27 @@ class RollJEPAV2Policy(nn.Module):
                 raise ValueError(
                     "future_pixel_values and future_state are both required for future losses"
                 )
+            future_history = next_previous_action
+            future_history_mask = next_previous_action_mask
+            if self.uses_action_history and future_history is None:
+                if use_next_action:
+                    raise ValueError(
+                        "next_previous_action is required when action_history is enabled"
+                    )
+                future_history = torch.zeros(
+                    future_state.shape[0],
+                    self.action_dim,
+                    dtype=future_state.dtype,
+                    device=future_state.device,
+                )
             future = self._encode_observation(
                 future_pixel_values,
                 future_state,
                 semantics,
                 pixel_attention_mask=future_pixel_attention_mask,
                 spatial_shapes=future_spatial_shapes,
+                previous_action=future_history,
+                previous_action_mask=future_history_mask,
             )
             future_world = future["world"]
             result["future_world"] = future_world
@@ -604,8 +663,22 @@ def build_v2_policy(
     action_cfg = _cfg_get(config, "model.action", {}) or {}
     chunk_size = int(_cfg_get(action_cfg, "action_chunk_size", _cfg_get(config, "common.action_chunk_size", 32)))
     action_dim = int(_cfg_get(action_cfg, "action_dim", _cfg_get(config, "common.action_dim", 14)))
+    history_cfg = _cfg_get(config, "model.action_history", {}) or {}
+    previous_action_encoder = None
+    if bool(history_cfg.get("enabled", False)):
+        previous_action_encoder = PreviousActionEncoder(
+            action_dim=action_dim,
+            embed_dim=int(history_cfg.get("embed_dim", 128)),
+            hidden_dim=int(history_cfg.get("hidden_dim", 128)),
+            dropout=float(history_cfg.get("dropout", 0.0)),
+        )
+    history_dim = (
+        previous_action_encoder.output_dim
+        if previous_action_encoder is not None
+        else 0
+    )
     action_head = BimanualActionHead(
-        input_dim=4 * fusion.model_dim + state_encoder.output_dim,
+        input_dim=4 * fusion.model_dim + state_encoder.output_dim + history_dim,
         hidden_dims=tuple(_cfg_get(action_cfg, "hidden_dims", (1024, 1024, 1024, 1024))),
         action_chunk_size=chunk_size,
         action_dim=action_dim,
@@ -648,6 +721,7 @@ def build_v2_policy(
         semantic_encoder=semantic,
         fusion=fusion,
         state_encoder=state_encoder,
+        previous_action_encoder=previous_action_encoder,
         action_head=action_head,
         dynamics=dynamics,
         progress_head=progress_head,

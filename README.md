@@ -120,8 +120,8 @@ correct the earlier reading in several ways:
 - **Persistence is still far stronger than every model.** Repeating the current
   expert action gives val L1 0.09685 (exec16 0.04975) and blind 0.07814 (exec16
   0.04489); the previous-action version gives 0.10439 / 0.08305. Even on the
-  executed 16-step horizon, all models remain 2.6–4.9x worse (val 3.5–4.9x,
-  blind 2.6–3.1x). The earlier
+  executed 16-step horizon, all P0-suite models remain 2.6–4.9x worse (val
+  3.5–4.9x, blind 2.6–3.1x). The earlier
   "next-action beats next-persistence" claim is retracted: it compared against a
   time-misaligned `a_t` baseline. The time-aligned `a_{t+31}` reference is 0.0600
   (val) / 0.0631 (blind), far below the model's 0.2622 / 0.1794.
@@ -139,15 +139,28 @@ correct the earlier reading in several ways:
   actions degrade it; the overall action-vs-JEPA gradient cosine is weakly positive
   (+0.046), not a simple cancellation. Gripper transition F1 is ~0 on val and
   0.077–0.127 on blind despite low MAE, so the model still fails contact timing.
+- **P1 follow-up: previous-action history (A1) gives the first clear action gain.**
+  Two matched 3-epoch runs append the previous executed command (14D) to the
+  action/progress head only; the JEPA world latent is unchanged. `full_v2_prev_action`
+  reaches val action L1 **0.2288** (−12.0%) and blind task-equal **0.1114** (−12.5%);
+  `no_language` + history reaches val **0.1849** (−14.4% vs no_language) and blind
+  **0.1291** / task-equal **0.1102** (−9.2% / −9.1%). A history probe degrades from
+  0.2288 to 0.2604 (no history) and 0.2832 (mismatched history) on val, confirming
+  the model uses the history. These gains are real but small relative to the
+  persistence gap: even the best A1 run's exec16 is still 2.2–3.6x worse, val
+  gripper accuracy drops, and offline evaluation teacher-forces expert history,
+  so there is still no closed-loop or deployment-history evidence.
 
 These are offline demonstration metrics from 3 training tasks, one seed and
 3 epochs, not closed-loop success. Current plans are conditioned at step 0 only,
-the progress head is untrained, and the HDF5 data contain no measured joint qpos
-(only endpose and expert target actions), so true joint-state and relative-qpos
-inputs require simulator telemetry. The language and JEPA designs need revision
-before scaling to the full 35-task recipe (24 epochs), and 35-task training remains
-deferred. 57 V2 tests pass (202 combined with the legacy suites; the optional
-`benchmarks/metaworld` test needs a separate `metaworld` environment). The
+the progress head is untrained, and the HDF5 data contain no measured joint qpos.
+A P1 probe now shows that true 14D joint qpos can be collected offline by
+rendering-free expert-action replay (~23–29 s/episode, seed from the archive),
+though a batch collector and retained-frame alignment remain to be built. The
+language and JEPA designs need revision before scaling to the full 35-task recipe
+(24 epochs), and 35-task training remains deferred. 63 V2 tests pass (208 combined
+with the legacy suites; the optional `benchmarks/metaworld` test needs a separate
+`metaworld` environment). The
 downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;
 `SiglipModel` format) loaded offline; the audit documents its API and EOS-pooling
 requirement. A RoboTwin 2.0 environment was also set up on WSL and its
@@ -158,6 +171,8 @@ claimed (see the V2.1 report §8 and the [simulator setup audit](experiments/rob
 See the [V2 guide](experiments/robotwin_v2/README.md), the
 [training and ablation report](experiments/robotwin_v2/TRAINING_AND_ABLATIONS.md),
 the [V2.1 P0 diagnostics and protocol corrections](experiments/robotwin_v2/V21_P0_DIAGNOSTICS.md),
+the [V2.1 P1 action-history report](experiments/robotwin_v2/V21_P1_ACTION_HISTORY.md),
+the [qpos replay probe](experiments/robotwin_v2/QPOS_PROBE.md),
 the [RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the
 [SigLIP audit](experiments/robotwin_v2/SIGLIP_AUDIT.md), the
 [mini-benchmark results](experiments/robotwin_v2/results/mini_ablations/table.md)

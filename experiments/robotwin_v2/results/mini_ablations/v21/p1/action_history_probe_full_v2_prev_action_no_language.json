@@ -1,0 +1,620 @@
+{
+  "scope": "Offline teacher-forced current-action probe; not closed-loop success and not a deployment-history measurement.",
+  "variants": {
+    "full_v2_prev_action_no_language": {
+      "variant": "full_v2_prev_action_no_language",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_no_language/best.pt",
+      "conditions": [
+        "teacher_forced",
+        "no_history",
+        "mismatched_history"
+      ],
+      "splits": {
+        "val": {
+          "tasks": [
+            "turn_switch"
+          ],
+          "by_task": {
+            "turn_switch": {
+              "teacher_forced": {
+                "full": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 81152,
+                  "action_normalized_weighted_l1": 0.1849316649320649,
+                  "action_normalized_l1": 0.20164495413986647,
+                  "action_raw_mae": 0.21574466697344538,
+                  "action_arm_mae": 0.21905468888071558,
+                  "action_gripper_mae": 0.19588453789191668,
+                  "gripper_accuracy": 0.8558137815457413,
+                  "pred_action_std": 0.38721394538879395,
+                  "target_action_std": 0.4398282468318939
+                },
+                "exec16": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 46720,
+                  "action_normalized_weighted_l1": 0.13729829497453644,
+                  "action_normalized_l1": 0.15135333859702435,
+                  "action_raw_mae": 0.14922622358845639,
+                  "action_arm_mae": 0.15099319142021544,
+                  "action_gripper_mae": 0.13862441562830585,
+                  "gripper_accuracy": 0.9200235445205479,
+                  "pred_action_std": 0.3780801296234131,
+                  "target_action_std": 0.42356815934181213
+                }
+              },
+              "no_history": {
+                "full": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 81152,
+                  "action_normalized_weighted_l1": 0.21094232706761942,
+                  "action_normalized_l1": 0.243945033393982,
+                  "action_raw_mae": 0.24081259156372053,
+                  "action_arm_mae": 0.2362369685174288,
+                  "action_gripper_mae": 0.26826632640997317,
+                  "gripper_accuracy": 0.7730431782334385,
+                  "pred_action_std": 0.37356898188591003,
+                  "target_action_std": 0.4398282468318939
+                },
+                "exec16": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 46720,
+                  "action_normalized_weighted_l1": 0.16169944945268513,
+                  "action_normalized_l1": 0.19334011103321866,
+                  "action_raw_mae": 0.17826051446089772,
+                  "action_arm_mae": 0.1709988966788331,
+                  "action_gripper_mae": 0.22183022286793957,
+                  "gripper_accuracy": 0.8483839897260274,
+                  "pred_action_std": 0.34549111127853394,
+                  "target_action_std": 0.42356815934181213
+                }
+              },
+              "mismatched_history": {
+                "full": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 81152,
+                  "action_normalized_weighted_l1": 0.25524237306743136,
+                  "action_normalized_l1": 0.29046501451876106,
+                  "action_raw_mae": 0.2759848411231494,
+                  "action_arm_mae": 0.2730310833165824,
+                  "action_gripper_mae": 0.29370739185236605,
+                  "gripper_accuracy": 0.7260018237381703,
+                  "pred_action_std": 0.33804449439048767,
+                  "target_action_std": 0.4398282468318939
+                },
+                "exec16": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 46720,
+                  "action_normalized_weighted_l1": 0.21046200859837416,
+                  "action_normalized_l1": 0.24483855441212654,
+                  "action_raw_mae": 0.2256012375690699,
+                  "action_arm_mae": 0.22051999097409314,
+                  "action_gripper_mae": 0.2560887107906276,
+                  "gripper_accuracy": 0.7748608732876713,
+                  "pred_action_std": 0.3135075271129608,
+                  "target_action_std": 0.42356815934181213
+                }
+              }
+            }
+          },
+          "overall": {
+            "teacher_forced": {
+              "frame_weighted": {
+                "full": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 81152,
+                  "action_normalized_weighted_l1": 0.1849316649320649,
+                  "action_normalized_l1": 0.20164495413986647,
+                  "action_raw_mae": 0.21574466697344538,
+                  "action_arm_mae": 0.21905468888071558,
+                  "action_gripper_mae": 0.19588453789191668,
+                  "gripper_accuracy": 0.8558137815457413,
+                  "pred_action_std": 0.38721394538879395,
+                  "target_action_std": 0.4398282468318939
+                },
+                "exec16": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 46720,
+                  "action_normalized_weighted_l1": 0.13729829497453644,
+                  "action_normalized_l1": 0.15135333859702435,
+                  "action_raw_mae": 0.14922622358845639,
+                  "action_arm_mae": 0.15099319142021544,
+                  "action_gripper_mae": 0.13862441562830585,
+                  "gripper_accuracy": 0.9200235445205479,
+                  "pred_action_std": 0.3780801296234131,
+                  "target_action_std": 0.42356815934181213
+                }
+              },
+              "task_equal": {
+                "full": {
+                  "action_normalized_weighted_l1": 0.1849316649320649,
+                  "action_raw_mae": 0.21574466697344538
+                },
+                "exec16": {
+                  "action_normalized_weighted_l1": 0.13729829497453644,
+                  "action_raw_mae": 0.14922622358845639
+                }
+              }
+            },
+            "no_history": {
+              "frame_weighted": {
+                "full": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 81152,
+                  "action_normalized_weighted_l1": 0.21094232706761942,
+                  "action_normalized_l1": 0.243945033393982,
+                  "action_raw_mae": 0.24081259156372053,
+                  "action_arm_mae": 0.2362369685174288,
+                  "action_gripper_mae": 0.26826632640997317,
+                  "gripper_accuracy": 0.7730431782334385,
+                  "pred_action_std": 0.37356898188591003,
+                  "target_action_std": 0.4398282468318939
+                },
+                "exec16": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 46720,
+                  "action_normalized_weighted_l1": 0.16169944945268513,
+                  "action_normalized_l1": 0.19334011103321866,
+                  "action_raw_mae": 0.17826051446089772,
+                  "action_arm_mae": 0.1709988966788331,
+                  "action_gripper_mae": 0.22183022286793957,
+                  "gripper_accuracy": 0.8483839897260274,
+                  "pred_action_std": 0.34549111127853394,
+                  "target_action_std": 0.42356815934181213
+                }
+              },
+              "task_equal": {
+                "full": {
+                  "action_normalized_weighted_l1": 0.21094232706761942,
+                  "action_raw_mae": 0.24081259156372053
+                },
+                "exec16": {
+                  "action_normalized_weighted_l1": 0.16169944945268513,
+                  "action_raw_mae": 0.17826051446089772
+                }
+              }
+            },
+            "mismatched_history": {
+              "frame_weighted": {
+                "full": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 81152,
+                  "action_normalized_weighted_l1": 0.25524237306743136,
+                  "action_normalized_l1": 0.29046501451876106,
+                  "action_raw_mae": 0.2759848411231494,
+                  "action_arm_mae": 0.2730310833165824,
+                  "action_gripper_mae": 0.29370739185236605,
+                  "gripper_accuracy": 0.7260018237381703,
+                  "pred_action_std": 0.33804449439048767,
+                  "target_action_std": 0.4398282468318939
+                },
+                "exec16": {
+                  "frames": 3280,
+                  "valid_frames": 3280,
+                  "valid_action_steps": 46720,
+                  "action_normalized_weighted_l1": 0.21046200859837416,
+                  "action_normalized_l1": 0.24483855441212654,
+                  "action_raw_mae": 0.2256012375690699,
+                  "action_arm_mae": 0.22051999097409314,
+                  "action_gripper_mae": 0.2560887107906276,
+                  "gripper_accuracy": 0.7748608732876713,
+                  "pred_action_std": 0.3135075271129608,
+                  "target_action_std": 0.42356815934181213
+                }
+              },
+              "task_equal": {
+                "full": {
+                  "action_normalized_weighted_l1": 0.25524237306743136,
+                  "action_raw_mae": 0.2759848411231494
+                },
+                "exec16": {
+                  "action_normalized_weighted_l1": 0.21046200859837416,
+                  "action_raw_mae": 0.2256012375690699
+                }
+              }
+            }
+          }
+        },
+        "blind": {
+          "tasks": [
+            "click_alarmclock",
+            "place_a2b_right",
+            "handover_mic"
+          ],
+          "by_task": {
+            "click_alarmclock": {
+              "teacher_forced": {
+                "full": {
+                  "frames": 3811,
+                  "valid_frames": 3811,
+                  "valid_action_steps": 97152,
+                  "action_normalized_weighted_l1": 0.07014049030302766,
+                  "action_normalized_l1": 0.07456620845760895,
+                  "action_raw_mae": 0.08764453220824311,
+                  "action_arm_mae": 0.09152686738457774,
+                  "action_gripper_mae": 0.06435052204106557,
+                  "gripper_accuracy": 0.957134181488801,
+                  "pred_action_std": 0.44668880105018616,
+                  "target_action_std": 0.5001837015151978
+                },
+                "exec16": {
+                  "frames": 3811,
+                  "valid_frames": 3811,
+                  "valid_action_steps": 54976,
+                  "action_normalized_weighted_l1": 0.05904024455630851,
+                  "action_normalized_l1": 0.06367938788238707,
+                  "action_raw_mae": 0.06967124493404511,
+                  "action_arm_mae": 0.07238345646194978,
+                  "action_gripper_mae": 0.053397975822995235,
+                  "gripper_accuracy": 0.9624290599534342,
+                  "pred_action_std": 0.4486042857170105,
+                  "target_action_std": 0.4876439571380615
+                }
+              },
+              "no_history": {
+                "full": {
+                  "frames": 3811,
+                  "valid_frames": 3811,
+                  "valid_action_steps": 97152,
+                  "action_normalized_weighted_l1": 0.11034190366975719,
+                  "action_normalized_l1": 0.12281428286485614,
+                  "action_raw_mae": 0.12880916821402433,
+                  "action_arm_mae": 0.1324866404548307,
+                  "action_gripper_mae": 0.10674433459985476,
+                  "gripper_accuracy": 0.9459249423583662,
+                  "pred_action_std": 0.4037386476993561,
+                  "target_action_std": 0.5001837015151978
+                },
+                "exec16": {
+                  "frames": 3811,
+                  "valid_frames": 3811,
+                  "valid_action_steps": 54976,
+                  "action_normalized_weighted_l1": 0.10453670658611057,
+                  "action_normalized_l1": 0.11649289453508221,
+                  "action_raw_mae": 0.12129014036073753,
+                  "action_arm_mae": 0.12449137746223794,
+                  "action_gripper_mae": 0.10208271368383945,
+                  "gripper_accuracy": 0.9528703434225844,
+                  "pred_action_std": 0.3949756920337677,
+                  "target_action_std": 0.4876439571380615
+                }
+              },
+              "mismatched_history": {
+                "full": {
+                  "frames": 3811,
+                  "valid_frames": 3811,
+                  "valid_action_steps": 97152,
+                  "action_normalized_weighted_l1": 0.12488625406421285,
+                  "action_normalized_l1": 0.1463437421729764,
+                  "action_raw_mae": 0.14842260330803264,
+                  "action_arm_mae": 0.1473631212270222,
+                  "action_gripper_mae": 0.15477949589471257,
+                  "gripper_accuracy": 0.8914741847826086,
+                  "pred_action_std": 0.39417847990989685,
+                  "target_action_std": 0.5001837015151978
+                },
+                "exec16": {
+                  "frames": 3811,
+                  "valid_frames": 3811,
+                  "valid_action_steps": 54976,
+                  "action_normalized_weighted_l1": 0.12063502457566663,
+                  "action_normalized_l1": 0.14283398812726175,
+                  "action_raw_mae": 0.14286541653050175,
+                  "action_arm_mae": 0.14061585188036307,
+                  "action_gripper_mae": 0.15636280396404623,
+                  "gripper_accuracy": 0.8887241705471478,
+                  "pred_action_std": 0.3864394724369049,
+                  "target_action_std": 0.4876439571380615
+                }
+              }
+            },
+            "place_a2b_right": {
+              "teacher_forced": {
+                "full": {
+                  "frames": 6330,
+                  "valid_frames": 6330,
+                  "valid_action_steps": 178256,
+                  "action_normalized_weighted_l1": 0.06849868997554832,
+                  "action_normalized_l1": 0.08322996366386541,
+                  "action_raw_mae": 0.08491964363318254,
+                  "action_arm_mae": 0.08447080110179826,
+                  "action_gripper_mae": 0.08761269956112935,
+                  "gripper_accuracy": 0.9340134413427879,
+                  "pred_action_std": 0.5055752992630005,
+                  "target_action_std": 0.5217805504798889
+                },
+                "exec16": {
+                  "frames": 6330,
+                  "valid_frames": 6330,
+                  "valid_action_steps": 95400,
+                  "action_normalized_weighted_l1": 0.05571126112064102,
+                  "action_normalized_l1": 0.06665766997524725,
+                  "action_raw_mae": 0.06773295165143638,
+                  "action_arm_mae": 0.06709264983171187,
+                  "action_gripper_mae": 0.07157476201997114,
+                  "gripper_accuracy": 0.952877358490566,
+                  "pred_action_std": 0.5011988282203674,
+                  "target_action_std": 0.5143800973892212
+                }
+              },
+              "no_history": {
+                "full": {
+                  "frames": 6330,
+                  "valid_frames": 6330,
+                  "valid_action_steps": 178256,
+                  "action_normalized_weighted_l1": 0.09647200951031976,
+                  "action_normalized_l1": 0.11383019068983118,
+                  "action_raw_mae": 0.11544848739182184,
+                  "action_arm_mae": 0.11471393277136734,
+                  "action_gripper_mae": 0.11985581682722612,
+                  "gripper_accuracy": 0.9314581276366574,
+                  "pred_action_std": 0.4690064489841461,
+                  "target_action_std": 0.5217805504798889
+                },
+                "exec16": {
+                  "frames": 6330,
+                  "valid_frames": 6330,
+                  "valid_action_steps": 95400,
+                  "action_normalized_weighted_l1": 0.08781841714611928,
+                  "action_normalized_l1": 0.10362850111242719,
+                  "action_raw_mae": 0.10459581287045006,
+                  "action_arm_mae": 0.10333037699814196,
+                  "action_gripper_mae": 0.1121884262236909,
+                  "gripper_accuracy": 0.9497589098532495,
+                  "pred_action_std": 0.4524373412132263,
+                  "target_action_std": 0.5143800973892212
+                }
+              },
+              "mismatched_history": {
+                "full": {
+                  "frames": 6330,
+                  "valid_frames": 6330,
+                  "valid_action_steps": 178256,
+                  "action_normalized_weighted_l1": 0.13980343789568445,
+                  "action_normalized_l1": 0.16806571079421007,
+                  "action_raw_mae": 0.170891165132988,
+                  "action_arm_mae": 0.16732248640852584,
+                  "action_gripper_mae": 0.19230323397281857,
+                  "gripper_accuracy": 0.8393153666636747,
+                  "pred_action_std": 0.4460553824901581,
+                  "target_action_std": 0.5217805504798889
+                },
+                "exec16": {
+                  "frames": 6330,
+                  "valid_frames": 6330,
+                  "valid_action_steps": 95400,
+                  "action_normalized_weighted_l1": 0.1362347959860053,
+                  "action_normalized_l1": 0.1665190882003891,
+                  "action_raw_mae": 0.1665000380045927,
+                  "action_arm_mae": 0.16073573172050784,
+                  "action_gripper_mae": 0.20108587117627483,
+                  "gripper_accuracy": 0.8244287211740042,
+                  "pred_action_std": 0.4320140480995178,
+                  "target_action_std": 0.5143800973892212
+                }
+              }
+            },
+            "handover_mic": {
+              "teacher_forced": {
+                "full": {
+                  "frames": 9691,
+                  "valid_frames": 9691,
+                  "valid_action_steps": 285312,
+                  "action_normalized_weighted_l1": 0.1919364904443394,
+                  "action_normalized_l1": 0.2011959139696278,
+                  "action_raw_mae": 0.19772546493758042,
+                  "action_arm_mae": 0.2076266378964279,
+                  "action_gripper_mae": 0.13831842190491186,
+                  "gripper_accuracy": 0.8891389075818753,
+                  "pred_action_std": 0.42388391494750977,
+                  "target_action_std": 0.3941269516944885
+                },
+                "exec16": {
+                  "frames": 9691,
+                  "valid_frames": 9691,
+                  "valid_action_steps": 149056,
+                  "action_normalized_weighted_l1": 0.14551552909346338,
+                  "action_normalized_l1": 0.15147774040963477,
+                  "action_raw_mae": 0.14623188256435013,
+                  "action_arm_mae": 0.15380773883453167,
+                  "action_gripper_mae": 0.10077674228165374,
+                  "gripper_accuracy": 0.9357791702447402,
+                  "pred_action_std": 0.4138298034667969,
+                  "target_action_std": 0.3956241309642792
+                }
+              },
+              "no_history": {
+                "full": {
+                  "frames": 9691,
+                  "valid_frames": 9691,
+                  "valid_action_steps": 285312,
+                  "action_normalized_weighted_l1": 0.21407011671032333,
+                  "action_normalized_l1": 0.22467220247794373,
+                  "action_raw_mae": 0.2080399904428522,
+                  "action_arm_mae": 0.21623739131470202,
+                  "action_gripper_mae": 0.15885558481900186,
+                  "gripper_accuracy": 0.8880909320323015,
+                  "pred_action_std": 0.42834827303886414,
+                  "target_action_std": 0.3941269516944885
+                },
+                "exec16": {
+                  "frames": 9691,
+                  "valid_frames": 9691,
+                  "valid_action_steps": 149056,
+                  "action_normalized_weighted_l1": 0.17199049315736975,
+                  "action_normalized_l1": 0.1798117107871934,
+                  "action_raw_mae": 0.16135605363038058,
+                  "action_arm_mae": 0.167758752902882,
+                  "action_gripper_mae": 0.12293985913423265,
+                  "gripper_accuracy": 0.9391436775440103,
+                  "pred_action_std": 0.41520580649375916,
+                  "target_action_std": 0.3956241309642792
+                }
+              },
+              "mismatched_history": {
+                "full": {
+                  "frames": 9691,
+                  "valid_frames": 9691,
+                  "valid_action_steps": 285312,
+                  "action_normalized_weighted_l1": 0.1997720514205129,
+                  "action_normalized_l1": 0.21699284258955048,
+                  "action_raw_mae": 0.20819619018017446,
+                  "action_arm_mae": 0.21421679025185836,
+                  "action_gripper_mae": 0.17207258906651635,
+                  "gripper_accuracy": 0.8770363672050246,
+                  "pred_action_std": 0.40315887331962585,
+                  "target_action_std": 0.3941269516944885
+                },
+                "exec16": {
+                  "frames": 9691,
+                  "valid_frames": 9691,
+                  "valid_action_steps": 149056,
+                  "action_normalized_weighted_l1": 0.15942230839261132,
+                  "action_normalized_l1": 0.1736969395867689,
+                  "action_raw_mae": 0.16370290026022072,
+                  "action_arm_mae": 0.16740190800206334,
+                  "action_gripper_mae": 0.14150885497201865,
+                  "gripper_accuracy": 0.9198086625161014,
+                  "pred_action_std": 0.3932481110095978,
+                  "target_action_std": 0.3956241309642792
+                }
+              }
+            }
+          },
+          "overall": {
+            "teacher_forced": {
+              "frame_weighted": {
+                "full": {
+                  "frames": 19832,
+                  "valid_frames": 19832,
+                  "valid_action_steps": 560720,
+                  "action_normalized_weighted_l1": 0.12913264647973743,
+                  "action_normalized_l1": 0.1392097162517083,
+                  "action_raw_mae": 0.14279092138829141,
+                  "action_arm_mae": 0.14835892540457676,
+                  "action_gripper_mae": 0.10938289499364476,
+                  "gripper_accuracy": 0.9151858325010701,
+                  "pred_action_std": 0.4778805077075958,
+                  "target_action_std": 0.49715694785118103
+                },
+                "exec16": {
+                  "frames": 19832,
+                  "valid_frames": 19832,
+                  "valid_action_steps": 299432,
+                  "action_normalized_weighted_l1": 0.10023425006769378,
+                  "action_normalized_l1": 0.10753307686934564,
+                  "action_raw_mae": 0.10716526435568965,
+                  "action_arm_mae": 0.11123045638447933,
+                  "action_gripper_mae": 0.08277411069319382,
+                  "gripper_accuracy": 0.9461196532100777,
+                  "pred_action_std": 0.4745273292064667,
+                  "target_action_std": 0.4916077256202698
+                }
+              },
+              "task_equal": {
+                "full": {
+                  "action_normalized_weighted_l1": 0.1101918902409718,
+                  "action_raw_mae": 0.12342988025966868
+                },
+                "exec16": {
+                  "action_normalized_weighted_l1": 0.0867556782568043,
+                  "action_raw_mae": 0.09454535971661054
+                }
+              }
+            },
+            "no_history": {
+              "frame_weighted": {
+                "full": {
+                  "frames": 19832,
+                  "valid_frames": 19832,
+                  "valid_action_steps": 560720,
+                  "action_normalized_weighted_l1": 0.1566021740684506,
+                  "action_normalized_l1": 0.16972008134723432,
+                  "action_raw_mae": 0.16487687193621867,
+                  "action_arm_mae": 0.16945161842691686,
+                  "action_gripper_mae": 0.1374283933073159,
+                  "gripper_accuracy": 0.911898095306035,
+                  "pred_action_std": 0.46082833409309387,
+                  "target_action_std": 0.49715694785118103
+                },
+                "exec16": {
+                  "frames": 19832,
+                  "valid_frames": 19832,
+                  "valid_action_steps": 299432,
+                  "action_normalized_weighted_l1": 0.1321621540199008,
+                  "action_normalized_l1": 0.14332786014287785,
+                  "action_raw_mae": 0.13591591825270127,
+                  "action_arm_mae": 0.13928773346094844,
+                  "action_gripper_mae": 0.11568502622410114,
+                  "gripper_accuracy": 0.9450459536722862,
+                  "pred_action_std": 0.45126786828041077,
+                  "target_action_std": 0.4916077256202698
+                }
+              },
+              "task_equal": {
+                "full": {
+                  "action_normalized_weighted_l1": 0.14029467663013342,
+                  "action_raw_mae": 0.15076588201623278
+                },
+                "exec16": {
+                  "action_normalized_weighted_l1": 0.12144853896319986,
+                  "action_raw_mae": 0.12908066895385606
+                }
+              }
+            },
+            "mismatched_history": {
+              "frame_weighted": {
+                "full": {
+                  "frames": 19832,
+                  "valid_frames": 19832,
+                  "valid_action_steps": 560720,
+                  "action_normalized_weighted_l1": 0.16624083433010228,
+                  "action_normalized_l1": 0.18779999940923237,
+                  "action_raw_mae": 0.18598016782211058,
+                  "action_arm_mae": 0.18772556704063356,
+                  "action_gripper_mae": 0.1755077710657151,
+                  "gripper_accuracy": 0.8675461906120702,
+                  "pred_action_std": 0.43741077184677124,
+                  "target_action_std": 0.49715694785118103
+                },
+                "exec16": {
+                  "frames": 19832,
+                  "valid_frames": 19832,
+                  "valid_action_steps": 299432,
+                  "action_normalized_weighted_l1": 0.14456776562535675,
+                  "action_normalized_l1": 0.1654751511999211,
+                  "action_raw_mae": 0.16076829552621788,
+                  "action_arm_mae": 0.16036009737859294,
+                  "action_gripper_mae": 0.16321748346086334,
+                  "gripper_accuracy": 0.8837131635897298,
+                  "pred_action_std": 0.4297146797180176,
+                  "target_action_std": 0.4916077256202698
+                }
+              },
+              "task_equal": {
+                "full": {
+                  "action_normalized_weighted_l1": 0.15482058112680339,
+                  "action_raw_mae": 0.1758366528737317
+                },
+                "exec16": {
+                  "action_normalized_weighted_l1": 0.13876404298476108,
+                  "action_raw_mae": 0.1576894515984384
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

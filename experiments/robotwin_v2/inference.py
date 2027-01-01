@@ -118,6 +118,7 @@ class V2Inference:
         self.manager: SubtaskManager | None = None
         self.queue: deque = deque()
         self._last_action: np.ndarray | None = None
+        self._previous_action: np.ndarray | None = None
         if task_name is not None:
             self.set_task(task_name)
 
@@ -146,9 +147,13 @@ class V2Inference:
         self.task_name = task_name
         self.manager = SubtaskManager(plan=plan, **self.manager_options)
         self.queue.clear()
+        self._previous_action = None
+        self._last_action = None
 
     def reset(self) -> None:
         self.queue.clear()
+        self._previous_action = None
+        self._last_action = None
         if self.manager is not None:
             self.manager.reset(self.queue)
 
@@ -169,6 +174,23 @@ class V2Inference:
         frame = torch.from_numpy(rgb_chw(rgb, self.image_size)).unsqueeze(0).unsqueeze(0)
         visual = prepare_siglip_batch(self.backbone, frame)
         state = torch.from_numpy(observation_pose(observation["endpose"])).reshape(1, -1)
+        history: dict[str, Any] = {}
+        if self.policy.uses_action_history:
+            # Teacher forcing at offline evaluation uses the expert previous
+            # command; at deployment this is the last command returned by
+            # ``step``.  The first decision of an episode has no history.
+            if self._previous_action is None:
+                previous = torch.zeros(1, self.policy.action_dim, dtype=torch.float32)
+                previous_mask = torch.tensor([False], dtype=torch.bool)
+            else:
+                previous = torch.from_numpy(
+                    np.asarray(self._previous_action, dtype=np.float32).reshape(1, -1)
+                )
+                previous_mask = torch.tensor([True], dtype=torch.bool)
+            history = {
+                "previous_action": previous.to(self.device),
+                "previous_action_mask": previous_mask.to(self.device),
+            }
         phrases = build_role_phrases(self.plan, step_index)
         tokenizer = getattr(self.backbone, "tokenizer", None)
         if tokenizer is None:
@@ -183,6 +205,7 @@ class V2Inference:
             "role_input_ids": tokenized["input_ids"].to(self.device),
             "role_attention_mask": tokenized["attention_mask"].to(self.device),
             "field_ids": {key: value.to(self.device) for key, value in fields.items()},
+            **history,
         }
         for key in ("pixel_attention_mask", "spatial_shapes"):
             if key in visual:
@@ -194,7 +217,12 @@ class V2Inference:
         return self.policy.predict(**self._model_inputs(observation, step_index))
 
     def predict_chunk(self, observation: Mapping[str, Any]) -> np.ndarray:
-        """Return a denormalized [chunk, 14] action chunk for the current subtask."""
+        """Return a denormalized [chunk, 14] action chunk for the current subtask.
+
+        When the checkpoint enables action history, the chunk is conditioned on
+        the last action returned by ``step`` (or a no-history flag on the first
+        call of an episode).  ``predict_chunk`` itself does not execute actions.
+        """
         if self.plan is None or self.manager is None:
             raise ValueError("Select a plan with set_task/set_plan first")
         if self.manager.done:
@@ -237,7 +265,9 @@ class V2Inference:
                 raise ValueError("observation is required when the action queue is empty")
             actions = self.predict_chunk(observation)
             self.queue.extend(actions[: self.execution_horizon])
-        return self.queue.popleft().copy()
+        action = self.queue.popleft().copy()
+        self._previous_action = action.copy()
+        return action
 
 
 __all__ = ["V2Inference"]

@@ -95,6 +95,23 @@ class RoboTwinDataset(Dataset):
         mask = torch.from_numpy(indices < length)
         # Clamp at the last real action as in LiLa-WAM. Invalid targets are masked.
         actions = torch.from_numpy(self.vectors[start + np.minimum(indices, length - 1), :14])
+        # A1 history: only already-executed expert commands are exposed.
+        # At t=0 there is no previous command (mask=0). The next-action branch
+        # sees the future observation at t+32, so its history is a_{t+31}.
+        previous_index = start + max(t - 1, 0)
+        next_previous_index = start + min(t + h - 1, length - 1)
+        previous_valid = t > 0
+        next_previous_valid = t + h < length
+        previous_action = (
+            torch.from_numpy(np.array(self.vectors[previous_index, :14], dtype=np.float32))
+            if previous_valid
+            else torch.zeros(14, dtype=torch.float32)
+        )
+        next_previous_action = (
+            torch.from_numpy(np.array(self.vectors[next_previous_index, :14], dtype=np.float32))
+            if next_previous_valid
+            else torch.zeros(14, dtype=torch.float32)
+        )
         sample = dict(
             pixel_values=pixels[0],
             future_pixel_values=pixels[1],
@@ -103,6 +120,10 @@ class RoboTwinDataset(Dataset):
             next_action_sequence=actions[h:],
             next_action_mask=mask[h:],
             future_observation_mask=t + h < length,
+            previous_action=previous_action,
+            previous_action_mask=torch.tensor(previous_valid, dtype=torch.bool),
+            next_previous_action=next_previous_action,
+            next_previous_action_mask=torch.tensor(next_previous_valid, dtype=torch.bool),
             task_id=task_id,
         )
         if self.use_proprio:
