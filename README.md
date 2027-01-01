@@ -100,13 +100,17 @@ progress head plus subtask manager. The geometry adapter, hand-written phase
 machine and low-rank adapter are removed from the V2 path; legacy experiments and
 checkpoints remain intact for reproduction.
 
-The current release is the core architecture and verification scaffold: structured
-bimanual task schema, SigLIP 2 FixRes and NaFlex backbones, progressive-unfreezing
-config/trainer, plan-conditioned data wrapper, 37 V2 tests, tiny-SigLIP smoke, and
-real-weight probes. No RoboTwin data, simulator or checkpoint exists locally yet,
-so no RoboTwin closed-loop V2 result is claimed. The downloaded 224 checkpoint is
-a FixRes SigLIP 2 model (375M parameters; `SiglipModel` format) and is loaded
-offline; the audit documents the exact API and EOS-pooling requirement.
+The current release includes the core architecture, a plan-conditioned
+`V2Inference` adapter, an offline Qwen V2 planner, and a four-task real-data
+development subset (`click_bell`, `handover_block`, `place_a2b_left`,
+`turn_switch`; 196 clean episodes / 25,065 retained frames). The real subset has
+a built cache and draft task plans, and both a stage-1 training smoke and
+checkpoint inference have run; 44 V2 tests pass (185 with the legacy suites).
+This is not the full 35-task training or a formal benchmark: there is no
+RoboTwin simulator on this machine, so no closed-loop V2 success rate is claimed.
+The downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;
+`SiglipModel` format) and is loaded offline; the audit documents the exact API
+and EOS-pooling requirement.
 
 See the [V2 guide](experiments/robotwin_v2/README.md), the
 [RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the

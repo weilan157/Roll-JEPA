@@ -41,12 +41,28 @@ V2 策略不接收 task ID；训练/推理时每个样本必须关联一个当�
 
 - **尚未冻结 RoboTwin 50 任务的正式 plan 表。** RoboTwin 数据/任务语义审计是
   训练前的必要步骤；`robotwin_task_plans.json` 必须经过逐任务人工审查后再提交。
-- 本目录先提供：
-  - `example_handover_plan.json`：用户方案中 handover 示例的可解析样例（仅作格式
-    参考，不代表 RoboTwin 具体场景）；
-  - `README.md`：标签协议。
-- 在 `plans/robotwin_task_plans.json` 存在并通过 `schema.load_plan_table` 校验之前，
-  `train_v2.py` 会报错而不是静默使用不完整标签。
+- 已提交 **4 任务开发子集**的 `robotwin_task_plans_subset.json`：
+  - `click_bell`、`turn_switch`：单步 `press`，`arm: both`（真实 clean 示范中
+    任一只手臂都可能执行，见 `results/real_subset_smoke.json` 的臂分布）；
+  - `place_a2b_left`：`pick → place(left_of)`，`arm: both`（`appropriate arm`
+    随场景变化；object A/B 为开放占位短语，需后续按场景审计）；
+  - `handover_block`：`pick(left) → handover → place(right)`，与官方任务页面和
+    策略对应的夹爪事件一致。
+  - 其中 handover/click_bell/turn_switch 标记为 `draft-reviewed`，
+    place_a2b_left 仍为 `draft`；它们只用于打通真实数据训练链路，不能当作
+    正式 benchmark 标签。
+- `example_handover_plan.json`：用户方案中 handover 示例的可解析样例。
+- 在完整 `plans/robotwin_task_plans.json` 存在并通过 `schema.load_plan_table`
+  校验之前，全量训练脚本会报错而不是静默使用不完整标签；子集训练显式指向
+  `robotwin_task_plans_subset.json`。
+
+### `arm: both` 的语义
+
+V2 schema 第一版只有 `left/right/both`，其中 `both` 有两种含义：**任一臂均可**
+（如 click_bell、turn_switch、place_a2b_left）或**双臂协同**（如 handover、
+lift）。这两种情况目前共用 token，后续需要增加显式 `arm_mode`/`either|cooperative`
+字段或由计划标注约定区分。真实示范审计显示 click_bell、turn_switch、
+place_a2b_left 的臂选择在 episode 间变化，因此不能凭任务名写死单臂。
 
 ## 3. 建议的标注流程
 

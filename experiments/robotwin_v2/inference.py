@@ -1,0 +1,243 @@
+"""V2 RoboTwin inference adapter (plan-conditioned, no task IDs).
+
+Mirrors the small public surface of ``benchmarks.robotwin.policy.RobotWinInference``
+(``reset``, ``set_task``-like plan selection, ``predict_chunk``, ``step``) so a
+future V2 evaluation script can reuse the same action-queue/horizon protocol.
+Unlike the legacy policy, a task is selected by a structured plan registry and
+unseen task names are allowed as long as a plan is provided.  The learned
+progress head is off by default because the first V2 release has no progress
+labels yet; enable it explicitly once a progress checkpoint exists.
+"""
+
+from __future__ import annotations
+
+from collections import deque
+from pathlib import Path
+from typing import Any, Mapping
+
+import numpy as np
+import torch
+
+from .checkpoint import load_v2_checkpoint
+from .image import prepare_siglip_batch
+from .policy import RollJEPAV2Policy
+from .progress import ProgressEvent, SubtaskManager
+from .schema import TaskPlan, load_plan_table
+from .text import (
+    build_role_phrases,
+    collate_field_ids,
+    field_ids_for_step,
+    tokenize_role_phrases,
+)
+from utils.robotwin_inputs import observation_pose, rgb_chw
+
+
+def _cfg(config: Any, dotted: str, default: Any = None) -> Any:
+    current = config
+    for part in dotted.split("."):
+        if current is None:
+            return default
+        if hasattr(current, "get"):
+            current = current.get(part, None)
+        else:
+            current = getattr(current, part, None)
+    return default if current is None else current
+
+
+class V2Inference:
+    """Plan-conditioned closed-loop policy wrapper for RoboTwin evaluation.
+
+    ``plans`` may be a mapping ``{task_name: TaskPlan}`` or a JSON path.  A V2
+    checkpoint stores its tokenizer/processor via the local SigLIP path; pass
+    ``policy``/``backbone`` explicitly for tests or custom deployments.
+    """
+
+    def __init__(
+        self,
+        checkpoint_path: str | Path | None = None,
+        *,
+        policy: RollJEPAV2Policy | None = None,
+        backbone: Any | None = None,
+        config: Any | None = None,
+        plans: Mapping[str, TaskPlan] | str | Path | None = None,
+        task_name: str | None = None,
+        device: str | torch.device | None = None,
+        execution_horizon: int | None = None,
+        progress_enabled: bool = False,
+        manager_options: Mapping[str, Any] | None = None,
+        metadata: Mapping[str, Any] | None = None,
+    ) -> None:
+        self.device = torch.device(
+            device or ("cuda" if torch.cuda.is_available() else "cpu")
+        )
+        self.metadata = dict(metadata or {})
+        if policy is None:
+            if checkpoint_path is None:
+                raise ValueError("Provide checkpoint_path or an explicit policy")
+            policy, payload = load_v2_checkpoint(
+                checkpoint_path,
+                backbone=backbone,
+                config=config,
+                device=self.device,
+            )
+            self.config = payload.get("config") or config
+            self.metadata = {**self.metadata, **dict(payload.get("metadata") or {})}
+        else:
+            self.config = config if config is not None else {}
+        self.policy = policy.to(self.device).eval()
+        self.backbone = backbone if backbone is not None else policy.backbone
+        self.camera_names = list(_cfg(self.config, "dataset.camera_names", ["head_camera"]))
+        if len(self.camera_names) != 1:
+            raise ValueError("V2Inference supports exactly one head camera")
+        self.image_size = tuple(_cfg(self.config, "dataset.image_size", [320, 240]))
+        self.role_max_length = int(_cfg(self.config, "dataset.role_max_length", 64))
+        horizon = (
+            int(execution_horizon)
+            if execution_horizon is not None
+            else int(_cfg(self.config, "inference.action_execution_horizon", 16))
+        )
+        if not 1 <= horizon <= self.policy.action_chunk_size:
+            raise ValueError(
+                f"execution_horizon must be in [1, {self.policy.action_chunk_size}], got {horizon}"
+            )
+        self.execution_horizon = horizon
+        self.progress_enabled = bool(progress_enabled)
+        progress_cfg = _cfg(self.config, "inference.progress", {}) or {}
+        options = {
+            "max_retries": int(progress_cfg.get("max_retries", 1)),
+            "success_threshold": float(progress_cfg.get("success_threshold", 0.5)),
+            "failure_threshold": float(progress_cfg.get("failure_threshold", 0.5)),
+            "success_patience": int(progress_cfg.get("success_patience", 2)),
+            "failure_patience": int(progress_cfg.get("failure_patience", 2)),
+        }
+        options.update(dict(manager_options or {}))
+        self.manager_options = options
+        self.plans: dict[str, TaskPlan] = self._load_plans(plans)
+        self.task_name: str | None = None
+        self.plan: TaskPlan | None = None
+        self.manager: SubtaskManager | None = None
+        self.queue: deque = deque()
+        self._last_action: np.ndarray | None = None
+        if task_name is not None:
+            self.set_task(task_name)
+
+    @staticmethod
+    def _load_plans(plans: Mapping[str, TaskPlan] | str | Path | None) -> dict[str, TaskPlan]:
+        if plans is None:
+            return {}
+        if isinstance(plans, (str, Path)):
+            path = Path(plans)
+            if not path.exists():
+                raise FileNotFoundError(f"Plan table not found: {path}")
+            return load_plan_table(str(path))
+        return {str(name): plan for name, plan in plans.items()}
+
+    def set_task(self, task_name: str) -> None:
+        """Select a plan by task name; unseen names are allowed if a plan exists."""
+        if task_name not in self.plans:
+            raise KeyError(
+                f"No structured plan registered for task {task_name!r}. "
+                "Add it to the plan registry or call set_plan(plan)."
+            )
+        self.set_plan(self.plans[task_name], task_name=task_name)
+
+    def set_plan(self, plan: TaskPlan, *, task_name: str | None = None) -> None:
+        self.plan = plan
+        self.task_name = task_name
+        self.manager = SubtaskManager(plan=plan, **self.manager_options)
+        self.queue.clear()
+
+    def reset(self) -> None:
+        self.queue.clear()
+        if self.manager is not None:
+            self.manager.reset(self.queue)
+
+    @property
+    def done(self) -> bool:
+        return bool(self.manager is not None and self.manager.done)
+
+    @property
+    def current_subtask(self):
+        return None if self.manager is None else self.manager.current_subtask
+
+    # ------------------------------------------------------------------
+    def _model_inputs(self, observation: Mapping[str, Any], step_index: int) -> dict[str, Any]:
+        if self.plan is None:
+            raise ValueError("Select a plan with set_task/set_plan first")
+        camera = self.camera_names[0]
+        rgb = observation["observation"][camera]["rgb"]
+        frame = torch.from_numpy(rgb_chw(rgb, self.image_size)).unsqueeze(0).unsqueeze(0)
+        visual = prepare_siglip_batch(self.backbone, frame)
+        state = torch.from_numpy(observation_pose(observation["endpose"])).reshape(1, -1)
+        phrases = build_role_phrases(self.plan, step_index)
+        tokenizer = getattr(self.backbone, "tokenizer", None)
+        if tokenizer is None:
+            raise ValueError("SigLIP tokenizer is required for V2 inference")
+        tokenized = tokenize_role_phrases(
+            tokenizer, [phrases], max_length=self.role_max_length
+        )
+        fields = collate_field_ids([field_ids_for_step(self.plan.task_at(step_index))])
+        inputs: dict[str, Any] = {
+            "pixel_values": visual["pixel_values"],
+            "state": state.to(self.device, non_blocking=True),
+            "role_input_ids": tokenized["input_ids"].to(self.device),
+            "role_attention_mask": tokenized["attention_mask"].to(self.device),
+            "field_ids": {key: value.to(self.device) for key, value in fields.items()},
+        }
+        for key in ("pixel_attention_mask", "spatial_shapes"):
+            if key in visual:
+                inputs[key] = visual[key]
+        return inputs
+
+    @torch.inference_mode()
+    def _predict(self, observation: Mapping[str, Any], step_index: int) -> dict[str, Any]:
+        return self.policy.predict(**self._model_inputs(observation, step_index))
+
+    def predict_chunk(self, observation: Mapping[str, Any]) -> np.ndarray:
+        """Return a denormalized [chunk, 14] action chunk for the current subtask."""
+        if self.plan is None or self.manager is None:
+            raise ValueError("Select a plan with set_task/set_plan first")
+        if self.manager.done:
+            # Evaluation success should already have fired; keep a safe finite
+            # chunk rather than switching plans or crashing the worker.
+            if self._last_action is not None:
+                return self._last_action.copy()
+            return np.zeros(
+                (self.policy.action_chunk_size, self.policy.action_dim), dtype=np.float32
+            )
+        step_index = self.manager.current_step_index
+        output = self._predict(observation, step_index)
+        if self.progress_enabled and output.get("progress") is not None:
+            event = self.manager.update(output["progress"], self.queue)
+            if event in (ProgressEvent.ADVANCE, ProgressEvent.RETRY, ProgressEvent.REPLAN):
+                if self.manager.done:
+                    action = output["action"]
+                else:
+                    output = self._predict(observation, self.manager.current_step_index)
+                    action = output["action"]
+            else:
+                action = output["action"]
+        else:
+            action = output["action"]
+        actions = self.policy.denormalize_action(action)[0].float().cpu().numpy()
+        if not np.isfinite(actions).all():
+            raise ValueError("V2 policy produced non-finite qpos commands")
+        self._last_action = actions
+        return actions
+
+    def step(
+        self,
+        observation: Mapping[str, Any] | None,
+        instruction: str | None = None,
+    ) -> np.ndarray:
+        """Execute one action; replans when the queue is empty (16-step default)."""
+        del instruction  # the structured plan registry is the condition
+        if not self.queue:
+            if observation is None:
+                raise ValueError("observation is required when the action queue is empty")
+            actions = self.predict_chunk(observation)
+            self.queue.extend(actions[: self.execution_horizon])
+        return self.queue.popleft().copy()
+
+
+__all__ = ["V2Inference"]

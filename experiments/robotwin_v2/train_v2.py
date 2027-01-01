@@ -25,6 +25,36 @@ def _set_requires_grad(module: torch.nn.Module, value: bool) -> None:
         parameter.requires_grad = value
 
 
+_PATH_KEYS = (
+    "dataset.dataset_dir",
+    "dataset.norm_stats_path",
+    "dataset.index_path",
+    "dataset.vectors_path",
+    "dataset.plans_path",
+    "model.siglip.path",
+    "training.progress_labels_path",
+)
+
+
+def resolve_config_paths(config: Any) -> Any:
+    """Return a copy of the config with asset paths made absolute.
+
+    Checkpoints must survive evaluation workers changing the working directory
+    to the RoboTwin checkout, so saved configs cannot carry repo-relative data,
+    normalization or SigLIP paths.
+    """
+    resolved = OmegaConf.create(OmegaConf.to_container(config, resolve=True))
+    for key in _PATH_KEYS:
+        value = OmegaConf.select(resolved, key)
+        if value is None or str(value).strip() in ("", "null", "None"):
+            continue
+        path = Path(str(value)).expanduser()
+        if not path.is_absolute():
+            path = (Path.cwd() / path).resolve()
+        OmegaConf.update(resolved, key, str(path), merge=False)
+    return resolved
+
+
 def stage_schedule(config: Any) -> list[dict[str, Any]]:
     """Return 1-indexed epoch ranges for each progressive-unfreezing stage."""
     stages = list(config.training.stages)
@@ -255,6 +285,7 @@ def main() -> None:
     config = OmegaConf.load(args.config)
     if args.plans is not None:
         config.dataset.plans_path = args.plans
+    checkpoint_config = resolve_config_paths(config)
     device = torch.device(
         args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     )
@@ -393,7 +424,7 @@ def main() -> None:
                 save_v2_checkpoint(
                     checkpoint_path,
                     policy,
-                    config,
+                    checkpoint_config,
                     metadata={
                         "stage": stage["name"],
                         "epoch": epoch,
@@ -403,6 +434,7 @@ def main() -> None:
                         ),
                         "dataset_frames": len(dataset),
                         "tasks": dataset.task_names,
+                        "plans_path": str(OmegaConf.select(checkpoint_config, "dataset.plans_path")),
                     },
                     optimizer=optimizer,
                     scheduler=scheduler,
@@ -423,6 +455,7 @@ __all__ = [
     "build_scheduler",
     "parameter_groups",
     "prepare_batch",
+    "resolve_config_paths",
     "stage_schedule",
     "sync_frozen_eval",
 ]

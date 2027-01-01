@@ -1,0 +1,105 @@
+{
+  "model": "/home/weiqi/models/Qwen3.5-2B",
+  "notes": "raw Qwen outputs, human review still required; Qwen is an offline planner and receives no action gradients",
+  "items": [
+    {
+      "instruction": "Click the bell's top center on the table.",
+      "latency_ms": 3432.3244069998964,
+      "prompt_tokens": 778,
+      "generated_tokens": 64,
+      "raw_output": "{\n  \"goal\": \"click the bell\",\n  \"steps\": [\n    {\n      \"skill\": \"press\",\n      \"arm\": \"both\",\n      \"source\": \"bell\",\n      \"gripper\": \"close\"\n    }\n  ]\n}",
+      "plan": {
+        "version": "roll_jepa.v2.task_plan.v1",
+        "goal": "click the bell",
+        "steps": [
+          {
+            "skill": "press",
+            "arm": "both",
+            "source": "bell",
+            "target": "none",
+            "relation": "none",
+            "direction": "none",
+            "from_arm": "none",
+            "to_arm": "none",
+            "gripper": "close",
+            "speed": null
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Hand the red block from the left arm to the right arm and place it on the blue pad.",
+      "latency_ms": 4927.600641000026,
+      "prompt_tokens": 788,
+      "generated_tokens": 188,
+      "raw_output": "{\n  \"goal\": \"hand the red block from the left arm to the right arm and place it on the blue pad\",\n  \"steps\": [\n    {\n      \"skill\": \"pick\",\n      \"arm\": \"left\",\n      \"source\": \"red block\",\n      \"gripper\": \"close\"\n    },\n    {\n      \"skill\": \"handover\",\n      \"arm\": \"both\",\n      \"source\": \"red block\",\n      \"from_arm\": \"left\",\n      \"to_arm\": \"right\"\n    },\n    {\n      \"skill\": \"place\",\n      \"arm\": \"right\",\n      \"source\": \"red block\",\n      \"target\": \"blue pad\",\n      \"relation\": \"on\",\n      \"gripper\": \"open\"\n    }\n  ]\n}",
+      "plan": {
+        "version": "roll_jepa.v2.task_plan.v1",
+        "goal": "hand the red block from the left arm to the right arm and place it on the blue pad",
+        "steps": [
+          {
+            "skill": "pick",
+            "arm": "left",
+            "source": "red block",
+            "target": "none",
+            "relation": "none",
+            "direction": "none",
+            "from_arm": "none",
+            "to_arm": "none",
+            "gripper": "close",
+            "speed": null
+          },
+          {
+            "skill": "handover",
+            "arm": "both",
+            "source": "red block",
+            "target": "none",
+            "relation": "none",
+            "direction": "none",
+            "from_arm": "left",
+            "to_arm": "right",
+            "gripper": "none",
+            "speed": null
+          },
+          {
+            "skill": "place",
+            "arm": "right",
+            "source": "red block",
+            "target": "blue pad",
+            "relation": "on",
+            "direction": "none",
+            "from_arm": "none",
+            "to_arm": "none",
+            "gripper": "open",
+            "speed": null
+          }
+        ]
+      }
+    },
+    {
+      "instruction": "Use the robotic arm to click the switch.",
+      "latency_ms": 1798.3343430000787,
+      "prompt_tokens": 777,
+      "generated_tokens": 64,
+      "raw_output": "{\n  \"goal\": \"click the switch\",\n  \"steps\": [\n    {\n      \"skill\": \"press\",\n      \"arm\": \"both\",\n      \"source\": \"switch\",\n      \"gripper\": \"close\"\n    }\n  ]\n}",
+      "plan": {
+        "version": "roll_jepa.v2.task_plan.v1",
+        "goal": "click the switch",
+        "steps": [
+          {
+            "skill": "press",
+            "arm": "both",
+            "source": "switch",
+            "target": "none",
+            "relation": "none",
+            "direction": "none",
+            "from_arm": "none",
+            "to_arm": "none",
+            "gripper": "close",
+            "speed": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "click_bell": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "click the bell",
+    "steps": [
+      {
+        "skill": "press",
+        "arm": "both",
+        "source": "bell",
+        "gripper": "close"
+      }
+    ],
+    "metadata": {
+      "status": "draft-reviewed",
+      "evidence": "RoboTwin task page: click the bell's top center; real clean demos use left or right arm and close the gripper first."
+    }
+  },
+  "handover_block": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "hand the red block from the left arm to the right arm and place it on the blue pad",
+    "steps": [
+      {
+        "skill": "pick",
+        "arm": "left",
+        "source": "red block",
+        "gripper": "close"
+      },
+      {
+        "skill": "handover",
+        "arm": "both",
+        "source": "red block",
+        "from_arm": "left",
+        "to_arm": "right"
+      },
+      {
+        "skill": "place",
+        "arm": "right",
+        "source": "red block",
+        "target": "blue pad",
+        "relation": "on",
+        "gripper": "open"
+      }
+    ],
+    "metadata": {
+      "status": "draft-reviewed",
+      "evidence": "RoboTwin task page and issue #507: left arm grasps red block, hands it to right arm, right arm places it on the blue pad."
+    }
+  },
+  "place_a2b_left": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "place object A on the left of object B",
+    "steps": [
+      {
+        "skill": "pick",
+        "arm": "both",
+        "source": "object A",
+        "gripper": "close"
+      },
+      {
+        "skill": "place",
+        "arm": "both",
+        "source": "object A",
+        "target": "object B",
+        "relation": "left_of",
+        "gripper": "open"
+      }
+    ],
+    "metadata": {
+      "status": "draft",
+      "evidence": "RoboTwin task page: use appropriate arm to place object A on the left of object B; object A/B instances vary by episode, so arm=both."
+    }
+  },
+  "turn_switch": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "click the switch",
+    "steps": [
+      {
+        "skill": "press",
+        "arm": "both",
+        "source": "switch",
+        "gripper": "close"
+      }
+    ],
+    "metadata": {
+      "status": "draft-reviewed",
+      "evidence": "RoboTwin task page: use the robotic arm to click the switch; demos use one arm and close the gripper before clicking."
+    }
+  }
+}

@@ -24,17 +24,28 @@
   checkpoint 保存加载、配置构建）。
 - [x] 源任务训练脚手架：RoboTwin 数据包装器、结构化 plan 表、阶段式解冻与
   分组学习率、SigLIP 图像预处理接入、官方评测/未知任务盲测仍待接入真实数据。
-- [x] CPU 单测（37 个 V2 测试，随机 tiny SigLIP，不依赖预训练权重）与完整 V2
-  smoke；全仓测试（旧 LIBERO/Qwen + V2）**178 passed**。
+- [x] CPU 单测（44 个 V2 测试，随机 tiny SigLIP，不依赖预训练权重）与完整 V2
+  smoke；全仓测试（旧 LIBERO/Qwen + V2）**185 passed**。
 - [x] 两份基础设施审计：`ROBOTWIN_AUDIT.md`（数据/训练/评测接口、任务划分提案）
   与 `SIGLIP_AUDIT.md`（真实 224 权重加载、FixRes/NaFlex API、EOS 池化、
   参数/冻结）；真实 SigLIP 权重已下载到 `/home/weiqi/models/SigLIP2-base`。
 - [x] 真实 SigLIP 权重上的 V2 前向/反传/延迟/显存 probe（`probe_siglip.py` +
-  分阶段训练 step probe；结果见 §5.3；仍只是单步/短测，不是完整训练基准）。
+  分阶段训练 step probe；结果见 §5.2；仍只是单步/短测，不是完整训练基准）。
+- [x] **真实 RoboTwin 4 任务开发子集**：`click_bell`、`handover_block`、
+  `place_a2b_left`、`turn_switch`（clean：196 episodes / 25,065 retained frames；
+  archives 13 GB，解压 15 GB），构建了 V2 专用 cache 和结构化 plan 表；
+  真实数据 V2 训练 smoke 与 checkpoint 推理均跑通（§5.3）。
+- [x] V2 推理适配器 `inference.py`：按 plan 注册表选任务（允许未见任务名）、
+  SigLIP 预处理、16 步 action queue、可选 Progress Head 阶段切换；已验证
+  从另一个工作目录加载训练 checkpoint 并输出有限动作块。
+- [x] Qwen V2 规划器 `planner.py`：bimanual prompt + 严格 JSON 解析；在真实
+  Qwen3.5-2B 上对 click_bell、handover_block、turn_switch 三条指令均得到
+  合法且语义正确的计划（§5.3；仍需人工复核）。
 
-本轮**没有**执行完整 RoboTwin 训练或闭环评测，原因见 §5 资产审计：本机没有
-RoboTwin HDF5 演示、缓存、仿真器或参考 checkpoint，且训练数据约 500 GiB；
-SigLIP 权重虽然已就绪，但真实 RoboTwin 训练仍需要数据/plan/进度标签。
+本轮**没有**执行完整 50 任务训练、progress 标签训练或 RoboTwin 闭环评测：
+本机仍没有 SAPIEN/RoboTwin 仿真器；4 任务子集仅用于打通数据与训练链路，
+不是正式 Benchmark A/B/C/D。SigLIP 权重、4 任务 clean cache、checkpoint 和
+两份审计均已就绪，下一步可直接扩展数据与训练。
 
 ## 2. 架构与用户方案的对应关系
 
@@ -172,11 +183,17 @@ future observation (SigLIP scene + future state) ──────────�
 | [smoke_v2.py](smoke_v2.py) | 随机 tiny SigLIP 的端到端前向/反传/checkpoint smoke |
 | [probe_siglip.py](probe_siglip.py) | 真实 SigLIP 权重 + V2 policy 的延迟/显存/前向反传探针 |
 | [stage_probe.py](stage_probe.py) | 真实 SigLIP 下 stage-1/2/3 单步显存/耗时探针 |
+| [inference.py](inference.py) | plan 条件化的 RoboTwin V2 推理适配器（16 步 queue、可选 progress） |
+| [planner.py](planner.py) | Qwen V2 bimanual planner prompt/JSON 解析/可选本地生成器 |
 | [results/first_probe_siglip.json](results/first_probe_siglip.json) | 首次真实权重探针的可复现结果记录 |
+| [results/real_subset_smoke.json](results/real_subset_smoke.json) | 4 任务真实子集、训练 smoke 与推理验证记录 |
+| [results/qwen_planner_probe.json](results/qwen_planner_probe.json) | Qwen V2 planner 三条真实指令的输出与延迟 |
 | [configs/robotwin_v2.yaml](configs/robotwin_v2.yaml) | 第一版参考超参与阶段训练配置 |
+| [configs/robotwin_v2_subset.yaml](configs/robotwin_v2_subset.yaml) | 4 任务真实开发子集配置（clean） |
 | [robotwin_b_split.json](robotwin_b_split.json) | 未验证的 35/5/10 任务划分提案（待真实数据审计后冻结） |
+| [plans/robotwin_task_plans_subset.json](plans/robotwin_task_plans_subset.json) | 4 任务子集的 draft/draft-reviewed 结构化计划 |
 | [plans/](plans/) | 结构化任务计划与标签协议（见 plans/README.md） |
-| [tests/](tests/) | CPU 单测（tiny SigLIP，无预训练权重依赖） |
+| [tests/](tests/) | CPU 单测（tiny SigLIP，无预训练权重依赖；含推理/规划器测试） |
 | [ROBOTWIN_AUDIT.md](ROBOTWIN_AUDIT.md) | 现有 RoboTwin 数据/训练/评测接口审计（由审计任务产出） |
 | [SIGLIP_AUDIT.md](SIGLIP_AUDIT.md) | SigLIP 2 权重、API、延迟/显存审计（由审计任务产出） |
 
@@ -267,20 +284,81 @@ backward（不含 optimizer step）。结果（`results/first_probe_siglip.json`
 stage-3 单步是可行的**，并且 stage-1/2 显存余量充足。完整 bench 脚本（包含 bf16/
 fp32、CPU、vision 末 4 层训练的更长测量）仍在审计目录中，尚未完整运行。
 
-### 5.3 尚未完成（下一阶段）
+### 5.3 真实 RoboTwin 子集、训练 smoke 与规划/推理验证
 
-1. **真实 RoboTwin 数据接入与首轮真实训练**：下载少量任务、运行
-   `benchmarks.robotwin.prepare` 构建小 cache，审计语言/技能边界，补齐
-   `plans/robotwin_task_plans.json`；在真实缓存上跑 `train_v2.py` smoke。
-2. **Qwen 规划器**：旧 Qwen backend 输出旧 schema；需要接入 V2 bimanual planner
-   提示词/解析与人工审查（约定输出 `TaskPlan` JSON，不得直接相信模型输出）。
+**数据与 plans（开发子集，不是正式 benchmark）**：下载并准备了
+`click_bell`、`handover_block`、`place_a2b_left`、`turn_switch` 四个任务的 clean
+场景（archives 约 13 GB，解压约 15 GB；cache 约 3 MB）：
+**196 episodes / 25,065 retained frames**。从真实 HDF5 审计得到的臂使用：
+`click_bell` 左 19 / 右 31；`place_a2b_left` 左 25 / 右 24；`turn_switch` 左 26 /
+右 22；`handover_block` 为左抓→右接→右放（左右夹爪闭合区间重叠）。因此前三个
+任务 plans 暂用 `arm: both`（表示任一臂可执行），handover 使用显式 left→right；
+`plans/robotwin_task_plans_subset.json` 中 handover/click_bell/turn_switch 为
+draft-reviewed，place_a2b_left 仍为 draft。`train_v2.py` 已实际读入该表并训练；
+完整 50 任务 plan 表仍需人工审查。
+
+**真实数据训练 smoke**（`configs/robotwin_v2_subset.yaml`，SigLIP FixRes 权重，
+stage-1 冻结 vision/text，batch=2，bf16 autocast）：
+
+```bash
+.venv/bin/python -m experiments.robotwin_v2.train_v2 \
+  --config experiments/robotwin_v2/configs/robotwin_v2_subset.yaml \
+  --run_name robotwin_v2_subset_smoke --max_batches 4 --stop_epoch 1 \
+  --batch_size 2 --num_workers 0
+```
+
+- 结果：step 1 loss **1.49669**（action 0.6059 / next_action 0.5654 / JEPA
+  0.6507），4 批 epoch 均值 **1.35811**；stage-1 可训练参数 16.86M。
+- 一次真实 batch=2 的 forward+backward 实测 **0.57 s**，峰值 **~1.57 GB**；
+  单个 epoch 末保存 checkpoint 约 1.6 GB，短 smoke 的墙钟时间主要耗在
+  checkpoint 写盘（4 批那次 stage 共 ~40 s，2 批 ~17 s）。
+- 训练日志中初始 LR 显示为 5e-6，是 `warmup_steps=20` 在 step 0 的 warmup；
+  后续会升到阶段配置的 1e-4。
+- checkpoint 已把数据/归一化/计划/SigLIP 路径解析为**绝对路径**，以适配评测
+  子进程 `chdir` 到 RoboTwin 根目录；验证从 `/tmp` 加载 checkpoint 成功。
+
+**推理 smoke**：用真实训练得到的 checkpoint + `robotwin_task_plans_subset.json`
+在 `/tmp` 工作目录下对 cache 中的真实 `click_bell` 帧执行 `V2Inference`：
+输出动作块 **[32,14]、全部有限**，`step` 后 queue 剩余 15（execution horizon 16）。
+当前 `progress_enabled=False`（progress 头无标签，未训练）；不会随机切换阶段。
+命令/结果见 `results/real_subset_smoke.json` 与 `results/qwen_planner_probe.json`。
+
+**Qwen V2 planner 实测**（真实 `/home/weiqi/models/Qwen3.5-2B`；离线，不反传）：
+
+| 指令 | 解析结果 | 延迟 |
+| --- | --- | ---: |
+| Click the bell's top center on the table. | `press(both, bell, gripper=close)` | 3.43 s |
+| Hand the red block … place it on the blue pad. | `pick(left)→handover→place(right)` | 4.93 s |
+| Use the robotic arm to click the switch. | `press(both, switch, gripper=close)` | 1.80 s |
+
+第二次 prompt 修订加入了“click/press 不额外加 pick/move”“handover 恰好三步”等
+约束后，3 条指令均通过 schema 且语义符合任务页面；原始输出、token 数与延迟记录
+在 `results/qwen_planner_probe.json`。仍需人工复核，且当前未安装
+`causal-conv1d`/`flash-linear-attention`，Qwen 单次 2–5 s 只能离线规划。
+本地生成器通过 `QwenPlanGenerator.generate()` 返回 `PlanGeneration`；解析器
+`parse_plan_output()` 支持代码块/附带说明文字的 JSON 提取。
+
+### 5.4 尚未完成（下一阶段）
+
+1. **完整 35 任务训练与正式评测**：当前只跑通 4 任务 clean 开发子集（196
+   episodes / 25,065 frames）；下一步下载 35 个训练任务（archives 约 155.5 GiB，
+   另需 HDF5/cache/仿真器预算），准备 `data_mode: both`，按 35/5/10 冻结划分
+   训练并保存可复现配置。正式训练前应估清 1.6 GB/checkpoint 的存储预算与保存
+   间隔。
+2. **完整 50 任务 plan 表与人工审查**：当前只有 4 任务子集的 draft/draft-reviewed
+   计划；`plans/robotwin_task_plans.json` 仍待编写、审查和覆盖校验。Qwen V2
+   planner（`planner.py`）已可用，但输出仍需人工复核，且未接入场景图像/物体
+   清单上下文；`robotwin_b_split.json` 的 35/5/10 仍是未验证提案。
 3. **Progress 标签与训练**：需要专家轨迹的阶段边界、失败轨迹和人工抽查；
-   目前只提供头、管理器与标签生成工具，尚未在 RoboTwin 上生成标签。
-4. **Benchmark A/B/C/D**：旧任务 ID 基线回归、35/5/10 未见任务划分（待审计后
-   冻结）、语言改写/反事实、0/1/3/5/10-shot；本轮未运行。
-5. **SigLIP 真实权重闭环**：权重已下载并完成 API/参数/冻结审计；下一步运行
-   `probe_siglip.py` 取得真实延迟/显存，并在真实数据 cache 上做冻结特征/
-   小 batch 训练验证，再扩展到完整训练。本报告不声称未测得的延迟数字。
+   目前只提供头、管理器与标签生成工具，尚未在 RoboTwin 上生成标签；
+   `progress_enabled=False`，progress 头未训练。
+4. **RoboTwin 闭环与 Benchmark A/B/C/D**：`V2Inference` 已实现并做过 checkpoint
+   推理 smoke，但还没有把 `eval_robotwin_roll_jepa.py` 的评测循环接到 V2
+   （需要仿真器/任务指令/plan 注册表）；本机无 SAPIEN/RoboTwin，因此没有
+   任何闭环成功率、语言改写/反事实或 few-shot 结果。
+5. **SigLIP 完整基准与训练预算**：已完成权重/API/冻结审计和首批单步/短测；
+   `SIGLIP_AUDIT.md` §9 的完整 `bench.py`（fp32/bf16、CPU、末 4 层训练）尚未
+   全跑；真实长时吞吐、多 worker 数据加载与长时稳定性未知。
 6. **灵巧手**：本版只做 RoboTwin 双臂夹爪；未来按 §3.3 的共享主干 + 机器人专属
    输入/输出适配扩展，不提前构建未验证的多指控制。
 7. **多时域 JEPA、EMA target encoder、在线 MPC**：模块支持多 horizon；数据与
@@ -299,14 +377,33 @@ cd /home/weiqi/Roll-JEPA
   --siglip /home/weiqi/models/SigLIP2-base --device cuda
 ```
 
-真实训练（需要先准备数据与 plan 表）：
+真实数据开发子集（4 任务 clean；已下载并构建）：先准备 cache / plan，再训练：
+
+```bash
+# 已完成的步骤（重跑会重新校验/重建；archives 约 13 GB）
+.venv/bin/python -m benchmarks.robotwin.download \
+  --config experiments/robotwin_v2/configs/robotwin_v2_subset.yaml \
+  --archives data/robotwin_v2_archives \
+  --tasks click_bell handover_block place_a2b_left turn_switch
+.venv/bin/python -m benchmarks.robotwin.prepare \
+  --config experiments/robotwin_v2/configs/robotwin_v2_subset.yaml
+
+# 真实数据 stage-1 训练 smoke（batch=2，4 批，stage-1 冻结 vision/text）
+.venv/bin/python -m experiments.robotwin_v2.train_v2 \
+  --config experiments/robotwin_v2/configs/robotwin_v2_subset.yaml \
+  --run_name robotwin_v2_subset_smoke --max_batches 4 --stop_epoch 1 \
+  --batch_size 2 --num_workers 0
+```
+
+完整 50 任务训练（后续，需要先准备 35 任务 cache、完整 plan 表与数据预算）：
 
 ```bash
 .venv/bin/python -m experiments.robotwin_v2.train_v2 \
   --config experiments/robotwin_v2/configs/robotwin_v2.yaml \
-  --run_name robotwin_v2_smoke --batch_size 4 --max_batches 2 --stop_epoch 1
+  --run_name robotwin_v2 --batch_size 4 --max_batches 2 --stop_epoch 1   # smoke 示例
 ```
 
-闭环评测（下一阶段）：需要在 RoboTwin 仿真环境中实现与 `RobotWinInference` 对齐的
-V2 推理适配器（文本条件替换 task ID、SigLIP 预处理、Progress Head 阶段切换与
-action chunk 清理）；目前没有仿真环境，因此未声称任何闭环结果。
+闭环评测（下一阶段）：把现有 `eval_robotwin_roll_jepa.py` 的评测循环接到
+`V2Inference`（plan 注册表替代 task ID、SigLIP 预处理、Progress Head 阶段切换与
+action chunk 清理）；当前本机没有 RoboTwin 仿真器，因此没有运行，也不声称任何
+闭环结果。

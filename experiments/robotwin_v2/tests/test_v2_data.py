@@ -200,3 +200,20 @@ def test_stage_schedule_and_progressive_unfreezing():
     sync_frozen_eval(policy)
     assert backbone.model.text_model.training is False
     assert backbone.model.vision_model.training is True
+
+
+def test_resolve_config_paths_saves_absolute_assets_without_mutating_source():
+    from pathlib import Path
+
+    from experiments.robotwin_v2.train_v2 import resolve_config_paths
+
+    config = tiny_config()
+    config.dataset.norm_stats_path = "data/robotwin_v2_cache/robotwin_stats.json"
+    config.dataset.plans_path = "experiments/robotwin_v2/plans/subset.json"
+    config.model.siglip = {"path": "/home/weiqi/models/SigLIP2-base"}
+    resolved = resolve_config_paths(config)
+    assert Path(resolved.dataset.norm_stats_path).is_absolute()
+    assert Path(resolved.dataset.plans_path).is_absolute()
+    assert resolved.model.siglip.path == "/home/weiqi/models/SigLIP2-base"
+    assert resolved.dataset.norm_stats_path.endswith("data/robotwin_v2_cache/robotwin_stats.json")
+    assert config.dataset.norm_stats_path == "data/robotwin_v2_cache/robotwin_stats.json"

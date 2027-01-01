@@ -1,0 +1,100 @@
+{
+  "date": "2027-01-01",
+  "branch": "experiment/rolljepa-v2",
+  "config": "experiments/robotwin_v2/configs/robotwin_v2_subset.yaml",
+  "plans": "experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+  "dataset": {
+    "tasks": [
+      "click_bell",
+      "handover_block",
+      "place_a2b_left",
+      "turn_switch"
+    ],
+    "episodes": 196,
+    "retained_frames": 25065,
+    "data_mode": "clean",
+    "camera_names": [
+      "head_camera"
+    ],
+    "vector_sha256": "0c3c901eff6f219386268eb762a77d21c5d596afc2ca8feb2ee819add7b4a842",
+    "arm_usage_from_hdf5": {
+      "click_bell": {
+        "left": 19,
+        "right": 31,
+        "both": 0,
+        "note": "press with either arm; plan uses arm=both"
+      },
+      "handover_block": {
+        "note": "left gripper closes first, right closes during handover, left opens, right places then opens; plan is pick(left)->handover->place(right)"
+      },
+      "place_a2b_left": {
+        "left": 25,
+        "right": 24,
+        "both": 0,
+        "note": "appropriate arm varies; plan uses arm=both"
+      },
+      "turn_switch": {
+        "left": 26,
+        "right": 22,
+        "both": 0,
+        "note": "press with either arm; plan uses arm=both"
+      }
+    }
+  },
+  "training_smoke": {
+    "run_4batch": {
+      "run_name": "robotwin_v2_subset_smoke",
+      "max_batches": 4,
+      "batch_size": 2,
+      "stop_epoch": 1,
+      "num_workers": 0,
+      "step1_loss": 1.49669,
+      "step1_components": {
+        "action": 0.6059321,
+        "next_action": 0.5653953,
+        "jepa": 0.6507347
+      },
+      "epoch_mean_loss": 1.35811,
+      "optimizer_steps": 2,
+      "stage_done_seconds": 40.3,
+      "note": "includes a 1.6 GB checkpoint save; first-run CUDA/processor warmup included"
+    },
+    "run_2batch": {
+      "run_name": "robotwin_v2_subset_smoke2",
+      "max_batches": 2,
+      "batch_size": 2,
+      "stop_epoch": 1,
+      "num_workers": 0,
+      "stage": "stage1",
+      "trainable_params": 16866246,
+      "step1_loss": 1.49669,
+      "epoch_mean_loss": 1.57243,
+      "stage_done_seconds": 17.0,
+      "checkpoint": "checkpoints/robotwin_v2/robotwin_v2_subset_smoke2/checkpoint_epoch_1.pt",
+      "checkpoint_bytes": 1701611761,
+      "checkpoint_config_norm_stats_absolute": true
+    },
+    "real_batch_fwd_bwd_seconds_batch2": 0.57,
+    "real_batch_peak_gb": 1.57
+  },
+  "inference_smoke": {
+    "checkpoint": "checkpoints/robotwin_v2/robotwin_v2_subset_smoke2/checkpoint_epoch_1.pt",
+    "cwd_during_inference": "/tmp",
+    "task": "click_bell",
+    "plan": "press(both, bell, gripper=close)",
+    "chunk_shape": [
+      32,
+      14
+    ],
+    "finite": true,
+    "queue_after_step": 15,
+    "progress_enabled": false,
+    "note": "verified checkpoint/config absolute paths and plan registry from a different cwd; no RoboTwin simulator/closed-loop result"
+  },
+  "notes": [
+    "Development subset only (clean scenes): 3 training tasks + 1 validation task from the proposed 35/5/10 split.",
+    "Progress head has no labels yet and is disabled in inference; no progress-head training result is claimed.",
+    "The 4-batch run saved a 1.6 GB checkpoint at epoch end; checkpoint I/O dominates short smoke wall time.",
+    "No simulator is installed, so no closed-loop success rate was measured."
+  ]
+}
