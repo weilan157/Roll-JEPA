@@ -1,0 +1,218 @@
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]
+Loading weights:  38%|███▊      | 153/408 [00:00<00:00, 1520.48it/s]
+Loading weights: 100%|██████████| 408/408 [00:00<00:00, 2067.14it/s]
+device=cuda bf16_autocast=True frames=21785 batches=5446 tasks=['click_bell', 'handover_block', 'place_a2b_left'] batch_size=4 run_dir=checkpoints/robotwin_v2/mini_ablations/full_v2 val_frames=3280 val_every=1
+[stage stage1] epochs 1-1 fusion=5.00e-06 state=5.00e-06 action=5.00e-06 dynamics=5.00e-06 progress=5.00e-06
+stage=stage1 epoch=1 step=1 loss=1.65201 {'action': 0.6971620321273804, 'next_action': 0.64117431640625, 'jepa': 0.6273518204689026, 'jepa_horizon_32': 0.6273518204689026}
+stage=stage1 epoch=1 step=20 loss=0.87318 {'action': 0.3888019025325775, 'next_action': 0.390555202960968, 'jepa': 0.18764570355415344, 'jepa_horizon_32': 0.18764570355415344}
+stage=stage1 epoch=1 step=40 loss=0.51271 {'action': 0.2357684224843979, 'next_action': 0.23970897495746613, 'jepa': 0.07445628196001053, 'jepa_horizon_32': 0.07445628196001053}
+stage=stage1 epoch=1 step=60 loss=0.55684 {'action': 0.23374740779399872, 'next_action': 0.2803751826286316, 'jepa': 0.08543602377176285, 'jepa_horizon_32': 0.08543602377176285}
+stage=stage1 epoch=1 step=80 loss=0.36671 {'action': 0.17360050976276398, 'next_action': 0.14266186952590942, 'jepa': 0.10088717937469482, 'jepa_horizon_32': 0.10088717937469482}
+stage=stage1 epoch=1 step=100 loss=0.30805 {'action': 0.11857005208730698, 'next_action': 0.17490999400615692, 'jepa': 0.029137371107935905, 'jepa_horizon_32': 0.029137371107935905}
+stage=stage1 epoch=1 step=120 loss=0.28978 {'action': 0.13842226564884186, 'next_action': 0.13244490325450897, 'jepa': 0.03783020004630089, 'jepa_horizon_32': 0.03783020004630089}
+stage=stage1 epoch=1 step=140 loss=0.38816 {'action': 0.2136715203523636, 'next_action': 0.13155420124530792, 'jepa': 0.08586163073778152, 'jepa_horizon_32': 0.08586163073778152}
+stage=stage1 epoch=1 step=160 loss=0.26835 {'action': 0.14247316122055054, 'next_action': 0.1130906343460083, 'jepa': 0.02557176724076271, 'jepa_horizon_32': 0.02557176724076271}
+stage=stage1 epoch=1 step=180 loss=0.27077 {'action': 0.14817315340042114, 'next_action': 0.10747689008712769, 'jepa': 0.030234742909669876, 'jepa_horizon_32': 0.030234742909669876}
+stage=stage1 epoch=1 step=200 loss=0.24291 {'action': 0.11845435947179794, 'next_action': 0.11269710212945938, 'jepa': 0.023507706820964813, 'jepa_horizon_32': 0.023507706820964813}
+stage=stage1 epoch=1 step=220 loss=0.22332 {'action': 0.10852223634719849, 'next_action': 0.10157827287912369, 'jepa': 0.02643330954015255, 'jepa_horizon_32': 0.02643330954015255}
+stage=stage1 epoch=1 step=240 loss=0.21591 {'action': 0.09988199919462204, 'next_action': 0.10691835731267929, 'jepa': 0.01822711154818535, 'jepa_horizon_32': 0.01822711154818535}
+stage=stage1 epoch=1 step=260 loss=0.25129 {'action': 0.14247891306877136, 'next_action': 0.09873180836439133, 'jepa': 0.020154772326350212, 'jepa_horizon_32': 0.020154772326350212}
+stage=stage1 epoch=1 step=280 loss=0.21426 {'action': 0.12744852900505066, 'next_action': 0.07936686277389526, 'jepa': 0.014893184415996075, 'jepa_horizon_32': 0.014893184415996075}
+stage=stage1 epoch=1 step=300 loss=0.26721 {'action': 0.10172048956155777, 'next_action': 0.14217273890972137, 'jepa': 0.04664280638098717, 'jepa_horizon_32': 0.04664280638098717}
+stage=stage1 epoch=1 step=320 loss=0.22730 {'action': 0.11421486735343933, 'next_action': 0.10090144723653793, 'jepa': 0.024375660344958305, 'jepa_horizon_32': 0.024375660344958305}
+stage=stage1 epoch=1 step=340 loss=0.15779 {'action': 0.07528071105480194, 'next_action': 0.07784644514322281, 'jepa': 0.009325015358626842, 'jepa_horizon_32': 0.009325015358626842}
+stage=stage1 epoch=1 step=360 loss=0.22136 {'action': 0.10587427765130997, 'next_action': 0.10924642533063889, 'jepa': 0.012483661063015461, 'jepa_horizon_32': 0.012483661063015461}
+stage=stage1 epoch=1 step=380 loss=0.17183 {'action': 0.07367721199989319, 'next_action': 0.08918468654155731, 'jepa': 0.0179310142993927, 'jepa_horizon_32': 0.0179310142993927}
+stage=stage1 epoch=1 step=400 loss=0.14425 {'action': 0.07378726452589035, 'next_action': 0.06537747383117676, 'jepa': 0.010177270509302616, 'jepa_horizon_32': 0.010177270509302616}
+stage=stage1 epoch=1 step=420 loss=0.21444 {'action': 0.12867392599582672, 'next_action': 0.07434594631195068, 'jepa': 0.022841617465019226, 'jepa_horizon_32': 0.022841617465019226}
+stage=stage1 epoch=1 step=440 loss=0.26671 {'action': 0.1244761198759079, 'next_action': 0.13058939576148987, 'jepa': 0.02329854667186737, 'jepa_horizon_32': 0.02329854667186737}
+stage=stage1 epoch=1 step=460 loss=0.21970 {'action': 0.13134706020355225, 'next_action': 0.07463335245847702, 'jepa': 0.027447430416941643, 'jepa_horizon_32': 0.027447430416941643}
+stage=stage1 epoch=1 step=480 loss=0.19818 {'action': 0.10165578126907349, 'next_action': 0.09193520247936249, 'jepa': 0.009183606132864952, 'jepa_horizon_32': 0.009183606132864952}
+stage=stage1 epoch=1 step=500 loss=0.17980 {'action': 0.08359645307064056, 'next_action': 0.0897333025932312, 'jepa': 0.01293295156210661, 'jepa_horizon_32': 0.01293295156210661}
+stage=stage1 epoch=1 step=520 loss=0.12868 {'action': 0.06159204989671707, 'next_action': 0.06305302679538727, 'jepa': 0.00807907059788704, 'jepa_horizon_32': 0.00807907059788704}
+stage=stage1 epoch=1 step=540 loss=0.16804 {'action': 0.08895412087440491, 'next_action': 0.07099604606628418, 'jepa': 0.016169892624020576, 'jepa_horizon_32': 0.016169892624020576}
+stage=stage1 epoch=1 step=560 loss=0.14720 {'action': 0.06575491279363632, 'next_action': 0.07807489484548569, 'jepa': 0.006732752546668053, 'jepa_horizon_32': 0.006732752546668053}
+stage=stage1 epoch=1 step=580 loss=0.13934 {'action': 0.06609974801540375, 'next_action': 0.06791083514690399, 'jepa': 0.010668285191059113, 'jepa_horizon_32': 0.010668285191059113}
+stage=stage1 epoch=1 step=600 loss=0.25488 {'action': 0.11494900286197662, 'next_action': 0.1282075196504593, 'jepa': 0.023449914529919624, 'jepa_horizon_32': 0.023449914529919624}
+stage=stage1 epoch=1 step=620 loss=0.15490 {'action': 0.0864819586277008, 'next_action': 0.0646674633026123, 'jepa': 0.007509308401495218, 'jepa_horizon_32': 0.007509308401495218}
+stage=stage1 epoch=1 step=640 loss=0.19512 {'action': 0.13202695548534393, 'next_action': 0.04965910688042641, 'jepa': 0.026867682114243507, 'jepa_horizon_32': 0.026867682114243507}
+stage=stage1 epoch=1 step=660 loss=0.15649 {'action': 0.07359043508768082, 'next_action': 0.07849930226802826, 'jepa': 0.008809671737253666, 'jepa_horizon_32': 0.008809671737253666}
+stage=stage1 epoch=1 step=680 loss=0.15818 {'action': 0.08571115881204605, 'next_action': 0.06873106956481934, 'jepa': 0.007472877856343985, 'jepa_horizon_32': 0.007472877856343985}
+stage=stage1 epoch=1 step=700 loss=0.14526 {'action': 0.06279963254928589, 'next_action': 0.07976752519607544, 'jepa': 0.005384461954236031, 'jepa_horizon_32': 0.005384461954236031}
+stage=stage1 epoch=1 step=720 loss=0.12728 {'action': 0.05993456020951271, 'next_action': 0.06402818113565445, 'jepa': 0.00662698969244957, 'jepa_horizon_32': 0.00662698969244957}
+stage=stage1 epoch=1 step=740 loss=0.05217 {'action': 0.0521746464073658, 'next_action': 0.0, 'jepa': 0.0, 'jepa_horizon_32': 0.0}
+stage=stage1 epoch=1 step=760 loss=0.23219 {'action': 0.12030971050262451, 'next_action': 0.10291182994842529, 'jepa': 0.017938029021024704, 'jepa_horizon_32': 0.017938029021024704}
+stage=stage1 epoch=1 step=780 loss=0.13988 {'action': 0.0776045024394989, 'next_action': 0.059190720319747925, 'jepa': 0.006163381040096283, 'jepa_horizon_32': 0.006163381040096283}
+stage=stage1 epoch=1 step=800 loss=0.15486 {'action': 0.06944140046834946, 'next_action': 0.07728642970323563, 'jepa': 0.016262928023934364, 'jepa_horizon_32': 0.016262928023934364}
+stage=stage1 epoch=1 step=820 loss=0.15729 {'action': 0.08003778010606766, 'next_action': 0.07457476854324341, 'jepa': 0.00535028800368309, 'jepa_horizon_32': 0.00535028800368309}
+stage=stage1 epoch=1 step=840 loss=0.19354 {'action': 0.12546010315418243, 'next_action': 0.06102067232131958, 'jepa': 0.014119408093392849, 'jepa_horizon_32': 0.014119408093392849}
+stage=stage1 epoch=1 step=860 loss=0.15026 {'action': 0.09615510702133179, 'next_action': 0.04905594512820244, 'jepa': 0.010105669498443604, 'jepa_horizon_32': 0.010105669498443604}
+stage=stage1 epoch=1 step=880 loss=0.13753 {'action': 0.05851512774825096, 'next_action': 0.07386390119791031, 'jepa': 0.01029500737786293, 'jepa_horizon_32': 0.01029500737786293}
+stage=stage1 epoch=1 step=900 loss=0.23638 {'action': 0.1261267215013504, 'next_action': 0.10608357191085815, 'jepa': 0.008341831155121326, 'jepa_horizon_32': 0.008341831155121326}
+stage=stage1 epoch=1 step=920 loss=0.12734 {'action': 0.0799923837184906, 'next_action': 0.04434274882078171, 'jepa': 0.00601198012009263, 'jepa_horizon_32': 0.00601198012009263}
+stage=stage1 epoch=1 step=940 loss=0.12064 {'action': 0.05970215052366257, 'next_action': 0.05714702606201172, 'jepa': 0.007581992540508509, 'jepa_horizon_32': 0.007581992540508509}
+stage=stage1 epoch=1 step=960 loss=0.15638 {'action': 0.07400371134281158, 'next_action': 0.07508446276187897, 'jepa': 0.014589798636734486, 'jepa_horizon_32': 0.014589798636734486}
+stage=stage1 epoch=1 step=980 loss=0.13249 {'action': 0.06711812317371368, 'next_action': 0.0617191344499588, 'jepa': 0.007301675155758858, 'jepa_horizon_32': 0.007301675155758858}
+stage=stage1 epoch=1 step=1000 loss=0.12185 {'action': 0.06770394742488861, 'next_action': 0.05179288983345032, 'jepa': 0.004711752291768789, 'jepa_horizon_32': 0.004711752291768789}
+stage=stage1 epoch=1 step=1020 loss=0.08199 {'action': 0.04527243971824646, 'next_action': 0.034322746098041534, 'jepa': 0.004781690891832113, 'jepa_horizon_32': 0.004781690891832113}
+stage=stage1 epoch=1 step=1040 loss=0.09946 {'action': 0.04678269103169441, 'next_action': 0.05034360662102699, 'jepa': 0.004669472109526396, 'jepa_horizon_32': 0.004669472109526396}
+stage=stage1 epoch=1 step=1060 loss=0.08997 {'action': 0.045276790857315063, 'next_action': 0.042065151035785675, 'jepa': 0.005249836947768927, 'jepa_horizon_32': 0.005249836947768927}
+stage=stage1 epoch=1 step=1080 loss=0.10667 {'action': 0.060023076832294464, 'next_action': 0.044126685708761215, 'jepa': 0.00503630843013525, 'jepa_horizon_32': 0.00503630843013525}
+stage=stage1 epoch=1 step=1100 loss=0.14051 {'action': 0.06461182236671448, 'next_action': 0.07083170115947723, 'jepa': 0.01012338325381279, 'jepa_horizon_32': 0.01012338325381279}
+stage=stage1 epoch=1 step=1120 loss=0.15044 {'action': 0.08256898820400238, 'next_action': 0.06469840556383133, 'jepa': 0.006337425671517849, 'jepa_horizon_32': 0.006337425671517849}
+stage=stage1 epoch=1 step=1140 loss=0.09202 {'action': 0.04612051695585251, 'next_action': 0.04351703077554703, 'jepa': 0.004766356199979782, 'jepa_horizon_32': 0.004766356199979782}
+stage=stage1 epoch=1 step=1160 loss=0.10173 {'action': 0.050845928490161896, 'next_action': 0.04795726388692856, 'jepa': 0.005849808920174837, 'jepa_horizon_32': 0.005849808920174837}
+stage=stage1 epoch=1 step=1180 loss=0.09040 {'action': 0.050979435443878174, 'next_action': 0.03779781609773636, 'jepa': 0.003237396478652954, 'jepa_horizon_32': 0.003237396478652954}
+stage=stage1 epoch=1 step=1200 loss=0.10343 {'action': 0.06066387519240379, 'next_action': 0.03968486562371254, 'jepa': 0.006161783821880817, 'jepa_horizon_32': 0.006161783821880817}
+stage=stage1 epoch=1 step=1220 loss=0.16825 {'action': 0.0808003842830658, 'next_action': 0.08367890119552612, 'jepa': 0.007549366448074579, 'jepa_horizon_32': 0.007549366448074579}
+stage=stage1 epoch=1 step=1240 loss=0.11493 {'action': 0.05688982084393501, 'next_action': 0.055379610508680344, 'jepa': 0.005312975961714983, 'jepa_horizon_32': 0.005312975961714983}
+stage=stage1 epoch=1 step=1260 loss=0.10018 {'action': 0.059945572167634964, 'next_action': 0.03773568943142891, 'jepa': 0.00499062379822135, 'jepa_horizon_32': 0.00499062379822135}
+stage=stage1 epoch=1 step=1280 loss=0.09892 {'action': 0.053146325051784515, 'next_action': 0.04391420632600784, 'jepa': 0.0037109460681676865, 'jepa_horizon_32': 0.0037109460681676865}
+stage=stage1 epoch=1 step=1300 loss=0.13280 {'action': 0.0824454054236412, 'next_action': 0.04592646285891533, 'jepa': 0.008847079239785671, 'jepa_horizon_32': 0.008847079239785671}
+stage=stage1 epoch=1 step=1320 loss=0.07386 {'action': 0.03469841182231903, 'next_action': 0.03779534995555878, 'jepa': 0.002723226323723793, 'jepa_horizon_32': 0.002723226323723793}
+stage=stage1 epoch=1 step=1340 loss=0.09838 {'action': 0.049924470484256744, 'next_action': 0.04631698131561279, 'jepa': 0.004273279570043087, 'jepa_horizon_32': 0.004273279570043087}
+stage=stage1 epoch=1 step=1360 loss=0.09737 {'action': 0.05074477195739746, 'next_action': 0.04326369985938072, 'jepa': 0.006713465321809053, 'jepa_horizon_32': 0.006713465321809053}
+stage=stage1 epoch=1 step=1380 loss=0.16812 {'action': 0.07201073318719864, 'next_action': 0.08826195448637009, 'jepa': 0.015688441693782806, 'jepa_horizon_32': 0.015688441693782806}
+stage=stage1 epoch=1 step=1400 loss=0.13584 {'action': 0.07386517524719238, 'next_action': 0.059253983199596405, 'jepa': 0.005448177456855774, 'jepa_horizon_32': 0.005448177456855774}
+stage=stage1 epoch=1 step=1420 loss=0.07716 {'action': 0.03395581245422363, 'next_action': 0.0384092852473259, 'jepa': 0.009592878632247448, 'jepa_horizon_32': 0.009592878632247448}
+stage=stage1 epoch=1 step=1440 loss=0.10447 {'action': 0.06469345092773438, 'next_action': 0.037339948117733, 'jepa': 0.004874879959970713, 'jepa_horizon_32': 0.004874879959970713}
+stage=stage1 epoch=1 step=1460 loss=0.08415 {'action': 0.048769086599349976, 'next_action': 0.03369348123669624, 'jepa': 0.003381575457751751, 'jepa_horizon_32': 0.003381575457751751}
+stage=stage1 epoch=1 step=1480 loss=0.08147 {'action': 0.04184293746948242, 'next_action': 0.03737495839595795, 'jepa': 0.004500625189393759, 'jepa_horizon_32': 0.004500625189393759}
+stage=stage1 epoch=1 step=1500 loss=0.11495 {'action': 0.054062847048044205, 'next_action': 0.055330004543066025, 'jepa': 0.011105574667453766, 'jepa_horizon_32': 0.011105574667453766}
+stage=stage1 epoch=1 step=1520 loss=0.11371 {'action': 0.05964895337820053, 'next_action': 0.046850599348545074, 'jepa': 0.014426501467823982, 'jepa_horizon_32': 0.014426501467823982}
+stage=stage1 epoch=1 step=1540 loss=0.08862 {'action': 0.04865060746669769, 'next_action': 0.03775602579116821, 'jepa': 0.004434491973370314, 'jepa_horizon_32': 0.004434491973370314}
+stage=stage1 epoch=1 step=1560 loss=0.09760 {'action': 0.046061791479587555, 'next_action': 0.04935598000884056, 'jepa': 0.004355961456894875, 'jepa_horizon_32': 0.004355961456894875}
+stage=stage1 epoch=1 step=1580 loss=0.15027 {'action': 0.08322473615407944, 'next_action': 0.06249155104160309, 'jepa': 0.009103117510676384, 'jepa_horizon_32': 0.009103117510676384}
+stage=stage1 epoch=1 step=1600 loss=0.08361 {'action': 0.04011328145861626, 'next_action': 0.039423633366823196, 'jepa': 0.008136522024869919, 'jepa_horizon_32': 0.008136522024869919}
+stage=stage1 epoch=1 step=1620 loss=0.14557 {'action': 0.07742315530776978, 'next_action': 0.06395573168992996, 'jepa': 0.008386428467929363, 'jepa_horizon_32': 0.008386428467929363}
+stage=stage1 epoch=1 step=1640 loss=0.07952 {'action': 0.045062433928251266, 'next_action': 0.032597389072179794, 'jepa': 0.003725230460986495, 'jepa_horizon_32': 0.003725230460986495}
+stage=stage1 epoch=1 step=1660 loss=0.07187 {'action': 0.03702987730503082, 'next_action': 0.03333161771297455, 'jepa': 0.0030212958808988333, 'jepa_horizon_32': 0.0030212958808988333}
+stage=stage1 epoch=1 step=1680 loss=0.11195 {'action': 0.054749056696891785, 'next_action': 0.05348014086484909, 'jepa': 0.007438414730131626, 'jepa_horizon_32': 0.007438414730131626}
+stage=stage1 epoch=1 step=1700 loss=0.07909 {'action': 0.033758845180273056, 'next_action': 0.04378706216812134, 'jepa': 0.0030897457618266344, 'jepa_horizon_32': 0.0030897457618266344}
+stage=stage1 epoch=1 step=1720 loss=0.06890 {'action': 0.0364784337580204, 'next_action': 0.031133729964494705, 'jepa': 0.0025825127959251404, 'jepa_horizon_32': 0.0025825127959251404}
+stage=stage1 epoch=1 step=1740 loss=0.11769 {'action': 0.0501946322619915, 'next_action': 0.06365924328565598, 'jepa': 0.007677942514419556, 'jepa_horizon_32': 0.007677942514419556}
+stage=stage1 epoch=1 step=1760 loss=0.06287 {'action': 0.03428545594215393, 'next_action': 0.027870211750268936, 'jepa': 0.001423839246854186, 'jepa_horizon_32': 0.001423839246854186}
+stage=stage1 epoch=1 step=1780 loss=0.11670 {'action': 0.0415261946618557, 'next_action': 0.07067576795816422, 'jepa': 0.009004454128444195, 'jepa_horizon_32': 0.009004454128444195}
+stage=stage1 epoch=1 step=1800 loss=0.07478 {'action': 0.03615037724375725, 'next_action': 0.036807820200920105, 'jepa': 0.003633795538917184, 'jepa_horizon_32': 0.003633795538917184}
+stage=stage1 epoch=1 step=1820 loss=0.09801 {'action': 0.04971756786108017, 'next_action': 0.04571587219834328, 'jepa': 0.0051548960618674755, 'jepa_horizon_32': 0.0051548960618674755}
+stage=stage1 epoch=1 step=1840 loss=0.10660 {'action': 0.06667135655879974, 'next_action': 0.03669301047921181, 'jepa': 0.006465208251029253, 'jepa_horizon_32': 0.006465208251029253}
+stage=stage1 epoch=1 step=1860 loss=0.08765 {'action': 0.04630506783723831, 'next_action': 0.03896548971533775, 'jepa': 0.0047506308183074, 'jepa_horizon_32': 0.0047506308183074}
+stage=stage1 epoch=1 step=1880 loss=0.07835 {'action': 0.04218998923897743, 'next_action': 0.0343787707388401, 'jepa': 0.0035611416678875685, 'jepa_horizon_32': 0.0035611416678875685}
+stage=stage1 epoch=1 step=1900 loss=0.09453 {'action': 0.04274425283074379, 'next_action': 0.05011121556162834, 'jepa': 0.0033447574824094772, 'jepa_horizon_32': 0.0033447574824094772}
+stage=stage1 epoch=1 step=1920 loss=0.06521 {'action': 0.03439076989889145, 'next_action': 0.0283377505838871, 'jepa': 0.004957597702741623, 'jepa_horizon_32': 0.004957597702741623}
+stage=stage1 epoch=1 step=1940 loss=0.10153 {'action': 0.05006205663084984, 'next_action': 0.04372115060687065, 'jepa': 0.015485488809645176, 'jepa_horizon_32': 0.015485488809645176}
+stage=stage1 epoch=1 step=1960 loss=0.13506 {'action': 0.06088821962475777, 'next_action': 0.06305533647537231, 'jepa': 0.02223992720246315, 'jepa_horizon_32': 0.02223992720246315}
+stage=stage1 epoch=1 step=1980 loss=0.09316 {'action': 0.046909719705581665, 'next_action': 0.04478596895933151, 'jepa': 0.002932362025603652, 'jepa_horizon_32': 0.002932362025603652}
+stage=stage1 epoch=1 step=2000 loss=0.06675 {'action': 0.027248695492744446, 'next_action': 0.03849523141980171, 'jepa': 0.002018895000219345, 'jepa_horizon_32': 0.002018895000219345}
+stage=stage1 epoch=1 step=2020 loss=0.08986 {'action': 0.03247584402561188, 'next_action': 0.053110986948013306, 'jepa': 0.008539657108485699, 'jepa_horizon_32': 0.008539657108485699}
+stage=stage1 epoch=1 step=2040 loss=0.06833 {'action': 0.04138493910431862, 'next_action': 0.024873798713088036, 'jepa': 0.004145680461078882, 'jepa_horizon_32': 0.004145680461078882}
+stage=stage1 epoch=1 step=2060 loss=0.08319 {'action': 0.03918331861495972, 'next_action': 0.04291435703635216, 'jepa': 0.0021766507998108864, 'jepa_horizon_32': 0.0021766507998108864}
+stage=stage1 epoch=1 step=2080 loss=0.08117 {'action': 0.05298495665192604, 'next_action': 0.026551516726613045, 'jepa': 0.003270490327849984, 'jepa_horizon_32': 0.003270490327849984}
+stage=stage1 epoch=1 step=2100 loss=0.12459 {'action': 0.08349096775054932, 'next_action': 0.03722827509045601, 'jepa': 0.007734004873782396, 'jepa_horizon_32': 0.007734004873782396}
+stage=stage1 epoch=1 step=2120 loss=0.06437 {'action': 0.025791887193918228, 'next_action': 0.03770877420902252, 'jepa': 0.001743740402162075, 'jepa_horizon_32': 0.001743740402162075}
+stage=stage1 epoch=1 step=2140 loss=0.08168 {'action': 0.047770656645298004, 'next_action': 0.03197197616100311, 'jepa': 0.0038678336422890425, 'jepa_horizon_32': 0.0038678336422890425}
+stage=stage1 epoch=1 step=2160 loss=0.07130 {'action': 0.03897290676832199, 'next_action': 0.030819902196526527, 'jepa': 0.003013230860233307, 'jepa_horizon_32': 0.003013230860233307}
+stage=stage1 epoch=1 step=2180 loss=0.06810 {'action': 0.03401486203074455, 'next_action': 0.03299948573112488, 'jepa': 0.0021726915147155523, 'jepa_horizon_32': 0.0021726915147155523}
+stage=stage1 epoch=1 step=2200 loss=0.10546 {'action': 0.05739535391330719, 'next_action': 0.04623989760875702, 'jepa': 0.003659286070615053, 'jepa_horizon_32': 0.003659286070615053}
+stage=stage1 epoch=1 step=2220 loss=0.09934 {'action': 0.03736289218068123, 'next_action': 0.0595281757414341, 'jepa': 0.004905815701931715, 'jepa_horizon_32': 0.004905815701931715}
+stage=stage1 epoch=1 step=2240 loss=0.07224 {'action': 0.04024638235569, 'next_action': 0.029928989708423615, 'jepa': 0.004128091968595982, 'jepa_horizon_32': 0.004128091968595982}
+stage=stage1 epoch=1 step=2260 loss=0.08845 {'action': 0.04888748750090599, 'next_action': 0.03745085000991821, 'jepa': 0.004219794180244207, 'jepa_horizon_32': 0.004219794180244207}
+stage=stage1 epoch=1 step=2280 loss=0.07444 {'action': 0.03452060744166374, 'next_action': 0.03791255131363869, 'jepa': 0.0040222532115876675, 'jepa_horizon_32': 0.0040222532115876675}
+stage=stage1 epoch=1 step=2300 loss=0.08362 {'action': 0.04091011732816696, 'next_action': 0.03893360123038292, 'jepa': 0.007561616599559784, 'jepa_horizon_32': 0.007561616599559784}
+stage=stage1 epoch=1 step=2320 loss=0.10492 {'action': 0.06564884632825851, 'next_action': 0.03591311722993851, 'jepa': 0.00670754536986351, 'jepa_horizon_32': 0.00670754536986351}
+stage=stage1 epoch=1 step=2340 loss=0.08316 {'action': 0.0536615327000618, 'next_action': 0.027565963566303253, 'jepa': 0.0038576361257582903, 'jepa_horizon_32': 0.0038576361257582903}
+stage=stage1 epoch=1 step=2360 loss=0.07566 {'action': 0.04419787973165512, 'next_action': 0.03016497753560543, 'jepa': 0.002603069180622697, 'jepa_horizon_32': 0.002603069180622697}
+stage=stage1 epoch=1 step=2380 loss=0.11093 {'action': 0.05890730768442154, 'next_action': 0.049327291548252106, 'jepa': 0.00538713950663805, 'jepa_horizon_32': 0.00538713950663805}
+stage=stage1 epoch=1 step=2400 loss=0.05632 {'action': 0.02776370570063591, 'next_action': 0.02754264697432518, 'jepa': 0.0020363915245980024, 'jepa_horizon_32': 0.0020363915245980024}
+stage=stage1 epoch=1 step=2420 loss=0.06878 {'action': 0.029042545706033707, 'next_action': 0.03833595663309097, 'jepa': 0.002800172660499811, 'jepa_horizon_32': 0.002800172660499811}
+stage=stage1 epoch=1 step=2440 loss=0.05485 {'action': 0.0269925557076931, 'next_action': 0.026182593777775764, 'jepa': 0.003350069047883153, 'jepa_horizon_32': 0.003350069047883153}
+stage=stage1 epoch=1 step=2460 loss=0.08579 {'action': 0.046423960477113724, 'next_action': 0.03624223545193672, 'jepa': 0.0062503572553396225, 'jepa_horizon_32': 0.0062503572553396225}
+stage=stage1 epoch=1 step=2480 loss=0.09235 {'action': 0.04629112780094147, 'next_action': 0.044325992465019226, 'jepa': 0.0034752588253468275, 'jepa_horizon_32': 0.0034752588253468275}
+stage=stage1 epoch=1 step=2500 loss=0.07300 {'action': 0.03208469599485397, 'next_action': 0.03977411612868309, 'jepa': 0.0022923569194972515, 'jepa_horizon_32': 0.0022923569194972515}
+stage=stage1 epoch=1 step=2520 loss=0.08216 {'action': 0.04055674374103546, 'next_action': 0.03823719173669815, 'jepa': 0.006726226769387722, 'jepa_horizon_32': 0.006726226769387722}
+stage=stage1 epoch=1 step=2540 loss=0.10426 {'action': 0.048789132386446, 'next_action': 0.05418369174003601, 'jepa': 0.002568637952208519, 'jepa_horizon_32': 0.002568637952208519}
+stage=stage1 epoch=1 step=2560 loss=0.09902 {'action': 0.04537898674607277, 'next_action': 0.04784824699163437, 'jepa': 0.011583331972360611, 'jepa_horizon_32': 0.011583331972360611}
+stage=stage1 epoch=1 step=2580 loss=0.09767 {'action': 0.05084725096821785, 'next_action': 0.04428224638104439, 'jepa': 0.0050851874984800816, 'jepa_horizon_32': 0.0050851874984800816}
+stage=stage1 epoch=1 step=2600 loss=0.07690 {'action': 0.042353734374046326, 'next_action': 0.03223465755581856, 'jepa': 0.004623467102646828, 'jepa_horizon_32': 0.004623467102646828}
+stage=stage1 epoch=1 step=2620 loss=0.06297 {'action': 0.03050508163869381, 'next_action': 0.030660515651106834, 'jepa': 0.0036032123025506735, 'jepa_horizon_32': 0.0036032123025506735}
+stage=stage1 epoch=1 step=2640 loss=0.05233 {'action': 0.029538355767726898, 'next_action': 0.021993210539221764, 'jepa': 0.0015921986196190119, 'jepa_horizon_32': 0.0015921986196190119}
+stage=stage1 epoch=1 step=2660 loss=0.08225 {'action': 0.03789500147104263, 'next_action': 0.03251173719763756, 'jepa': 0.02368767000734806, 'jepa_horizon_32': 0.02368767000734806}
+stage=stage1 epoch=1 step=2680 loss=0.05504 {'action': 0.029726387932896614, 'next_action': 0.02334614470601082, 'jepa': 0.003935341723263264, 'jepa_horizon_32': 0.003935341723263264}
+stage=stage1 epoch=1 step=2700 loss=0.05028 {'action': 0.02625981718301773, 'next_action': 0.02274145744740963, 'jepa': 0.002557779662311077, 'jepa_horizon_32': 0.002557779662311077}
+stage=stage1 epoch=1 step=2720 loss=0.06195 {'action': 0.03468888998031616, 'next_action': 0.026085222139954567, 'jepa': 0.002348326612263918, 'jepa_horizon_32': 0.002348326612263918}
+stage=stage1 epoch=1 mean_loss=0.14500 optimizer_steps=2723
+val stage=stage1 epoch=1 action_l1=0.26485 raw_mae=0.30134 next_l1=0.27095 jepa_mse=0.13350
+Saved best checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt (val_action_l1=0.26485)
+Saved checkpoints/robotwin_v2/mini_ablations/full_v2/checkpoint_epoch_1.pt
+stage=stage1 done in 558.0s mean_loss=0.14461
+[stage stage2] epochs 2-2 vision=5.00e-07 fusion=5.00e-06 state=5.00e-06 action=5.00e-06 dynamics=5.00e-06 progress=5.00e-06
+stage=stage2 epoch=2 step=2740 loss=0.09829 {'action': 0.055350784212350845, 'next_action': 0.04136002063751221, 'jepa': 0.0031561944633722305, 'jepa_horizon_32': 0.0031561944633722305}
+stage=stage2 epoch=2 step=2760 loss=0.12273 {'action': 0.05639079213142395, 'next_action': 0.06312423944473267, 'jepa': 0.006435558199882507, 'jepa_horizon_32': 0.006435558199882507}
+stage=stage2 epoch=2 step=2780 loss=0.10211 {'action': 0.05945361405611038, 'next_action': 0.03936338052153587, 'jepa': 0.006594184320420027, 'jepa_horizon_32': 0.006594184320420027}
+stage=stage2 epoch=2 step=2800 loss=0.17824 {'action': 0.0887911468744278, 'next_action': 0.08510980010032654, 'jepa': 0.008680375292897224, 'jepa_horizon_32': 0.008680375292897224}
+stage=stage2 epoch=2 step=2820 loss=0.18289 {'action': 0.09496469795703888, 'next_action': 0.0831926241517067, 'jepa': 0.00947530660778284, 'jepa_horizon_32': 0.00947530660778284}
+stage=stage2 epoch=2 step=2840 loss=0.20237 {'action': 0.14350879192352295, 'next_action': 0.05602390691637993, 'jepa': 0.005676930770277977, 'jepa_horizon_32': 0.005676930770277977}
+stage=stage2 epoch=2 step=2860 loss=0.09030 {'action': 0.05130092427134514, 'next_action': 0.03589273989200592, 'jepa': 0.006221042945981026, 'jepa_horizon_32': 0.006221042945981026}
+stage=stage2 epoch=2 step=2880 loss=0.11923 {'action': 0.06184018775820732, 'next_action': 0.05348490923643112, 'jepa': 0.007808113470673561, 'jepa_horizon_32': 0.007808113470673561}
+stage=stage2 epoch=2 step=2900 loss=0.11323 {'action': 0.06249663233757019, 'next_action': 0.04669307917356491, 'jepa': 0.008072181604802608, 'jepa_horizon_32': 0.008072181604802608}
+stage=stage2 epoch=2 step=2920 loss=0.11366 {'action': 0.04758255183696747, 'next_action': 0.06354183703660965, 'jepa': 0.005079439841210842, 'jepa_horizon_32': 0.005079439841210842}
+stage=stage2 epoch=2 step=2940 loss=0.09091 {'action': 0.045291949063539505, 'next_action': 0.04312105104327202, 'jepa': 0.0049989731051027775, 'jepa_horizon_32': 0.0049989731051027775}
+stage=stage2 epoch=2 step=2960 loss=0.13335 {'action': 0.0803159847855568, 'next_action': 0.05009697750210762, 'jepa': 0.005869103595614433, 'jepa_horizon_32': 0.005869103595614433}
+stage=stage2 epoch=2 step=2980 loss=0.09363 {'action': 0.049576640129089355, 'next_action': 0.03976068273186684, 'jepa': 0.008590830489993095, 'jepa_horizon_32': 0.008590830489993095}
+stage=stage2 epoch=2 step=3000 loss=0.13460 {'action': 0.07114085555076599, 'next_action': 0.05920091271400452, 'jepa': 0.008507183752954006, 'jepa_horizon_32': 0.008507183752954006}
+stage=stage2 epoch=2 step=3020 loss=0.14145 {'action': 0.05127527564764023, 'next_action': 0.08597572892904282, 'jepa': 0.008388391695916653, 'jepa_horizon_32': 0.008388391695916653}
+stage=stage2 epoch=2 step=3040 loss=0.12269 {'action': 0.06667495518922806, 'next_action': 0.05360428988933563, 'jepa': 0.004822036251425743, 'jepa_horizon_32': 0.004822036251425743}
+stage=stage2 epoch=2 step=3060 loss=0.15994 {'action': 0.07823330163955688, 'next_action': 0.07726355642080307, 'jepa': 0.008891151286661625, 'jepa_horizon_32': 0.008891151286661625}
+stage=stage2 epoch=2 step=3080 loss=0.12381 {'action': 0.06729873269796371, 'next_action': 0.051746636629104614, 'jepa': 0.00953235849738121, 'jepa_horizon_32': 0.00953235849738121}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/train_v2.py", line 619, in <module>
+    main()
+  File "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/train_v2.py", line 447, in main
+    epoch_loss += float(loss.detach())
+                  ^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Returning 999 (CUDA_ERROR_UNKNOWN) from cuStreamSynchronize
+
+
+[W101 20:27:46.769355476 CachingHostAllocator.h:485] Warning: Failed to record an event while freeing a pinned host block; the block will not be reused: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+The CUDA driver logged these messages, which may provide useful details:
+Sticky error detected
+Returning 999 (CUDA_ERROR_UNKNOWN) from cuStreamIsCapturing
+
+
+Exception raised from currentStreamCaptureStatusMayInitCtx at /__w/pytorch/pytorch/c10/cuda/CUDAGraphsC10Utils.h:74 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x9d (0x7aca5c75c13d in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0xc8b8 (0x7aca5cd5a8b8 in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so)
+frame #2: <unknown function> + 0xf5397b (0x7ac9b0d5397b in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #3: <unknown function> + 0xff3b5f (0x7ac9b0df3b5f in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #4: <unknown function> + 0xfed7ab (0x7ac9b0ded7ab in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x8b604 (0x7aca5c73a604 in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #6: c10::TensorImpl::~TensorImpl() + 0x9 (0x7aca5c731699 in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #7: <unknown function> + 0x8ac695 (0x7ac9e10ac695 in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #8: <unknown function> + 0x8ac721 (0x7ac9e10ac721 in /home/weiqi/realityview/venv/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #9: .venv/bin/python() [0x1833832]
+frame #10: .venv/bin/python() [0x18350b4]
+frame #11: .venv/bin/python() [0x1833266]
+frame #12: .venv/bin/python() [0x1832f7d]
+frame #13: .venv/bin/python() [0x1832fa0]
+frame #14: .venv/bin/python() [0x1832fa0]
+frame #15: .venv/bin/python() [0x1832fa0]
+frame #16: PyDict_SetItem + 0x510 (0x1867e50 in .venv/bin/python)
+frame #17: .venv/bin/python() [0x196dfd9]
+frame #18: .venv/bin/python() [0x196e156]
+frame #19: Py_FinalizeEx + 0x231 (0x196d0b1 in .venv/bin/python)
+frame #20: Py_RunMain + 0x349 (0x198f3e5 in .venv/bin/python)
+frame #21: .venv/bin/python() [0x198f08f]
+frame #22: .venv/bin/python() [0x198eeec]
+frame #23: <unknown function> + 0x2a601 (0x7aca5d82a601 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #24: __libc_start_main + 0x88 (0x7aca5d82a718 in /usr/lib/x86_64-linux-gnu/libc.so.6)
+frame #25: _start + 0x29 (0x19b8029 in .venv/bin/python)
+ (function operator())

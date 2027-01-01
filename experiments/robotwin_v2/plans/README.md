@@ -56,6 +56,52 @@ V2 策略不接收 task ID；训练/推理时每个样本必须关联一个当�
   校验之前，全量训练脚本会报错而不是静默使用不完整标签；子集训练显式指向
   `robotwin_task_plans_subset.json`。
 
+### Mini-benchmark 划分与盲测计划（2027-01-01）
+
+为冻结训练/消融协议，当前从 4 任务开发子集构造了任务级严格不相交的
+mini-benchmark：
+
+- **训练**（`robotwin_task_plans_train_mini.json`）：`click_bell`、
+  `handover_block`、`place_a2b_left`，clean 共 148 episodes / 21,785 frames；
+- **验证**（`robotwin_task_plans_val.json`）：`turn_switch`，clean 48 episodes /
+  3,280 frames；仅用于模型/checkpoint 选择，不参与训练；
+- **盲测**（`robotwin_task_plans_blind_draft.json`）：`click_alarmclock`、
+  `handover_mic`、`place_a2b_right`，clean 共 149 episodes / 19,832 frames；
+  三个计划均为 `draft` / `unreviewed`，只用于离线泛化诊断。
+
+盲测计划的真实 HDF5 依据（完整逐 episode 事实见
+`results/blind_task_audit.json`）：
+
+- `click_alarmclock`（50 episodes / 3,811 retained frames）：活动臂各 close 一次且
+  保持到结束，left-only 22 / right-only 28；计划
+  `press(arm=both, source="alarm clock", gripper=close)`。
+- `handover_mic`（50 episodes / 9,691 retained frames）：50/50 为
+  `handover_then_hold`——giver close → receiver close → giver open，receiver
+  从不打开且结束仍闭合，**没有 place-down**；方向 right→left 34 / left→right 16。
+  计划按证据写为 2 步 `pick(arm=both, microphone, close) → handover(arm=both,
+  microphone, from_arm=right, to_arm=left)`；没有虚构 `place` 或额外 `hold`。
+  主要风险：16/50 反向 episode 在结构化 token 层面会被错误表示；单条 task-level
+  plan 无法同时表达两个方向（后续需按场景/方向拆 plan）。
+- `place_a2b_right`（49 episodes / 6,330 retained frames；pinned archive 缺
+  clean `episode46`，因此不是 50 集）：每集活动臂一次 close 再一次 open，
+  left-only 19 / right-only 30；object A/B 跨 episode 变化（A 30 个实例/11 类，
+  B 27 个实例/12 类）。计划为 `pick(arm=both, object A, close) → place(arm=both,
+  object A → object B, right_of, open)`，保留开放角色短语而非写死物体名。
+
+### V2.0 的单步条件限制（重要）
+
+训练与离线评估当前把每个采样帧都关联到 `dataset.plan_step_index`（默认 0）；
+`PlanConditionedDataset` 会校验所有计划的第 0 步，但**不会根据时间/夹爪事件
+自动切换到第 1、2 步**。也就是说，多步 plan 的后续步骤目前只用于计划完整性、
+SubtaskManager/未来 progress 标签，不参与逐帧条件。因此：
+
+- 当前消融中的语言条件实际上是“任务级首步条件”，不能声称已经验证了完整的
+  分阶段计划条件；
+- 盲测里的 `handover_mic`/`place_a2b_right` 离线指标也是在 step 0 条件下测得，
+  不能解读为完整计划执行能力；
+- 下一步应结合夹爪事件/人工边界生成 progress 标签，再用学习式 Progress Head
+  或 oracle step 消融来验证分阶段计划条件的收益。
+
 ### `arm: both` 的语义
 
 V2 schema 第一版只有 `left/right/both`，其中 `both` 有两种含义：**任一臂均可**

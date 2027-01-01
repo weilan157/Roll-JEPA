@@ -1,0 +1,25 @@
+{
+  "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2/best.pt",
+  "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_val.json",
+  "cwd": "/tmp",
+  "device": "cpu",
+  "task": "turn_switch",
+  "load_seconds": 4.26,
+  "predict_chunk_seconds": 0.3,
+  "chunk_shape": [
+    32,
+    14
+  ],
+  "chunk_finite": true,
+  "chunk_min": -0.8608,
+  "chunk_max": 1.2378,
+  "step_action_shape": [
+    14
+  ],
+  "queue_after_step": 15,
+  "progress_enabled": false,
+  "best_checkpoint_epoch": 2,
+  "best_checkpoint_stage": "stage2",
+  "best_checkpoint_selection_metric": "val_action_normalized_weighted_l1",
+  "best_checkpoint_val_action_l1": 0.26056694566476635
+}
