@@ -120,3 +120,53 @@ def test_evaluate_policy_runs_with_prepared_batches(monkeypatch):
     assert metrics["jepa"]["valid_frames"] == 4
     assert len(metrics["mae_by_step"]) == CHUNK
     assert policy.training is False
+
+
+def test_aggregate_weights_task_metrics_by_valid_counts():
+    from experiments.robotwin_v2.eval_v2 import _aggregate
+
+    def task(action_l1, raw_mae, next_l1, jepa_mse, valid_frames, valid_steps, next_frames):
+        return {
+            "frames": valid_frames,
+            "valid_frames": valid_frames,
+            "valid_action_steps": valid_steps,
+            "action_normalized_weighted_l1": action_l1,
+            "action_normalized_l1": action_l1 + 0.1,
+            "action_raw_mae": raw_mae,
+            "action_arm_mae": raw_mae,
+            "action_gripper_mae": raw_mae,
+            "gripper_accuracy": 0.8,
+            "pred_action_std": None,
+            "target_action_std": None,
+            "next_action": {
+                "frames": valid_frames,
+                "valid_frames": next_frames,
+                "valid_action_steps": next_frames * 32,
+                "normalized_weighted_l1": next_l1,
+                "normalized_l1": next_l1,
+                "raw_mae": raw_mae,
+                "arm_mae": raw_mae,
+                "gripper_mae": raw_mae,
+                "gripper_accuracy": 0.5,
+            },
+            "jepa": {"valid_frames": valid_frames, "mse": jepa_mse, "cosine": 0.5},
+        }
+
+    by_task = {
+        "a": task(0.2, 1.0, 0.4, 2.0, 10, 320, 5),
+        "b": task(0.4, 2.0, 0.8, 4.0, 30, 960, 15),
+    }
+    overall = _aggregate(by_task)
+    assert overall["frames"] == 40
+    assert overall["valid_action_steps"] == 1280
+    assert overall["action_normalized_weighted_l1"] == pytest.approx((0.2 * 10 + 0.4 * 30) / 40)
+    assert overall["action_normalized_l1"] == pytest.approx((0.3 * 10 + 0.5 * 30) / 40)
+    assert overall["action_raw_mae"] == pytest.approx((1.0 * 320 + 2.0 * 960) / 1280)
+    assert overall["gripper_accuracy"] == pytest.approx(0.8)
+    assert overall["next_action"]["valid_frames"] == 20
+    assert overall["next_action"]["normalized_weighted_l1"] == pytest.approx(
+        (0.4 * 5 + 0.8 * 15) / 20
+    )
+    assert overall["jepa"]["valid_frames"] == 40
+    assert overall["jepa"]["mse"] == pytest.approx((2.0 * 10 + 4.0 * 30) / 40)
+    assert overall["jepa"]["cosine"] == pytest.approx(0.5)

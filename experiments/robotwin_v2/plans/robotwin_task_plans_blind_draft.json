@@ -1,0 +1,130 @@
+{
+  "click_alarmclock": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "click the center of the top side button of the alarm clock",
+    "steps": [
+      {
+        "skill": "press",
+        "arm": "both",
+        "source": "alarm clock",
+        "gripper": "close"
+      }
+    ],
+    "metadata": {
+      "status": "draft",
+      "review": "unreviewed",
+      "evidence": "Official RoboTwin task page: click the alarm clock's center of the top side button on the table. Clean HDF5 audit of 50 episodes: left-only 22, right-only 28, both 0 (max joint ptp>0.05), matching archive scene_info {a} 22 left / 28 right; the active arm closes its gripper exactly once and keeps it closed to episode end (no open event). Upstream envs/click_alarmclock.py@6dde571 closes the gripper before pressing down on the top button. arm=both means either arm may execute, depending on which side the alarm clock is on.",
+      "arm_mode": "either",
+      "arm_counts": {
+        "left_only": 22,
+        "right_only": 28,
+        "both": 0
+      },
+      "observed_objects": {
+        "alarm clock": {
+          "046_alarm-clock/base1": 28,
+          "046_alarm-clock/base3": 22
+        }
+      }
+    }
+  },
+  "handover_mic": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "pick up the microphone and hand it over to the other arm",
+    "steps": [
+      {
+        "skill": "pick",
+        "arm": "both",
+        "source": "microphone",
+        "gripper": "close"
+      },
+      {
+        "skill": "handover",
+        "arm": "both",
+        "source": "microphone",
+        "from_arm": "right",
+        "to_arm": "left"
+      }
+    ],
+    "metadata": {
+      "status": "draft",
+      "review": "unreviewed",
+      "evidence": "Official RoboTwin task page: use one arm to grasp the microphone on the table and handover it to the other arm. Clean HDF5 audit of 50 episodes: both arms move in all 50; all 50 are handover_then_hold (giver closes -> receiver closes -> giver opens; the receiver never opens and ends closed, so there is no place-down phase). Direction varies: right->left 34, left->right 16; archive scene_info {a}=giver and {b}=receiver match HDF5 50/50. arm=both for pick because either arm may grasp; from_arm=right, to_arm=left is the majority direction (34/50), so the 16/50 reverse-direction episodes are not represented by this single task-level plan. Upstream envs/handover_mic.py@6dde571 chooses the grasp arm from the microphone's x position and its check_success requires receiver closed, giver open and microphone raised (>0.92), with no place target. The archive's 10000 clean instructions contain no 'place', 'put down' or 'set down'. Lead confirmed the evidence-faithful 2-step draft and that no place or hold step should be added.",
+      "arm_mode": "pick: either; handover: cooperative",
+      "direction_counts": {
+        "right_to_left": 34,
+        "left_to_right": 16
+      },
+      "direction_fixed": false,
+      "majority_direction_episodes": "34/50",
+      "reverse_direction_episodes": "16/50",
+      "final_phase": "handover_then_hold (receiver keeps holding; no receiver open/place-down)",
+      "observed_objects": {
+        "microphone": {
+          "018_microphone/base5": 21,
+          "018_microphone/base4": 10,
+          "018_microphone/base0": 19
+        }
+      }
+    }
+  },
+  "place_a2b_right": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "place object A on the right of object B",
+    "steps": [
+      {
+        "skill": "pick",
+        "arm": "both",
+        "source": "object A",
+        "gripper": "close"
+      },
+      {
+        "skill": "place",
+        "arm": "both",
+        "source": "object A",
+        "target": "object B",
+        "relation": "right_of",
+        "gripper": "open"
+      }
+    ],
+    "metadata": {
+      "status": "draft",
+      "review": "unreviewed",
+      "evidence": "Official RoboTwin task page: use appropriate arm to place object A on the right of object B. Clean HDF5 audit of 49 available episodes (episode46 is absent from the pinned archive): left-only 19, right-only 30, both 0 (max joint ptp>0.05), matching archive scene_info {a} 19 left / 30 right; each episode closes the active gripper once and opens it once (pick then place), with no both-arm episode. Object A and object B vary per episode (30 distinct A instances across 11 object types and 27 distinct B instances across 12 types), so one concrete object pair is not valid for the task; the plan keeps the official role phrases object A/object B, as in the subset's place_a2b_left plan. Observed concrete types are recorded below and in the audit JSON. Upstream envs/place_a2b_right.py@6dde571 chooses the arm from object A's x position and places it at target B's x+0.13; success requires A to the right of B (x_A>x_B, |dy|<0.05) with both grippers open.",
+      "arm_mode": "either",
+      "arm_counts": {
+        "left_only": 19,
+        "right_only": 30,
+        "both": 0
+      },
+      "observed_object_types_A": {
+        "047_mouse": 7,
+        "048_stapler": 6,
+        "057_toycar": 6,
+        "073_rubikscube": 6,
+        "075_bread": 4,
+        "077_phone": 4,
+        "107_soap": 4,
+        "113_coffee-box": 4,
+        "081_playingcards": 3,
+        "112_tea-box": 3,
+        "050_bell": 2
+      },
+      "observed_object_types_B": {
+        "086_woodenblock": 7,
+        "081_playingcards": 6,
+        "107_soap": 6,
+        "113_coffee-box": 6,
+        "048_stapler": 4,
+        "057_toycar": 4,
+        "075_bread": 4,
+        "077_phone": 3,
+        "112_tea-box": 3,
+        "047_mouse": 2,
+        "050_bell": 2,
+        "073_rubikscube": 2
+      },
+      "object_note": "Object A/B instances vary per episode; a task-level plan cannot encode one concrete pair. The archive supplies per-episode concrete identities in scene_info {A}/{B} (reproduced per episode in results/blind_task_audit.json); the plan uses open-vocabulary role phrases object A/object B."
+    }
+  }
+}

@@ -266,3 +266,30 @@ def test_robotwin_b_split_is_a_disjoint_partition_and_pairs_are_consistent():
         assert target in held_out, target
     assert "handover_mic" in blind and "click_alarmclock" in blind
     assert "place_a2b_right" in blind and "turn_switch" in validation
+
+
+def test_mini_benchmark_and_blind_plan_tables_are_valid_and_disjoint():
+    base = Path(__file__).resolve().parents[1]
+    train = load_plan_table(base / "plans/robotwin_task_plans_train_mini.json")
+    val = load_plan_table(base / "plans/robotwin_task_plans_val.json")
+    blind = load_plan_table(base / "plans/robotwin_task_plans_blind_draft.json")
+    assert set(train) == {"click_bell", "handover_block", "place_a2b_left"}
+    assert set(val) == {"turn_switch"}
+    assert set(blind) == {"click_alarmclock", "handover_mic", "place_a2b_right"}
+    assert not (set(train) & set(val))
+    assert not (set(train) & set(blind))
+    assert not (set(val) & set(blind))
+    assert train["handover_block"].skills == ("pick", "handover", "place")
+    assert val["turn_switch"].skills == ("press",)
+    assert blind["click_alarmclock"].skills == ("press",)
+    # Evidence-faithful blind plan: receiver keeps holding; no invented place step.
+    assert blind["handover_mic"].skills == ("pick", "handover")
+    assert blind["handover_mic"].goal == "pick up the microphone and hand it over to the other arm"
+    assert blind["handover_mic"].task_at(1).from_arm == "right"
+    assert blind["handover_mic"].task_at(1).to_arm == "left"
+    assert blind["place_a2b_right"].skills == ("pick", "place")
+    assert blind["place_a2b_right"].task_at(1).relation == "right_of"
+    audit = json.loads((base / "results/blind_task_audit.json").read_text())
+    assert audit["verification"]["cache_verification"]["all_checks_pass"] is True
+    assert audit["verification"]["plan_table_verification"]["dataset_integration"]["ok"] is True
+    assert audit["summary"]["retained_frames_total"] == 19832
