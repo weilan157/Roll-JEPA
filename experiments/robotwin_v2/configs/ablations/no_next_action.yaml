@@ -1,0 +1,177 @@
+common:
+  action_dim: 14
+  state_dim: 16
+  action_chunk_size: 32
+dataset:
+  domain: robotwin2
+  dataset_dir: data/robotwin_v2_train
+  data_mode: clean
+  camera_names:
+  - head_camera
+  image_size:
+  - 320
+  - 240
+  siglip_image_size:
+  - 224
+  - 224
+  norm_stats_path: data/robotwin_v2_cache_train/robotwin_stats.json
+  index_path: data/robotwin_v2_cache_train/episodes.json
+  vectors_path: data/robotwin_v2_cache_train/action_state.f32
+  verify_reference: false
+  task_suites:
+  - robotwin2
+  plans_path: experiments/robotwin_v2/plans/robotwin_task_plans_train_mini.json
+  include_tasks:
+  - click_bell
+  - handover_block
+  - place_a2b_left
+  role_max_length: 64
+model:
+  use_proprio: true
+  siglip:
+    path: /home/weiqi/models/SigLIP2-base
+    model_id: google/siglip2-base-patch16-224
+    image_size:
+    - 224
+    - 224
+    freeze_vision: true
+    freeze_text: true
+  fusion:
+    vision_dim: 768
+    model_dim: 384
+    num_heads: 8
+    num_layers: 2
+    num_scene_layers: 2
+    ffn_dim: 1536
+    dropout: 0.0
+  semantic:
+    mode: normal
+    dropout: 0.0
+  state:
+    per_arm_dim: 8
+    embed_dim: 128
+    hidden_dim: 128
+    dropout: 0.0
+  action:
+    hidden_dims:
+    - 1024
+    - 1024
+    - 1024
+    - 1024
+    action_chunk_size: 32
+    action_dim: 14
+    dropout: 0.0
+  dynamics:
+    horizons:
+    - 32
+    group_size: 8
+    action_embed_dim: 384
+    hidden_dim: 1024
+    action_hidden_dim: 512
+    dropout: 0.0
+  progress:
+    hidden_dim: 256
+    dropout: 0.1
+training:
+  action_loss: l1
+  use_action_mask: true
+  gripper_loss_weight: 0.2
+  lambdas:
+    action: 1.0
+    next_action: 0.0
+    jepa: 0.5
+    progress: 0.1
+    grounding: 0.0
+  epochs: 3
+  batch_size: 4
+  grad_accum_steps: 2
+  num_workers: 4
+  bf16: true
+  grad_clip_norm: 1.0
+  weight_decay: 0.01
+  betas:
+  - 0.9
+  - 0.99
+  lr_min_ratio: 0.05
+  warmup_steps: 20
+  seed: 8
+  save_interval_epoch: 1
+  validation_every_epochs: 1
+  stages:
+  - name: stage1
+    epochs: 1
+    vision: frozen
+    text: frozen
+    lrs:
+      vision: 0.0
+      text: 0.0
+      fusion: 0.0001
+      state: 0.0001
+      action: 0.0001
+      dynamics: 0.0001
+      progress: 0.0001
+  - name: stage2
+    epochs: 1
+    vision: last_4
+    text: frozen
+    lrs:
+      vision: 1.0e-05
+      text: 0.0
+      fusion: 0.0001
+      state: 0.0001
+      action: 0.0001
+      dynamics: 0.0001
+      progress: 0.0001
+  - name: stage3
+    epochs: 1
+    vision: all
+    text: all
+    lrs:
+      vision: 5.0e-06
+      text: 1.0e-06
+      fusion: 2.0e-05
+      state: 2.0e-05
+      action: 2.0e-05
+      dynamics: 2.0e-05
+      progress: 2.0e-05
+  progress_labels_path: null
+evaluation:
+  val:
+    dataset_dir: data/robotwin_v2_val
+    data_mode: clean
+    index_path: data/robotwin_v2_cache_val/episodes.json
+    vectors_path: data/robotwin_v2_cache_val/action_state.f32
+    norm_stats_path: data/robotwin_v2_cache_val/robotwin_stats.json
+    plans_path: experiments/robotwin_v2/plans/robotwin_task_plans_val.json
+    tasks:
+    - turn_switch
+    batch_size: 4
+    num_workers: 2
+    max_batches: 0
+  blind:
+    dataset_dir: data/robotwin_v2_blind
+    data_mode: clean
+    index_path: data/robotwin_v2_cache_blind/episodes.json
+    vectors_path: data/robotwin_v2_cache_blind/action_state.f32
+    norm_stats_path: data/robotwin_v2_cache_blind/robotwin_stats.json
+    plans_path: experiments/robotwin_v2/plans/robotwin_task_plans_blind_draft.json
+    tasks:
+    - click_alarmclock
+    - place_a2b_right
+    - handover_mic
+    batch_size: 4
+    num_workers: 2
+    max_batches: 0
+inference:
+  action_execution_horizon: 16
+  progress:
+    success_threshold: 0.5
+    failure_threshold: 0.5
+    success_patience: 2
+    failure_patience: 2
+    max_retries: 1
+system:
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 4

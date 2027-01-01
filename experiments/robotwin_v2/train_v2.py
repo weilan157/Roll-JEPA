@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import time
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Mapping
@@ -16,6 +18,7 @@ from torch.utils.data import DataLoader
 from .checkpoint import save_v2_checkpoint
 from .data import make_v2_dataset, v2_collate_fn
 from .image import prepare_siglip_batch
+from .metrics import evaluate_policy, evaluation_config
 from .policy import build_v2_policy
 from .text import tokenize_role_phrases
 
@@ -52,6 +55,24 @@ def resolve_config_paths(config: Any) -> Any:
         if not path.is_absolute():
             path = (Path.cwd() / path).resolve()
         OmegaConf.update(resolved, key, str(path), merge=False)
+    evaluation = resolved.get("evaluation", None)
+    if evaluation is not None:
+        for split_name in list(evaluation.keys()):
+            for field in (
+                "dataset_dir",
+                "index_path",
+                "vectors_path",
+                "norm_stats_path",
+                "plans_path",
+            ):
+                dotted = f"evaluation.{split_name}.{field}"
+                value = OmegaConf.select(resolved, dotted)
+                if value is None or str(value).strip() in ("", "null", "None"):
+                    continue
+                path = Path(str(value)).expanduser()
+                if not path.is_absolute():
+                    path = (Path.cwd() / path).resolve()
+                OmegaConf.update(resolved, dotted, str(path), merge=False)
     return resolved
 
 
@@ -312,12 +333,41 @@ def main() -> None:
     if len(loader) == 0:
         raise RuntimeError("No training batches were produced; check dataset/cache size")
 
+    validation_every = int(config.training.get("validation_every_epochs", 1))
+    val_loader = None
+    val_config = None
+    val_max_batches = 0
+    has_validation_spec = (
+        checkpoint_config.get("evaluation", None) is not None
+        and "val" in checkpoint_config.evaluation
+    )
+    if validation_every > 0 and has_validation_spec:
+        val_config = evaluation_config(checkpoint_config, "val")
+        val_dataset = make_v2_dataset(val_config)
+        val_spec = checkpoint_config.evaluation.val
+        val_batch_size = int(val_spec.get("batch_size", batch_size))
+        val_workers = int(val_spec.get("num_workers", 2))
+        val_max_batches = int(val_spec.get("max_batches", 0))
+        val_loader = DataLoader(
+            val_dataset,
+            batch_size=val_batch_size,
+            shuffle=False,
+            num_workers=val_workers,
+            pin_memory=bool(config.system.get("pin_memory", True)),
+            drop_last=False,
+            collate_fn=v2_collate_fn,
+            persistent_workers=val_workers > 0,
+            prefetch_factor=2 if val_workers > 0 else None,
+        )
+
     policy = build_v2_policy(config, device=device)
     start_epoch = 1
+    resumed_global_step = 0
     if args.resume:
         payload = torch.load(args.resume, map_location="cpu", weights_only=False)
         policy.load_state_dict(payload["model_state_dict"])
         start_epoch = int(payload.get("epoch") or 0) + 1
+        resumed_global_step = int(payload.get("global_step") or 0)
         print("Resume: model weights loaded; optimizer/scheduler are rebuilt for the stage.")
     policy.train()
     schedule = stage_schedule(config)
@@ -328,14 +378,21 @@ def main() -> None:
     run_name = args.run_name or datetime.now().strftime("rolljepa_v2_%Y%m%d_%H%M%S")
     run_dir = Path(args.save_dir) / run_name
     run_dir.mkdir(parents=True, exist_ok=True)
-    OmegaConf.save(config, run_dir / "config_robotwin_v2.yaml")
+    OmegaConf.save(checkpoint_config, run_dir / "config_robotwin_v2.yaml")
     print(
         f"device={device} bf16_autocast={use_bf16} frames={len(dataset)} batches={len(loader)} "
-        f"tasks={len(dataset.task_names)} batch_size={batch_size} run_dir={run_dir}",
+        f"tasks={dataset.task_names} batch_size={batch_size} run_dir={run_dir} "
+        f"val_frames={0 if val_loader is None else len(val_loader.dataset)} "
+        f"val_every={validation_every}",
         flush=True,
     )
 
-    global_step = 0
+    global_step = resumed_global_step
+    metrics_log = (run_dir / "metrics.jsonl").open("a", encoding="utf-8")
+    best_val = float("inf")
+    best_val_epoch: int | None = None
+    best_val_metrics: dict[str, Any] | None = None
+    run_started = time.perf_counter()
     total_epochs = int(config.training.epochs)
     stop_epoch = min(total_epochs, int(args.stop_epoch or total_epochs))
     grad_accum = max(1, int(config.training.grad_accum_steps))
@@ -345,12 +402,14 @@ def main() -> None:
         stage_cfg = stage["config"]
         apply_stage(policy, stage_cfg)
         optimizer, _ = build_optimizer(policy, stage_cfg, config, device)
-        stage_epochs = stage["end_epoch"] - stage["start_epoch"] + 1
-        total_steps = max(1, (stage_epochs * len(loader)) // grad_accum)
+        first_epoch = max(stage["start_epoch"], start_epoch)
+        last_epoch = min(stage["end_epoch"], stop_epoch)
+        effective_epochs = max(0, last_epoch - first_epoch + 1)
+        total_steps = max(1, (effective_epochs * len(loader)) // grad_accum)
         scheduler = build_scheduler(
             optimizer,
             total_steps=total_steps,
-            warmup_steps=int(config.training.get("warmup_steps", 0)),
+            warmup_steps=0 if args.resume else int(config.training.get("warmup_steps", 0)),
             lr_min_ratio=float(config.training.get("lr_min_ratio", 0.05)),
         )
         print(
@@ -364,11 +423,14 @@ def main() -> None:
         for epoch in range(stage["start_epoch"], min(stage["end_epoch"], stop_epoch) + 1):
             if epoch < start_epoch:
                 continue
+            epoch_started = time.perf_counter()
             policy.train()
             sync_frozen_eval(policy)
             optimizer.zero_grad(set_to_none=True)
             epoch_loss = 0.0
+            epoch_components: dict[str, float] = defaultdict(float)
             epoch_steps = 0
+            epoch_optimizer_steps = 0
             micro = 0
             last_output = None
             for batch_index, batch in enumerate(loader):
@@ -383,6 +445,8 @@ def main() -> None:
                 (loss / grad_accum).backward()
                 micro += 1
                 epoch_loss += float(loss.detach())
+                for name, value in output["losses"].items():
+                    epoch_components[name] += float(value.detach())
                 epoch_steps += 1
                 last_output = output
                 is_last = batch_index + 1 == len(loader) or (
@@ -398,6 +462,7 @@ def main() -> None:
                     optimizer.zero_grad(set_to_none=True)
                     global_step += 1
                     stage_steps += 1
+                    epoch_optimizer_steps += 1
                     stage_loss += float(loss.detach())
                     micro = 0
                     if global_step % 20 == 0 or global_step == 1:
@@ -414,6 +479,88 @@ def main() -> None:
                 f"optimizer_steps={stage_steps}",
                 flush=True,
             )
+            train_components = {
+                name: value / epoch_steps for name, value in epoch_components.items()
+            }
+            val_metrics = None
+            if val_loader is not None:
+                last_stage_epoch = min(stage["end_epoch"], stop_epoch)
+                validate_now = (
+                    epoch % validation_every == 0
+                    or epoch == stop_epoch
+                    or epoch == last_stage_epoch
+                )
+                if validate_now:
+                    val_metrics = evaluate_policy(
+                        policy,
+                        val_loader,
+                        val_config,
+                        device,
+                        use_bf16=use_bf16,
+                        max_batches=val_max_batches,
+                    )
+                    policy.train()
+                    sync_frozen_eval(policy)
+                    primary = float(
+                        val_metrics.get("action_normalized_weighted_l1", float("nan"))
+                    )
+                    next_metrics = val_metrics.get("next_action") or {}
+                    jepa_metrics = val_metrics.get("jepa") or {}
+                    print(
+                        f"val stage={stage['name']} epoch={epoch} action_l1={primary:.5f} "
+                        f"raw_mae={val_metrics['action_raw_mae']:.5f} "
+                        f"next_l1={next_metrics.get('normalized_weighted_l1', float('nan')):.5f} "
+                        f"jepa_mse={jepa_metrics.get('mse', float('nan')):.5f}",
+                        flush=True,
+                    )
+                    if math.isfinite(primary) and primary < best_val:
+                        best_val = primary
+                        best_val_epoch = epoch
+                        best_val_metrics = val_metrics
+                        best_path = run_dir / "best.pt"
+                        save_v2_checkpoint(
+                            best_path,
+                            policy,
+                            checkpoint_config,
+                            metadata={
+                                "stage": stage["name"],
+                                "epoch": epoch,
+                                "global_step": global_step,
+                                "selection_metric": "val_action_normalized_weighted_l1",
+                                "val_metrics": val_metrics,
+                                "trainable_params": int(
+                                    sum(p.numel() for p in policy.parameters() if p.requires_grad)
+                                ),
+                                "dataset_frames": len(dataset),
+                                "tasks": dataset.task_names,
+                                "plans_path": str(
+                                    OmegaConf.select(checkpoint_config, "dataset.plans_path")
+                                ),
+                            },
+                            epoch=epoch,
+                            global_step=global_step,
+                        )
+                        print(
+                            f"Saved best {best_path} (val_action_l1={best_val:.5f})",
+                            flush=True,
+                        )
+            metrics_log.write(
+                json.dumps(
+                    {
+                        "stage": stage["name"],
+                        "epoch": epoch,
+                        "global_step": global_step,
+                        "optimizer_steps": epoch_optimizer_steps,
+                        "train_loss": epoch_loss / epoch_steps,
+                        "train_components": train_components,
+                        "val": val_metrics,
+                        "epoch_seconds": time.perf_counter() - epoch_started,
+                        "elapsed_seconds": time.perf_counter() - run_started,
+                    }
+                )
+                + "\n"
+            )
+            metrics_log.flush()
             save = (
                 epoch == stop_epoch
                 or epoch == stage["end_epoch"]
@@ -445,6 +592,13 @@ def main() -> None:
         print(
             f"stage={stage['name']} done in {time.perf_counter() - stage_start:.1f}s "
             f"mean_loss={stage_loss / max(stage_steps, 1):.5f}",
+            flush=True,
+        )
+    metrics_log.close()
+    if best_val_epoch is not None:
+        print(
+            f"best val epoch={best_val_epoch} action_l1={best_val:.5f} "
+            f"(selection metric: val_action_normalized_weighted_l1)",
             flush=True,
         )
 

@@ -1,0 +1,18 @@
+{
+  "turn_switch": {
+    "version": "roll_jepa.v2.task_plan.v1",
+    "goal": "click the switch",
+    "steps": [
+      {
+        "skill": "press",
+        "arm": "both",
+        "source": "switch",
+        "gripper": "close"
+      }
+    ],
+    "metadata": {
+      "status": "draft-reviewed",
+      "evidence": "RoboTwin task page: use the robotic arm to click the switch; demos use one arm and close the gripper before clicking."
+    }
+  }
+}

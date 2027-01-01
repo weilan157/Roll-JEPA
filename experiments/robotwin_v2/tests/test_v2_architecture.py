@@ -362,3 +362,86 @@ def make_tiny_policy_with_lambdas(lambdas):
         state_min=torch.full((STATE_DIM,), -1.0),
         state_max=torch.ones(STATE_DIM),
     )
+
+
+def test_policy_semantic_mode_none_bypasses_text_and_is_task_independent():
+    torch.manual_seed(3)
+    config = tiny_config()
+    config.model.semantic.mode = "none"
+    backbone = make_tiny_backbone()
+    policy = build_v2_policy(
+        config,
+        backbone=backbone,
+        action_min=torch.full((ACTION_DIM,), -1.0),
+        action_max=torch.ones(ACTION_DIM),
+        state_min=torch.full((STATE_DIM,), -1.0),
+        state_max=torch.ones(STATE_DIM),
+    )
+    policy.eval()
+    batch = tiny_batch(batch=2)
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("SigLIP text tower must be bypassed in semantic_mode='none'")
+
+    backbone.encode_text = forbidden  # type: ignore[method-assign]
+    with torch.inference_mode():
+        first = policy.encode_semantics(
+            phrase_embeddings=torch.randn(2, 3, TEXT_HIDDEN),
+            field_ids=batch["field_ids"],
+        )
+        second = policy.encode_semantics(
+            phrase_embeddings=torch.randn(2, 3, TEXT_HIDDEN) * 9.0,
+            field_ids=None,
+        )
+    torch.testing.assert_close(first, second)
+    assert first.shape == (2, 3, 32)
+
+
+def test_policy_skips_disabled_auxiliary_heads_and_keeps_future_world():
+    torch.manual_seed(4)
+    config = tiny_config()
+    config.training.lambdas.jepa = 0.0
+    config.training.lambdas.next_action = 0.0
+    backbone = make_tiny_backbone()
+    policy = build_v2_policy(
+        config,
+        backbone=backbone,
+        action_min=torch.full((ACTION_DIM,), -1.0),
+        action_max=torch.ones(ACTION_DIM),
+        state_min=torch.full((STATE_DIM,), -1.0),
+        state_max=torch.ones(STATE_DIM),
+    )
+    policy.train()
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("dynamics must not run when lambda_jepa=0")
+
+    policy.dynamics.forward = forbidden  # type: ignore[method-assign]
+    output = policy(**tiny_batch(batch=2))
+    assert output["next_action"] is None
+    assert output["jepa_predictions"] is None
+    assert output["future_world"] is None
+    assert "next_action" not in output["losses"]
+    assert "jepa" not in output["losses"]
+    assert "action" in output["losses"]
+
+    # JEPA-only loss (next action disabled) still computes the future world
+    # target and the dynamics prediction.
+    torch.manual_seed(5)
+    config2 = tiny_config()
+    config2.training.lambdas.next_action = 0.0
+    policy2 = build_v2_policy(
+        config2,
+        backbone=make_tiny_backbone(),
+        action_min=torch.full((ACTION_DIM,), -1.0),
+        action_max=torch.ones(ACTION_DIM),
+        state_min=torch.full((STATE_DIM,), -1.0),
+        state_max=torch.ones(STATE_DIM),
+    )
+    policy2.train()
+    output2 = policy2(**tiny_batch(batch=2))
+    assert output2["next_action"] is None
+    assert "next_action" not in output2["losses"]
+    assert output2["jepa_predictions"] is not None
+    assert output2["future_world"] is not None
+    assert "jepa" in output2["losses"]

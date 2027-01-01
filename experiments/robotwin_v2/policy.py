@@ -100,6 +100,7 @@ class RollJEPAV2Policy(nn.Module):
         action_chunk_size: int = 32,
         action_dim: int = 14,
         use_proprio: bool = True,
+        semantic_mode: str = "normal",
         gripper_loss_weight: float = 0.2,
         action_loss_type: str = "l1",
         use_action_mask: bool = True,
@@ -116,6 +117,11 @@ class RollJEPAV2Policy(nn.Module):
         self.action_chunk_size = int(action_chunk_size)
         self.action_dim = int(action_dim)
         self.use_proprio = bool(use_proprio)
+        self.semantic_mode = str(semantic_mode)
+        if self.semantic_mode not in ("normal", "none"):
+            raise ValueError(
+                f"semantic_mode must be 'normal' or 'none', got {self.semantic_mode!r}"
+            )
         self.gripper_loss_weight = float(gripper_loss_weight)
         self.action_loss_type = action_loss_type
         self.use_action_mask = bool(use_action_mask)
@@ -213,6 +219,21 @@ class RollJEPAV2Policy(nn.Module):
         role_attention_mask: torch.Tensor | None = None,
         field_ids: Mapping[str, torch.Tensor] | None = None,
     ) -> torch.Tensor:
+        if self.semantic_mode == "none":
+            reference = phrase_embeddings if phrase_embeddings is not None else role_input_ids
+            if reference is None:
+                raise ValueError("semantic_mode='none' still requires a batch reference")
+            zeros = torch.zeros(
+                int(reference.shape[0]),
+                3,
+                self.backbone.text_dim,
+                device=reference.device,
+                dtype=torch.float32,
+            )
+            # No task text and no structured fields: the semantic tokens become
+            # learned role biases only.  This is the "w/o language guidance"
+            # ablation; the SigLIP text tower is intentionally bypassed.
+            return self.semantic_encoder(zeros, None)
         if phrase_embeddings is None:
             if role_input_ids is None:
                 raise ValueError("Provide phrase_embeddings or role_input_ids")
@@ -389,6 +410,7 @@ class RollJEPAV2Policy(nn.Module):
             "progress": progress_output,
             "next_action": None,
             "jepa_predictions": None,
+            "future_world": None,
             "loss": None,
             "losses": {},
         }
@@ -422,10 +444,20 @@ class RollJEPAV2Policy(nn.Module):
                 else total + self.lambdas["action"] * action_loss
             )
 
-        needs_future_encoding = (
+        # Ablations set auxiliary lambdas to zero.  Skip the corresponding
+        # heads and targets entirely so "lambda=0" is a real compute and
+        # gradient ablation, not merely a multiplied-out loss term.
+        use_next_action = (
+            next_action_sequence is not None and self.lambdas["next_action"] > 0
+        )
+        has_jepa_targets = future_world_targets is not None or (
             future_pixel_values is not None
-            or future_state is not None
-            or next_action_sequence is not None
+            and future_state is not None
+            and 32 in self.dynamics.horizons
+        )
+        use_jepa = self.lambdas["jepa"] > 0 and has_jepa_targets
+        needs_future_encoding = use_next_action or (
+            use_jepa and future_world_targets is None
         )
         future_world = None
         if needs_future_encoding:
@@ -441,7 +473,8 @@ class RollJEPAV2Policy(nn.Module):
                 spatial_shapes=future_spatial_shapes,
             )
             future_world = future["world"]
-            if next_action_sequence is not None:
+            result["future_world"] = future_world
+            if use_next_action:
                 next_prediction = self.action_head(future["joint"])
                 result["next_action"] = next_prediction
                 next_normalized = self.normalize_action(next_action_sequence)
@@ -466,12 +499,14 @@ class RollJEPAV2Policy(nn.Module):
                     else total + self.lambdas["next_action"] * next_loss
                 )
 
-        targets: dict[int, torch.Tensor] = {}
-        if future_world_targets is not None:
-            targets.update({int(h): target for h, target in future_world_targets.items()})
-        elif future_world is not None and 32 in self.dynamics.horizons:
-            targets[32] = future_world
-        if targets:
+        if use_jepa:
+            targets: dict[int, torch.Tensor] = {}
+            if future_world_targets is not None:
+                targets.update({int(h): target for h, target in future_world_targets.items()})
+            elif future_world is not None:
+                targets[32] = future_world
+            if not targets:
+                raise ValueError("JEPA is enabled but no future world targets are available")
             if normalized_action is None:
                 raise ValueError(
                     "action_sequence is required as the JEPA action condition when future targets exist"
@@ -623,6 +658,7 @@ def build_v2_policy(
         action_chunk_size=chunk_size,
         action_dim=action_dim,
         use_proprio=bool(_cfg_get(config, "model.use_proprio", True)),
+        semantic_mode=str(_cfg_get(config, "model.semantic.mode", "normal")),
         gripper_loss_weight=float(_cfg_get(config, "training.gripper_loss_weight", 0.2)),
         action_loss_type=str(_cfg_get(config, "training.action_loss", "l1")),
         use_action_mask=bool(_cfg_get(config, "training.use_action_mask", True)),
