@@ -1,0 +1,1481 @@
+{
+  "schema": "rolljepa.robotwin_raster_closed_loop.summary.v1",
+  "created_at": "2027-01-02T09:05:43+0800",
+  "status": "raster_protocol_smoke_passed_with_A2_A3_interface_verified_with_caveats",
+  "WARNING": "RASTER (Mesa lavapipe, shader dir default) is NON-REFERENCE rendering. All eval_success values are development protocol evidence only; they are NOT RT benchmark results and NOT evidence that V2 policy works on the reference simulator.",
+  "environment": {
+    "simulator_root": "/home/weiqi/RoboTwin-raster",
+    "simulator_head": "5fafb0efb7bab9678796642b05a8939ca1068a47",
+    "shader_line": [
+      "sapien.render.set_camera_shader_dir(\"default\")"
+    ],
+    "reference_shader": "rt (RT+SAPIEN ray tracing, blocked on WSL: Vulkan Device is not visible to CUDA)",
+    "env_vars": {
+      "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+      "LD_LIBRARY_PATH": "/usr/lib/wsl/lib:/usr/lib/x86_64-linux-gnu",
+      "CUDA_VISIBLE_DEVICES": null
+    },
+    "python_env": "/home/weiqi/robotwin_env (Python 3.10.22, torch 2.4.1+cu121, sapien 3.0.0b1)",
+    "sapien_device_summary": "GPU: llvmpipe (LLVM 22.1.2, 256 bits)\n  Supported: 1\n  Present:   1\n  cudaId:    -1\n  rayTrace:  1\n  cudaMode   -1\n",
+    "raster_device": "llvmpipe (Mesa 26.2.4, CPU Vulkan)"
+  },
+  "raster_obs_probe": {
+    "timings": {
+      "sapien_test_s": 0.06,
+      "setup_demo_s": 24.64,
+      "get_obs_first_full_cameras_s": 22.96,
+      "get_obs_second_full_cameras_s": 6.11,
+      "total_s": 53.77
+    },
+    "camera_speedup": false,
+    "cameras": {
+      "left_camera": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": [
+          224.52,
+          219.21,
+          219.21
+        ],
+        "std": [
+          16.05,
+          20.42,
+          20.42
+        ],
+        "min": 7,
+        "max": 244,
+        "unique_colors": 48,
+        "intrinsic_shape": [
+          3,
+          3
+        ]
+      },
+      "right_camera": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": [
+          223.95,
+          218.68,
+          218.68
+        ],
+        "std": [
+          15.86,
+          20.22,
+          20.22
+        ],
+        "min": 7,
+        "max": 242,
+        "unique_colors": 40,
+        "intrinsic_shape": [
+          3,
+          3
+        ]
+      },
+      "head_camera": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": [
+          229.98,
+          229.25,
+          229.27
+        ],
+        "std": [
+          27.62,
+          28.3,
+          28.18
+        ],
+        "min": 7,
+        "max": 255,
+        "unique_colors": 351,
+        "intrinsic_shape": [
+          3,
+          3
+        ]
+      },
+      "front_camera": {
+        "rgb_shape": [
+          240,
+          320,
+          3
+        ],
+        "dtype": "uint8",
+        "mean": [
+          216.99,
+          211.5,
+          211.54
+        ],
+        "std": [
+          27.85,
+          29.32,
+          29.07
+        ],
+        "min": 18,
+        "max": 255,
+        "unique_colors": 639,
+        "intrinsic_shape": [
+          3,
+          3
+        ]
+      }
+    },
+    "observation_groups": [
+      "front_camera",
+      "head_camera",
+      "left_camera",
+      "right_camera"
+    ],
+    "endpose_keys": [
+      "left_endpose",
+      "left_gripper",
+      "right_endpose",
+      "right_gripper"
+    ],
+    "joint_action_vector_shape": [
+      14
+    ],
+    "pointcloud_shape": [
+      0
+    ],
+    "obs1_vs_obs2_head_mae": 0.0,
+    "endpose_values": {
+      "left_endpose": [
+        -0.2979,
+        -0.3138,
+        0.942,
+        0.7,
+        -0.0,
+        -0.0,
+        0.7141
+      ],
+      "left_gripper": 1.0,
+      "right_endpose": [
+        0.3064,
+        -0.3128,
+        0.941,
+        0.7036,
+        -0.0,
+        -0.0,
+        0.7106
+      ],
+      "right_gripper": 1.0
+    },
+    "state_30d": {
+      "shape": [
+        30
+      ],
+      "dtype": "float64",
+      "finite": true,
+      "min": -0.3138,
+      "max": 1.0,
+      "layout": "[left endpose7, left gripper_cmd, left arm qpos6, left gripper norm, right endpose7, right gripper_cmd, right arm qpos6, right gripper norm]",
+      "values_extra": {
+        "left_gripper_raw": 0.04424,
+        "right_gripper_raw": 0.04424,
+        "left_gripper_norm": 0.98612,
+        "right_gripper_norm": 0.98612
+      }
+    },
+    "raster_vs_hdf5_rt_frame": {
+      "hdf5": "/home/weiqi/Roll-JEPA/data/robotwin_v2_subset/click_bell/demo_clean/data/episode0.hdf5 observation/head_camera/rgb[0] (seed0, RT)",
+      "raster_head_mean": [
+        229.98,
+        229.25,
+        229.27
+      ],
+      "hdf5_rt_head_mean_rgb_est": [
+        242.98,
+        242.5,
+        246.27
+      ],
+      "pixel_mae": 14.77,
+      "note": "same scene structure (bell/table/arm) visible in both; raster lacks RT shadows/OIDN denoise and is darker; domain gap => policy success on raster is not RT performance"
+    },
+    "source": "/home/weiqi/robotwin_logs/raster_obs_probe.json"
+  },
+  "harness": {
+    "script": "/home/weiqi/robotwin_work/raster_closed_loop.py",
+    "semantics": {
+      "reset": "RoboTwin has no usable gym reset(); reset equivalent = env.close_env() then env.setup_demo(now_ep_num=trial, seed=0, is_test=True, **task_options); verified same env object",
+      "obs": "env.get_obs() returns HWC uint8 RGB head camera 240x320x3 + endpose 16D + joint_action 14D + pointcloud(empty); install_camera_speedup([\"head_camera\"]) renders only head; full get_obs renders 4 cameras",
+      "step": "env.take_action(action_14d_float32, action_type=\"qpos\"); increments env.take_action_cnt; sets env.eval_success internally when check_success fires (success branch also calls env.get_obs)",
+      "queue": "refresh observation only when model/expert 16-step queue is empty; take one action per env step; queue_after first action=15; refresh at take_action_cnt 0,16,32,48",
+      "limit": "env.step_lim set from harness limits; loop stops at take_action_cnt>=limit or eval_success"
+    },
+    "expert_replay": {
+      "source_hdf5": "/home/weiqi/Roll-JEPA/data/robotwin_v2_subset/click_bell/demo_clean/data/episode0.hdf5",
+      "raw_rows": 81,
+      "limits": [
+        40,
+        350
+      ],
+      "execution_horizon": 16,
+      "seed": 0,
+      "task": "click_bell",
+      "scene": "demo_clean",
+      "trials": [
+        {
+          "trial": 0,
+          "limit": 40,
+          "steps": 40,
+          "success": false,
+          "eval_success": false,
+          "plan_success": true,
+          "stage_success_tag": false,
+          "check_success_now": false,
+          "success_interpretation": "expert HDF5 replay (protocol smoke only, raster non-reference)",
+          "refresh_steps": [
+            0,
+            16,
+            32
+          ],
+          "obs_total_calls": 3,
+          "obs_loop_calls": 3,
+          "obs_internal_success_calls": 0,
+          "obs_consistency": true,
+          "obs_render_times_s": [
+            7.1,
+            1.65,
+            1.611
+          ],
+          "setup_s": 22.369,
+          "loop_s": 11.764,
+          "total_s": 34.13,
+          "env_step_s_mean": 0.029,
+          "env_step_s_max": 0.048,
+          "policy_s_sum": 0.0,
+          "policy_s_mean": 0.0,
+          "n_actions": 40,
+          "actions_all_finite": true,
+          "action_min": -1.3828,
+          "action_max": 2.2657,
+          "chunk_refill_steps": [
+            1,
+            17,
+            33
+          ],
+          "first_action": {
+            "left_gripper": 1.0,
+            "right_gripper": 1.0,
+            "queue_after": 15,
+            "env_step_s": 0.04
+          },
+          "last_action": {
+            "take_action_cnt": 40,
+            "left_gripper": 0.7739,
+            "right_gripper": 1.0,
+            "queue_after": 8,
+            "env_step_s": 0.014,
+            "eval_success_after": false
+          },
+          "reset_state": {
+            "take_action_cnt": 0,
+            "eval_success": false,
+            "plan_success": true,
+            "step_lim_before": 400
+          },
+          "step_lim_set": 40
+        },
+        {
+          "trial": 1,
+          "limit": 350,
+          "steps": 63,
+          "success": true,
+          "eval_success": true,
+          "plan_success": true,
+          "stage_success_tag": true,
+          "check_success_now": true,
+          "success_interpretation": "expert HDF5 replay (protocol smoke only, raster non-reference)",
+          "refresh_steps": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "obs_total_calls": 5,
+          "obs_loop_calls": 4,
+          "obs_internal_success_calls": 1,
+          "obs_consistency": true,
+          "obs_render_times_s": [
+            1.847,
+            1.494,
+            1.576,
+            1.531,
+            1.577
+          ],
+          "setup_s": 0.152,
+          "loop_s": 9.813,
+          "total_s": 9.96,
+          "env_step_s_mean": 0.0492,
+          "env_step_s_max": 1.636,
+          "policy_s_sum": 0.0,
+          "policy_s_mean": 0.0,
+          "n_actions": 63,
+          "actions_all_finite": true,
+          "action_min": -1.3828,
+          "action_max": 2.2665,
+          "chunk_refill_steps": [
+            1,
+            17,
+            33,
+            49
+          ],
+          "first_action": {
+            "left_gripper": 1.0,
+            "right_gripper": 1.0,
+            "queue_after": 15,
+            "env_step_s": 0.017
+          },
+          "last_action": {
+            "take_action_cnt": 63,
+            "left_gripper": 0.0,
+            "right_gripper": 1.0,
+            "queue_after": 1,
+            "env_step_s": 1.636,
+            "eval_success_after": true
+          },
+          "reset_state": {
+            "take_action_cnt": 0,
+            "eval_success": false,
+            "plan_success": true,
+            "step_lim_before": 400
+          },
+          "step_lim_set": 350
+        }
+      ],
+      "timings": {
+        "total_s": 44.09
+      },
+      "fatal": null,
+      "reset_determinism": "expert trials t0/t1 step0,step16,step32 PNG md5 identical: d8fb72b3..., 25776c59..., 8204cd29...",
+      "source": "/home/weiqi/robotwin_work/raster_closed_loop_expert.json"
+    },
+    "v2_a1_policy": {
+      "policy": {
+        "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_no_language/best.pt",
+        "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+        "class": "V2Inference",
+        "execution_horizon": 16,
+        "chunk_size": 32,
+        "device": "cpu",
+        "uses_action_history": true,
+        "state_dim": -1
+      },
+      "limits": [
+        350
+      ],
+      "execution_horizon": 16,
+      "seed": 0,
+      "task": "click_bell",
+      "checkpoint_sha256": "e25e424cc7cb1b52fd79903f931a731a69049f26e1fc7e81a19e041c1a12c8e5",
+      "trials": [
+        {
+          "trial": 0,
+          "limit": 350,
+          "steps": 49,
+          "success": true,
+          "eval_success": true,
+          "plan_success": true,
+          "stage_success_tag": true,
+          "check_success_now": true,
+          "success_interpretation": "A1 policy smoke (raster non-reference; NOT a benchmark or policy-quality conclusion)",
+          "refresh_steps": [
+            0,
+            16,
+            32,
+            48
+          ],
+          "obs_total_calls": 5,
+          "obs_loop_calls": 4,
+          "obs_internal_success_calls": 1,
+          "obs_consistency": true,
+          "obs_render_times_s": [
+            17.726,
+            1.511,
+            1.488,
+            1.51,
+            1.494
+          ],
+          "setup_s": 23.969,
+          "loop_s": 26.745,
+          "total_s": 50.71,
+          "env_step_s_mean": 0.0639,
+          "env_step_s_max": 1.544,
+          "policy_s_sum": 1.108,
+          "policy_s_mean": 0.0226,
+          "n_actions": 49,
+          "actions_all_finite": true,
+          "action_min": -1.3563,
+          "action_max": 2.2499,
+          "chunk_refill_steps": [
+            1,
+            17,
+            33,
+            49
+          ],
+          "first_action": {
+            "left_gripper": 0.965,
+            "right_gripper": 0.9898,
+            "queue_after": 15,
+            "env_step_s": 0.052
+          },
+          "last_action": {
+            "take_action_cnt": 49,
+            "left_gripper": 0.1423,
+            "right_gripper": 1.0018,
+            "queue_after": 15,
+            "env_step_s": 1.544,
+            "eval_success_after": true
+          },
+          "reset_state": {
+            "take_action_cnt": 0,
+            "eval_success": false,
+            "plan_success": true,
+            "step_lim_before": 400
+          },
+          "step_lim_set": 350
+        }
+      ],
+      "timings": {
+        "policy_load_s": 10.54,
+        "total_s": 50.71
+      },
+      "fatal": null,
+      "source": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a1.json"
+    }
+  },
+  "a2_30d_state": {
+    "env_get_obs_has_qpos": false,
+    "external_30d_builder": "build_state_30d(env, obs) in raster_closed_loop.py / raster_obs_probe.py: [left endpose7, gripper_cmd1, arm_qpos6, gripper_norm1, right endpose7, gripper_cmd1, arm_qpos6, gripper_norm1] = 30D; layout matches V21_P1_QPOS_A2.md",
+    "verified_shape": 30,
+    "verified_finite": true,
+    "current_v2inference_state_dim": "16 for legacy/A1; 30 when per_arm_dim=15 (A2/A3) via robot_state_and_qpos; implemented uncommitted by lead during this follow-up",
+    "a2_checkpoint_probe": {
+      "checkpoint": "checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_qpos/best.pt",
+      "load": "A2 LOAD OK 7.1 s (V2Inference constructed, horizon 16, chunk 32)",
+      "forward": "FAILED RuntimeError: The size of tensor a (16) must match the size of tensor b (30) at non-singleton dimension 1 (policy.py normalize_state)",
+      "log": "/home/weiqi/robotwin_logs/test_v2_a2_cpu.log",
+      "status": "historical (before lead implemented robot_state_and_qpos); now superseded by a2_online_30d_interface"
+    },
+    "status": "A2 30D online interface verified in raster protocol smoke (see a2_online_30d_interface); A2 1-trial ran successfully for both A2 old-timing checkpoints; still NOT RT benchmark / policy-quality conclusion"
+  },
+  "verified": [
+    "raster renders real 240x320 RGB images on all four cameras (head/front/left/right), non-blank with scene structure matching HDF5 RT frame",
+    "setup_demo + get_obs + take_action(qpos) run end-to-end in /home/weiqi/RoboTwin-raster with VK_ICD_FILENAMES=lvp + LD_LIBRARY_PATH /usr/lib/wsl/lib",
+    "reset via close_env+setup_demo on same env object: 0.152 s, take_action_cnt=0, eval_success=False, frames bit-identical across trials",
+    "observation interface: observation/head_camera/rgb 240x320x3 uint8 RGB; endpose 16D keys; joint_action vector 14D; pointcloud empty; full get_obs returns 4 rgb cameras",
+    "16-step action queue: obs refresh only at steps 0/16/32/48 (take_action_cnt), queue_after=15 after first action, new chunk starts at action 1/17/33/49",
+    "expert HDF5 replay protocol: trial limit 40 stops at 40 steps success=False; trial limit 350 hits eval_success at step 63 and stops; obs calls 4 loop + 1 internal success get_obs = 5, consistency True",
+    "step limit override read correctly (upstream default 400 -> harness 40/350), eval_success/take_action_cnt/plan_success/stage_success_tag readable",
+    "A1 checkpoint (full_v2_prev_action_no_language) V2Inference loads (CPU 10.54 s), 1-trial raster smoke executes 49 steps with 16-step queue, 4 chunks, all actions finite, eval_success at step 49 (protocol only; non-reference)",
+    "30D state composable from env obs + robot qpos (shape 30 finite) for A2 integration",
+    "A2/A3 30D online interface: V2Inference with per_arm_dim=15 accepts observation[\"state30\"] and observation[\"qpos\"]; harness attaches state30 (or qpos) at every refresh; all 3 A2 runs constructed and executed with finite actions; no exceptions",
+    "A2 primary (full_v2_prev_action_qpos) raster protocol: 48 steps to eval_success with 3 loop obs + 1 internal success obs, state30 attached at all 3 refreshes; state_mode=qpos gives identical 48-step / same action range",
+    "A2 no_language_qpos: 350 steps full limit reached (success False), 22 refresh obs (steps 0..336), state30 attached 22/22, all 350 actions finite, no error",
+    "A3 causal inference path: B3 (relative_arm + split gripper head) and B4 (event head, command head used) loaded in V2Inference with per_arm_dim=15, history_at_start=True, relative_arm/split_heads flags; first decision previous_action seeded exactly from env joint_action.vector (absmax diff 0.0, mask=True); all 22 decisions mask=True; current_qpos [1,14] passed each decision; actions absolute qpos finite, 350/350 steps, step limit respected, no errors",
+    "B3/B4 camera/raster protocol: 22 refresh observations at steps 0..336, state30 attached 22/22; eval_success False in both 350-step single-trial raster runs"
+  ],
+  "not_verified_or_caveats": [
+    "raster is NOT reference RT: images differ from RT/HDF5 (mean ~230 vs ~243-246, pixel MAE ~14.8/255; no RT shadows/OIDN); any eval_success including V2 A1 step-49 success is protocol evidence only, not RT benchmark or policy-quality conclusion",
+    "A2 30D checkpoint 1-trial not run: current V2Inference expects 16D state; A2 checkpoint forward fails 16 vs 30 until lead updates V2Inference",
+    "single task click_bell clean, single seed 0, single trial per configuration; no randomized scenes, no other tasks, no multi-worker scaling tests",
+    "raster rendering is CPU (lavapipe): head-only steady ~1.5 s/frame; full 4-camera steady ~6.1 s/frame; not suitable for large benchmark runs (protocol/dev only)",
+    "reference RT rendering in WSL remains blocked by Vulkan-CUDA interop (prior task-7/9 finding); raster worktree is a separate copy with shader dir default",
+    "RoboTwin has no gym reset/step API; harness uses close_env+setup_demo as reset and take_action as step; eval_robotwin_roll_jepa.py not yet wired to raster or V2 backend",
+    "A1 checkpoint 49-step success on raster must not be used to infer RT success; A1 was trained on RT images and raster is domain-shifted; no policy performance claim is made",
+    "A2 results are RASTER non-reference + A2 old-timing checkpoints; success at step 48 (primary) or failure in 350 steps (no_language) are single-trial protocol observations, NOT RT benchmark and NOT policy-quality conclusions",
+    "A2 nolang checkpoint did not trigger eval_success in 350 raster steps; not evaluated on RT; A3/new causal-timing checkpoints not yet tested (lead will notify)",
+    "A3 B3/B4 results are RASTER non-reference + causal protocol checkpoints; single trial click_bell clean seed0; both ran 350 steps without eval_success => no success-rate/policy-quality conclusion and NOT an RT benchmark result",
+    "B4 run used best.pt SHA 6eb41564... (mtime 11:09) while B4 training was still writing epoch2 (11:25); rerun after B4 fully finishes if a final-checkpoint protocol check is needed; event head not used for inference (command head only)"
+  ],
+  "artifacts": {
+    "obs_probe": "/home/weiqi/robotwin_logs/raster_obs_probe.json",
+    "obs_probe_log": "/home/weiqi/robotwin_logs/raster_obs_probe.log",
+    "expert_run": "/home/weiqi/robotwin_work/raster_closed_loop_expert.json",
+    "expert_log": "/home/weiqi/robotwin_logs/raster_closed_loop_expert.log",
+    "v2_a1_run": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a1.json",
+    "v2_a1_log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a1.log",
+    "a2_probe_log": "/home/weiqi/robotwin_logs/test_v2_a2_cpu.log",
+    "harness": "/home/weiqi/robotwin_work/raster_closed_loop.py",
+    "obs_probe_script": "/home/weiqi/robotwin_work/raster_obs_probe.py",
+    "images_dir": "/home/weiqi/robotwin_work/raster_images",
+    "summary_json": "/home/weiqi/robotwin_work/raster_closed_loop_summary.json",
+    "report": "/home/weiqi/robotwin_work/RASTER_CLOSED_LOOP.md",
+    "frozen_reference_audit": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/SIM_SETUP_AUDIT.md",
+    "v2_a2_primary_run": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a2.json",
+    "v2_a2_primary_log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a2.log",
+    "v2_a2_nolang_run": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a2_nolang.json",
+    "v2_a2_nolang_log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a2_nolang.log",
+    "v2_a2_qposmode_run": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a2_qposmode.json",
+    "v2_a2_qposmode_log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a2_qposmode.log",
+    "v2_b3_run": "/home/weiqi/robotwin_work/raster_closed_loop_v2_b3.json",
+    "v2_b3_log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_b3.log",
+    "v2_b4_run": "/home/weiqi/robotwin_work/raster_closed_loop_v2_b4.json",
+    "v2_b4_log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_b4.log"
+  },
+  "a2_online_30d_interface": {
+    "implemented_by_lead_uncommitted": true,
+    "inference_change": "V2Inference._model_inputs -> robot_state_and_qpos(observation); when state_encoder.per_arm_dim==15 (A2/A3) it accepts observation[\"state30\"] (30D per-arm [endpose7, gripper_cmd, arm_qpos6, measured_gripper_norm]) or observation[\"qpos\"] (14D measured [left_arm6, left_grip_norm, right_arm6, right_grip_norm])",
+    "harness_change": "raster_closed_loop.py now builds state30/qpos14 every refresh and attaches it to the obs dict passed to model.step: obs_for_model = dict(obs); obs_for_model[\"state30\"] = st30 (or [\"qpos\"] = qpos14 with --state-mode qpos). --state-mode state30|qpos|none; per-refresh state30/qpos14 shape+finite+passed key recorded.",
+    "scope": "RASTER non-reference rendering + A2 old-timing checkpoints (full+history+qpos, no_language+history+qpos); click_bell clean seed0, limit=350, horizon=16, CPU policy. NOT an RT benchmark and NOT a policy-quality conclusion.",
+    "runs": [
+      {
+        "tag": "v2_a2",
+        "run_json": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a2.json",
+        "log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a2.log",
+        "checkpoint": "checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_qpos/best.pt",
+        "checkpoint_sha256": "b529a7a32f409d783834cc82060666e16c706740ad549d5a27b48bbf110ed5fe",
+        "state_mode": "state30",
+        "policy": {
+          "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_qpos/best.pt",
+          "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+          "class": "V2Inference",
+          "execution_horizon": 16,
+          "chunk_size": 32,
+          "device": "cpu",
+          "uses_action_history": true,
+          "per_arm_dim": 15,
+          "num_arms": 2,
+          "state_mode": "state30",
+          "obs_state_key": "state30"
+        },
+        "timings": {
+          "policy_load_s": 21.01,
+          "total_s": 56.3
+        },
+        "fatal": null,
+        "trials": [
+          {
+            "trial": 0,
+            "limit": 350,
+            "steps": 48,
+            "success": true,
+            "eval_success": true,
+            "plan_success": true,
+            "stage_success_tag": true,
+            "check_success_now": true,
+            "step_limit_respected": true,
+            "steps_equal_limit": false,
+            "refresh_steps": [
+              0,
+              16,
+              32
+            ],
+            "obs_total_calls": 4,
+            "obs_loop_calls": 3,
+            "obs_internal_success_calls": 1,
+            "obs_consistency": true,
+            "obs_state_keys_passed": [
+              "state30",
+              "state30",
+              "state30"
+            ],
+            "state30_all_refreshes": true,
+            "qpos14_all_refreshes": true,
+            "state_attached_every_refresh": true,
+            "obs_render_times_s": [
+              18.434,
+              1.668,
+              1.799,
+              1.854
+            ],
+            "setup_s": 29.679,
+            "loop_s": 26.625,
+            "total_s": 56.3,
+            "env_step_s_mean": 0.078,
+            "env_step_s_max": 1.898,
+            "policy_s_sum": 0.759,
+            "policy_s_mean": 0.0158,
+            "n_actions": 48,
+            "actions_all_finite": true,
+            "action_min": -1.3554,
+            "action_max": 2.2297,
+            "chunk_refill_steps": [
+              1,
+              17,
+              33
+            ],
+            "first_action": {
+              "left_gripper": 0.9929,
+              "right_gripper": 0.9848,
+              "queue_after": 15,
+              "env_step_s": 0.064,
+              "policy_s": 0.347
+            },
+            "last_action": {
+              "take_action_cnt": 48,
+              "left_gripper": 0.1888,
+              "right_gripper": 1.0015,
+              "queue_after": 0,
+              "env_step_s": 1.898,
+              "policy_s": 0.0,
+              "eval_success_after": true
+            },
+            "reset_state": {
+              "take_action_cnt": 0,
+              "eval_success": false,
+              "plan_success": true,
+              "step_lim_before": 400
+            },
+            "step_lim_set": 350,
+            "error": null,
+            "failed_at": null
+          }
+        ]
+      },
+      {
+        "tag": "v2_a2_nolang",
+        "run_json": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a2_nolang.json",
+        "log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a2_nolang.log",
+        "checkpoint": "checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_no_language_qpos/best.pt",
+        "checkpoint_sha256": "bbafecd6b68e1761b5f2c746c0b9966059c6a592fe621d5e4c0a8b81420b4244",
+        "state_mode": "state30",
+        "policy": {
+          "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_no_language_qpos/best.pt",
+          "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+          "class": "V2Inference",
+          "execution_horizon": 16,
+          "chunk_size": 32,
+          "device": "cpu",
+          "uses_action_history": true,
+          "per_arm_dim": 15,
+          "num_arms": 2,
+          "state_mode": "state30",
+          "obs_state_key": "state30"
+        },
+        "timings": {
+          "policy_load_s": 5.3,
+          "total_s": 89.32
+        },
+        "fatal": null,
+        "trials": [
+          {
+            "trial": 0,
+            "limit": 350,
+            "steps": 350,
+            "success": false,
+            "eval_success": false,
+            "plan_success": true,
+            "stage_success_tag": false,
+            "check_success_now": false,
+            "step_limit_respected": true,
+            "steps_equal_limit": true,
+            "refresh_steps": [
+              0,
+              16,
+              32,
+              48,
+              64,
+              80,
+              96,
+              112,
+              128,
+              144,
+              160,
+              176,
+              192,
+              208,
+              224,
+              240,
+              256,
+              272,
+              288,
+              304,
+              320,
+              336
+            ],
+            "obs_total_calls": 22,
+            "obs_loop_calls": 22,
+            "obs_internal_success_calls": 0,
+            "obs_consistency": true,
+            "obs_state_keys_passed": [
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30",
+              "state30"
+            ],
+            "state30_all_refreshes": true,
+            "qpos14_all_refreshes": true,
+            "state_attached_every_refresh": true,
+            "obs_render_times_s": [
+              6.177,
+              1.723,
+              1.742,
+              1.725,
+              1.769,
+              1.763,
+              1.845,
+              1.816,
+              1.722,
+              1.703,
+              1.73,
+              1.716,
+              1.665,
+              1.85,
+              1.772,
+              1.885,
+              1.753,
+              1.732,
+              1.769,
+              1.819,
+              1.812,
+              1.661
+            ],
+            "setup_s": 28.996,
+            "loop_s": 60.323,
+            "total_s": 89.32,
+            "env_step_s_mean": 0.0343,
+            "env_step_s_max": 0.093,
+            "policy_s_sum": 3.501,
+            "policy_s_mean": 0.01,
+            "n_actions": 350,
+            "actions_all_finite": true,
+            "action_min": -1.3323,
+            "action_max": 2.1338,
+            "chunk_refill_steps": [
+              1,
+              17,
+              33,
+              49,
+              65,
+              81,
+              97,
+              113,
+              129,
+              145,
+              161,
+              177,
+              193,
+              209,
+              225,
+              241,
+              257,
+              273,
+              289,
+              305,
+              321,
+              337
+            ],
+            "first_action": {
+              "left_gripper": 0.9607,
+              "right_gripper": 0.9585,
+              "queue_after": 15,
+              "env_step_s": 0.076,
+              "policy_s": 0.299
+            },
+            "last_action": {
+              "take_action_cnt": 350,
+              "left_gripper": -0.0281,
+              "right_gripper": 0.9992,
+              "queue_after": 2,
+              "env_step_s": 0.024,
+              "policy_s": 0.0,
+              "eval_success_after": false
+            },
+            "reset_state": {
+              "take_action_cnt": 0,
+              "eval_success": false,
+              "plan_success": true,
+              "step_lim_before": 400
+            },
+            "step_lim_set": 350,
+            "error": null,
+            "failed_at": null
+          }
+        ]
+      },
+      {
+        "tag": "v2_a2_qposmode",
+        "run_json": "/home/weiqi/robotwin_work/raster_closed_loop_v2_a2_qposmode.json",
+        "log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_a2_qposmode.log",
+        "checkpoint": "checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_qpos/best.pt (state-mode=qpos)",
+        "checkpoint_sha256": "b529a7a32f409d783834cc82060666e16c706740ad549d5a27b48bbf110ed5fe",
+        "state_mode": "qpos",
+        "policy": {
+          "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_qpos/best.pt",
+          "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+          "class": "V2Inference",
+          "execution_horizon": 16,
+          "chunk_size": 32,
+          "device": "cpu",
+          "uses_action_history": true,
+          "per_arm_dim": 15,
+          "num_arms": 2,
+          "state_mode": "qpos",
+          "obs_state_key": "qpos"
+        },
+        "timings": {
+          "policy_load_s": 3.91,
+          "total_s": 43.46
+        },
+        "fatal": null,
+        "trials": [
+          {
+            "trial": 0,
+            "limit": 350,
+            "steps": 48,
+            "success": true,
+            "eval_success": true,
+            "plan_success": true,
+            "stage_success_tag": true,
+            "check_success_now": true,
+            "step_limit_respected": true,
+            "steps_equal_limit": false,
+            "refresh_steps": [
+              0,
+              16,
+              32
+            ],
+            "obs_total_calls": 4,
+            "obs_loop_calls": 3,
+            "obs_internal_success_calls": 1,
+            "obs_consistency": true,
+            "obs_state_keys_passed": [
+              "qpos",
+              "qpos",
+              "qpos"
+            ],
+            "state30_all_refreshes": true,
+            "qpos14_all_refreshes": true,
+            "state_attached_every_refresh": true,
+            "obs_render_times_s": [
+              6.622,
+              1.712,
+              1.751,
+              1.743
+            ],
+            "setup_s": 28.203,
+            "loop_s": 15.254,
+            "total_s": 43.46,
+            "env_step_s_mean": 0.0785,
+            "env_step_s_max": 1.793,
+            "policy_s_sum": 1.155,
+            "policy_s_mean": 0.0241,
+            "n_actions": 48,
+            "actions_all_finite": true,
+            "action_min": -1.3554,
+            "action_max": 2.2297,
+            "chunk_refill_steps": [
+              1,
+              17,
+              33
+            ],
+            "first_action": {
+              "left_gripper": 0.9929,
+              "right_gripper": 0.9848,
+              "queue_after": 15,
+              "env_step_s": 0.079,
+              "policy_s": 0.684
+            },
+            "last_action": {
+              "take_action_cnt": 48,
+              "left_gripper": 0.1888,
+              "right_gripper": 1.0015,
+              "queue_after": 0,
+              "env_step_s": 1.793,
+              "policy_s": 0.0,
+              "eval_success_after": true
+            },
+            "reset_state": {
+              "take_action_cnt": 0,
+              "eval_success": false,
+              "plan_success": true,
+              "step_lim_before": 400
+            },
+            "step_lim_set": 350,
+            "error": null,
+            "failed_at": null
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "A2_construction": "all 3 runs: V2Inference constructed, per_arm_dim=15, num_arms=2, uses_action_history=True, execution_horizon=16, chunk=32, obs_state_key as configured",
+      "state30_every_refresh": "primary: 3/3 refresh steps state30 passed; nolang: 22/22; qposmode: 3/3 qpos passed (state30 also built finite each refresh)",
+      "actions_finite": "primary 48/48, nolang 350/350, qposmode 48/48",
+      "step_limit_and_eval_success": "primary success at step 48 (eval_success True, stops <350); nolang runs full 350 steps with eval_success False (step limit respected); qposmode success at step 48; no exceptions/tracebacks",
+      "notes": [
+        "primary qposmode produced identical step count 48 and action range [-1.3554, 2.2297] as state30 mode => both accepted obs state paths equivalent in this trial",
+        "nolang A2 checkpoint did not trigger eval_success in 350 raster steps; this is a single raster trial, not a policy benchmark",
+        "all eval_success values are raster protocol evidence only; not RT benchmark, not policy quality"
+      ]
+    }
+  },
+  "updated_at": "2027-01-02T11:29:11+0800",
+  "a3_causal_interface_runs": {
+    "scope": "RASTER non-reference rendering + A3 causal/relative-arm/split-gripper checkpoints (B3 causal split; B4 causal event). click_bell clean seed0, limit=350, horizon=16, policy-device=cpu, single trial. NOT RT benchmark and NOT policy-quality/success-rate conclusion.",
+    "checkpoint_family": {
+      "B3": "B3_causal_split_no_language (relative_arm, independent_gripper_head, action_history enabled, dataset.action_shift=1, state_dim=30, per_arm_dim=15)",
+      "B4": "B4_causal_event_no_language (same + event_head; inference uses command head only)"
+    },
+    "inference_features_verified": {
+      "history_at_start": "V2Inference.history_at_start=True for both (dataset.action_shift==1)",
+      "first_decision_seed": "previous_action seeded from observation[\"joint_action\"][\"vector\"] (current drive targets) with mask=True; seed_vs_joint_action_vector_absmax=0.0 in both runs",
+      "later_decisions": "all 22 decisions have previous_action_mask=True; decisions after first use step-returned previous action; at decisions take_action_cnt=16/32 seed_vs_joint_action_vector_absmax also 0.0",
+      "state30": "observation[\"state30\"] attached at every refresh (22/22); state shape [1,30]; qpos derived [1,14]",
+      "current_qpos": "passed to policy at every decision (has_current_qpos=True, shape [1,14]) and relative arm actions decoded to absolute qpos commands (action ranges ~[-1.3, 2.0] rad)",
+      "relative_arm_gripper_heads": "uses_relative_arms=True, uses_split_action_heads=True, action_representation=relative_arm; policy output actions are absolute qpos (finite)"
+    },
+    "runs": [
+      {
+        "tag": "v2_b3",
+        "run_json": "/home/weiqi/robotwin_work/raster_closed_loop_v2_b3.json",
+        "log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_b3.log",
+        "checkpoint": "checkpoints/robotwin_v2/mini_ablations/B3_causal_split_no_language/best.pt",
+        "checkpoint_sha256": "6aabe0a37cef5c2285e72fc8caa554ab1c9c529eb55209a76768d9b2a0e17c20",
+        "checkpoint_note": "best.pt mtime 2027-01-02T11:18; size 1,576,380,097",
+        "state_mode": "state30",
+        "policy": {
+          "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/B3_causal_split_no_language/best.pt",
+          "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+          "class": "V2Inference",
+          "execution_horizon": 16,
+          "chunk_size": 32,
+          "device": "cpu",
+          "uses_action_history": true,
+          "per_arm_dim": 15,
+          "num_arms": 2,
+          "state_mode": "state30",
+          "obs_state_key": "state30",
+          "history_at_start": true,
+          "action_representation": "relative_arm",
+          "uses_relative_arms": true,
+          "uses_split_action_heads": true
+        },
+        "timings": {
+          "policy_load_s": 18.09,
+          "total_s": 108.37
+        },
+        "fatal": null,
+        "trials": [
+          {
+            "trial": 0,
+            "limit": 350,
+            "steps": 350,
+            "success": false,
+            "eval_success": false,
+            "plan_success": true,
+            "stage_success_tag": false,
+            "check_success_now": false,
+            "step_limit_respected": true,
+            "refresh_steps": [
+              0,
+              16,
+              32,
+              48,
+              64,
+              80,
+              96,
+              112,
+              128,
+              144,
+              160,
+              176,
+              192,
+              208,
+              224,
+              240,
+              256,
+              272,
+              288,
+              304,
+              320,
+              336
+            ],
+            "obs_total_calls": 22,
+            "obs_loop_calls": 22,
+            "obs_internal_success_calls": 0,
+            "obs_consistency": true,
+            "obs_state_keys_passed": [
+              "state30"
+            ],
+            "state30_all_refreshes": true,
+            "state_attached_every_refresh": true,
+            "first_decision_history": {
+              "take_action_cnt": 0,
+              "history_at_start": true,
+              "has_previous_action": true,
+              "previous_action_mask": true,
+              "seed_vs_joint_action_vector_absmax": 0.0,
+              "previous_action_absmax": 1.0,
+              "has_current_qpos": true,
+              "current_qpos_shape": [
+                1,
+                14
+              ],
+              "obs_has_state30": true,
+              "obs_has_joint_action": true
+            },
+            "all_decisions_previous_action_mask_true": true,
+            "all_decisions_have_current_qpos": true,
+            "num_predictions": 22,
+            "model_inputs_log_first3": [
+              {
+                "step_index": 0,
+                "take_action_cnt": 0,
+                "history_at_start": true,
+                "has_previous_action": true,
+                "previous_action_mask": true,
+                "previous_action_absmax": 1.0,
+                "state_shape": [
+                  1,
+                  30
+                ],
+                "has_current_qpos": true,
+                "current_qpos_shape": [
+                  1,
+                  14
+                ],
+                "seed_vs_joint_action_vector_absmax": 0.0,
+                "obs_keys": [
+                  "endpose",
+                  "joint_action",
+                  "observation",
+                  "pointcloud",
+                  "state30"
+                ],
+                "obs_has_state30": true,
+                "obs_has_joint_action": true
+              },
+              {
+                "step_index": 0,
+                "take_action_cnt": 16,
+                "history_at_start": true,
+                "has_previous_action": true,
+                "previous_action_mask": true,
+                "previous_action_absmax": 1.26845,
+                "state_shape": [
+                  1,
+                  30
+                ],
+                "has_current_qpos": true,
+                "current_qpos_shape": [
+                  1,
+                  14
+                ],
+                "seed_vs_joint_action_vector_absmax": 0.0,
+                "obs_keys": [
+                  "endpose",
+                  "joint_action",
+                  "observation",
+                  "pointcloud",
+                  "state30"
+                ],
+                "obs_has_state30": true,
+                "obs_has_joint_action": true
+              },
+              {
+                "step_index": 0,
+                "take_action_cnt": 32,
+                "history_at_start": true,
+                "has_previous_action": true,
+                "previous_action_mask": true,
+                "previous_action_absmax": 1.798,
+                "state_shape": [
+                  1,
+                  30
+                ],
+                "has_current_qpos": true,
+                "current_qpos_shape": [
+                  1,
+                  14
+                ],
+                "seed_vs_joint_action_vector_absmax": 0.0,
+                "obs_keys": [
+                  "endpose",
+                  "joint_action",
+                  "observation",
+                  "pointcloud",
+                  "state30"
+                ],
+                "obs_has_state30": true,
+                "obs_has_joint_action": true
+              }
+            ],
+            "obs_render_times_s": [
+              23.341,
+              1.61,
+              1.619,
+              1.873,
+              1.723,
+              1.703,
+              1.771,
+              1.715,
+              1.699,
+              1.694,
+              1.913,
+              1.822,
+              1.742,
+              1.873,
+              1.709,
+              1.701,
+              1.782,
+              1.756,
+              1.865,
+              1.856,
+              2.801,
+              2.019
+            ],
+            "setup_s": 32.664,
+            "loop_s": 75.704,
+            "total_s": 108.37,
+            "env_step_s_mean": 0.0193,
+            "env_step_s_max": 0.261,
+            "policy_s_sum": 4.761,
+            "policy_s_mean": 0.0136,
+            "n_actions": 350,
+            "actions_all_finite": true,
+            "action_min": -1.256,
+            "action_max": 2.0094,
+            "chunk_refill_steps": [
+              1,
+              17,
+              33,
+              49,
+              65,
+              81,
+              97,
+              113,
+              129,
+              145,
+              161,
+              177,
+              193,
+              209,
+              225,
+              241,
+              257,
+              273,
+              289,
+              305,
+              321,
+              337
+            ],
+            "first_action": {
+              "left_gripper": 1.0002,
+              "right_gripper": 1.0018,
+              "queue_after": 15,
+              "env_step_s": 0.261,
+              "policy_s": 1.686
+            },
+            "last_action": {
+              "take_action_cnt": 350,
+              "left_gripper": -0.0022,
+              "right_gripper": 0.9988,
+              "queue_after": 2,
+              "env_step_s": 0.016,
+              "policy_s": 0.0,
+              "eval_success_after": false
+            },
+            "reset_state": {
+              "take_action_cnt": 0,
+              "eval_success": false,
+              "plan_success": true,
+              "step_lim_before": 400
+            },
+            "step_lim_set": 350,
+            "error": null,
+            "failed_at": null
+          }
+        ]
+      },
+      {
+        "tag": "v2_b4",
+        "run_json": "/home/weiqi/robotwin_work/raster_closed_loop_v2_b4.json",
+        "log": "/home/weiqi/robotwin_logs/raster_closed_loop_v2_b4.log",
+        "checkpoint": "checkpoints/robotwin_v2/mini_ablations/B4_causal_event_no_language/best.pt",
+        "checkpoint_sha256": "6eb4156458d5c1cc5d6b7c72e18dd264991b9838e20d492ca223adc03fe6cb37",
+        "checkpoint_note": "best.pt mtime 2027-01-02T11:09; at run time B4 training was still writing (checkpoint_epoch_2.pt 11:25) => interim best; rerun after B4 finishes if needed",
+        "state_mode": "state30",
+        "policy": {
+          "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/B4_causal_event_no_language/best.pt",
+          "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+          "class": "V2Inference",
+          "execution_horizon": 16,
+          "chunk_size": 32,
+          "device": "cpu",
+          "uses_action_history": true,
+          "per_arm_dim": 15,
+          "num_arms": 2,
+          "state_mode": "state30",
+          "obs_state_key": "state30",
+          "history_at_start": true,
+          "action_representation": "relative_arm",
+          "uses_relative_arms": true,
+          "uses_split_action_heads": true
+        },
+        "timings": {
+          "policy_load_s": 10.45,
+          "total_s": 87.97
+        },
+        "fatal": null,
+        "trials": [
+          {
+            "trial": 0,
+            "limit": 350,
+            "steps": 350,
+            "success": false,
+            "eval_success": false,
+            "plan_success": true,
+            "stage_success_tag": false,
+            "check_success_now": false,
+            "step_limit_respected": true,
+            "refresh_steps": [
+              0,
+              16,
+              32,
+              48,
+              64,
+              80,
+              96,
+              112,
+              128,
+              144,
+              160,
+              176,
+              192,
+              208,
+              224,
+              240,
+              256,
+              272,
+              288,
+              304,
+              320,
+              336
+            ],
+            "obs_total_calls": 22,
+            "obs_loop_calls": 22,
+            "obs_internal_success_calls": 0,
+            "obs_consistency": true,
+            "obs_state_keys_passed": [
+              "state30"
+            ],
+            "state30_all_refreshes": true,
+            "state_attached_every_refresh": true,
+            "first_decision_history": {
+              "take_action_cnt": 0,
+              "history_at_start": true,
+              "has_previous_action": true,
+              "previous_action_mask": true,
+              "seed_vs_joint_action_vector_absmax": 0.0,
+              "previous_action_absmax": 1.0,
+              "has_current_qpos": true,
+              "current_qpos_shape": [
+                1,
+                14
+              ],
+              "obs_has_state30": true,
+              "obs_has_joint_action": true
+            },
+            "all_decisions_previous_action_mask_true": true,
+            "all_decisions_have_current_qpos": true,
+            "num_predictions": 22,
+            "model_inputs_log_first3": [
+              {
+                "step_index": 0,
+                "take_action_cnt": 0,
+                "history_at_start": true,
+                "has_previous_action": true,
+                "previous_action_mask": true,
+                "previous_action_absmax": 1.0,
+                "state_shape": [
+                  1,
+                  30
+                ],
+                "has_current_qpos": true,
+                "current_qpos_shape": [
+                  1,
+                  14
+                ],
+                "seed_vs_joint_action_vector_absmax": 0.0,
+                "obs_keys": [
+                  "endpose",
+                  "joint_action",
+                  "observation",
+                  "pointcloud",
+                  "state30"
+                ],
+                "obs_has_state30": true,
+                "obs_has_joint_action": true
+              },
+              {
+                "step_index": 0,
+                "take_action_cnt": 16,
+                "history_at_start": true,
+                "has_previous_action": true,
+                "previous_action_mask": true,
+                "previous_action_absmax": 1.32822,
+                "state_shape": [
+                  1,
+                  30
+                ],
+                "has_current_qpos": true,
+                "current_qpos_shape": [
+                  1,
+                  14
+                ],
+                "seed_vs_joint_action_vector_absmax": 0.023315,
+                "obs_keys": [
+                  "endpose",
+                  "joint_action",
+                  "observation",
+                  "pointcloud",
+                  "state30"
+                ],
+                "obs_has_state30": true,
+                "obs_has_joint_action": true
+              },
+              {
+                "step_index": 0,
+                "take_action_cnt": 32,
+                "history_at_start": true,
+                "has_previous_action": true,
+                "previous_action_mask": true,
+                "previous_action_absmax": 1.82799,
+                "state_shape": [
+                  1,
+                  30
+                ],
+                "has_current_qpos": true,
+                "current_qpos_shape": [
+                  1,
+                  14
+                ],
+                "seed_vs_joint_action_vector_absmax": 0.0,
+                "obs_keys": [
+                  "endpose",
+                  "joint_action",
+                  "observation",
+                  "pointcloud",
+                  "state30"
+                ],
+                "obs_has_state30": true,
+                "obs_has_joint_action": true
+              }
+            ],
+            "obs_render_times_s": [
+              8.053,
+              1.683,
+              1.762,
+              1.738,
+              1.684,
+              1.643,
+              1.779,
+              1.704,
+              1.754,
+              1.761,
+              1.734,
+              1.724,
+              1.679,
+              1.584,
+              1.602,
+              1.632,
+              1.728,
+              1.744,
+              1.694,
+              1.749,
+              1.662,
+              1.603
+            ],
+            "setup_s": 33.653,
+            "loop_s": 54.316,
+            "total_s": 87.97,
+            "env_step_s_mean": 0.0172,
+            "env_step_s_max": 0.089,
+            "policy_s_sum": 2.99,
+            "policy_s_mean": 0.0085,
+            "n_actions": 350,
+            "actions_all_finite": true,
+            "action_min": -1.2626,
+            "action_max": 2.0546,
+            "chunk_refill_steps": [
+              1,
+              17,
+              33,
+              49,
+              65,
+              81,
+              97,
+              113,
+              129,
+              145,
+              161,
+              177,
+              193,
+              209,
+              225,
+              241,
+              257,
+              273,
+              289,
+              305,
+              321,
+              337
+            ],
+            "first_action": {
+              "left_gripper": 0.9961,
+              "right_gripper": 0.9914,
+              "queue_after": 15,
+              "env_step_s": 0.089,
+              "policy_s": 0.176
+            },
+            "last_action": {
+              "take_action_cnt": 350,
+              "left_gripper": 0.0075,
+              "right_gripper": 0.9973,
+              "queue_after": 2,
+              "env_step_s": 0.018,
+              "policy_s": 0.0,
+              "eval_success_after": false
+            },
+            "reset_state": {
+              "take_action_cnt": 0,
+              "eval_success": false,
+              "plan_success": true,
+              "step_lim_before": 400
+            },
+            "step_lim_set": 350,
+            "error": null,
+            "failed_at": null
+          }
+        ]
+      }
+    ],
+    "checks": {
+      "B3": "350/350 steps executed, eval_success False, step limit respected, 22 refresh obs, 22/22 state30 passed, 22 predictions, all actions finite; no errors",
+      "B4": "350/350 steps executed, eval_success False, step limit respected, 22 refresh obs, 22/22 state30 passed, 22 predictions, all actions finite; no errors",
+      "history_seed": "B3/B4 first decision previous_action_mask=True with previous_action(absmax 1.0) exactly equal to env joint_action.vector (absmax diff 0.0); all subsequent decisions mask=True",
+      "no_success": "neither B3 nor B4 triggered eval_success within 350 raster steps (single trial seed0); this is a protocol observation only, NOT a policy performance/success-rate conclusion"
+    }
+  }
+}

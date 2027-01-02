@@ -49,6 +49,7 @@ _PREDICTION_KEYS = (
     "spatial_shapes",
     "previous_action",
     "previous_action_mask",
+    "current_qpos",
 )
 
 

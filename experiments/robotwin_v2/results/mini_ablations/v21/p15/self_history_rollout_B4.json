@@ -1,0 +1,842 @@
+{
+  "variants": {
+    "B4_causal_event_no_language": {
+      "variant": "B4_causal_event_no_language",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/B4_causal_event_no_language/best.pt",
+      "checkpoint_epoch": 1,
+      "protocol": {
+        "block_actions": 16,
+        "chunk": 32,
+        "action_representation": "relative_arm",
+        "action_shift": 1,
+        "uses_action_history": true,
+        "note": "Offline block rollout on demonstration observations; self-history uses the model's 16th executed prediction of the previous block. Not closed-loop."
+      },
+      "splits": {
+        "val": {
+          "tasks": [
+            "turn_switch"
+          ],
+          "episodes": 48,
+          "max_blocks": 7,
+          "modes": {
+            "teacher_history": {
+              "blocks": 317,
+              "episodes": 48,
+              "exec16_l1": 0.07496888736962144,
+              "first_step_l1": 0.017273797746295633,
+              "full32_l1": 0.129174417119814,
+              "arm_mae_16": 0.0827470619528193,
+              "gripper_mae_16": 0.09862351072628979,
+              "by_block": {
+                "0": {
+                  "windows": 48,
+                  "exec16_l1": 0.11823071197917064,
+                  "first_step_l1": 0.007967251901087971,
+                  "full32_l1": 0.2296928415695826,
+                  "arm_mae_16": 0.12698276325439414,
+                  "gripper_mae_16": 0.28063974777857464
+                },
+                "1": {
+                  "windows": 48,
+                  "exec16_l1": 0.07778745385197301,
+                  "first_step_l1": 0.01930962107144296,
+                  "full32_l1": 0.17970855875561634,
+                  "arm_mae_16": 0.08497175962353747,
+                  "gripper_mae_16": 0.13774116337299347
+                },
+                "2": {
+                  "windows": 48,
+                  "exec16_l1": 0.15288625238463283,
+                  "first_step_l1": 0.028820465396468837,
+                  "full32_l1": 0.2625284579892953,
+                  "arm_mae_16": 0.17452110319087902,
+                  "gripper_mae_16": 0.11477952698866527
+                },
+                "3": {
+                  "windows": 48,
+                  "exec16_l1": 0.07701046966637175,
+                  "first_step_l1": 0.019406883666912716,
+                  "full32_l1": 0.09368197713047266,
+                  "arm_mae_16": 0.08904291091797252,
+                  "gripper_mae_16": 0.0314484437306722
+                },
+                "4": {
+                  "windows": 48,
+                  "exec16_l1": 0.03134947565073768,
+                  "first_step_l1": 0.009099440115581578,
+                  "full32_l1": 0.04712034249678254,
+                  "arm_mae_16": 0.03297750539301584,
+                  "gripper_mae_16": 0.045285423596700035
+                },
+                "5": {
+                  "windows": 48,
+                  "exec16_l1": 0.0286420858077084,
+                  "first_step_l1": 0.01820906943369967,
+                  "full32_l1": 0.031156624124074977,
+                  "arm_mae_16": 0.029632671736180782,
+                  "gripper_mae_16": 0.031030466217392434
+                },
+                "6": {
+                  "windows": 29,
+                  "exec16_l1": 0.015228542338671356,
+                  "first_step_l1": 0.01917106607219293,
+                  "full32_l1": 0.015228542338671356,
+                  "arm_mae_16": 0.013815184878506538,
+                  "gripper_mae_16": 0.017215995150136536
+                }
+              },
+              "by_task": {
+                "turn_switch": {
+                  "blocks": 317,
+                  "exec16_l1": 0.07496888736962144,
+                  "first_step_l1": 0.017273797746295633,
+                  "full32_l1": 0.129174417119814
+                }
+              },
+              "event_f1_stitched": {
+                "episodes": 48,
+                "episodes_with_target_events": 48,
+                "episodes_with_predicted_events": 48,
+                "stitched_steps": 4722,
+                "left": {
+                  "tp": 0,
+                  "fp": 42,
+                  "fn": 26,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "matched_events": 0,
+                  "mean_abs_timing_error": null
+                },
+                "right": {
+                  "tp": 0,
+                  "fp": 109,
+                  "fn": 22,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "matched_events": 0,
+                  "mean_abs_timing_error": null
+                },
+                "overall": {
+                  "tp": 0,
+                  "fp": 151,
+                  "fn": 48,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "matched_events": 0,
+                  "mean_abs_timing_error": null
+                },
+                "episode_macro_f1": {
+                  "left": 0.0,
+                  "right": 0.0
+                },
+                "by_task": {
+                  "turn_switch": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 42,
+                      "fn": 26,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "matched_events": 0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 109,
+                      "fn": 22,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "matched_events": 0,
+                      "mean_abs_timing_error": null
+                    }
+                  }
+                },
+                "note": "Executed predictions are stitched in block order (first 16 steps per block, non-overlapping) into one full-episode command sequence; transitions use the same threshold 0.5 and +/-1-step greedy matching as detailed_eval. For causal protocols the t=0 active command a_0 is prepended as the initial state."
+              }
+            },
+            "self_history": {
+              "blocks": 317,
+              "episodes": 48,
+              "exec16_l1": 0.07962345613948178,
+              "first_step_l1": 0.02026173180951752,
+              "full32_l1": 0.13458110540752719,
+              "arm_mae_16": 0.08476980663219037,
+              "gripper_mae_16": 0.14645113332831663,
+              "by_block": {
+                "0": {
+                  "windows": 48,
+                  "exec16_l1": 0.11823071197917064,
+                  "first_step_l1": 0.007967251901087971,
+                  "full32_l1": 0.2296928415695826,
+                  "arm_mae_16": 0.12698276325439414,
+                  "gripper_mae_16": 0.28063974777857464
+                },
+                "1": {
+                  "windows": 48,
+                  "exec16_l1": 0.0922781692740197,
+                  "first_step_l1": 0.02747466667400052,
+                  "full32_l1": 0.1925250932884713,
+                  "arm_mae_16": 0.09224042439988504,
+                  "gripper_mae_16": 0.270822378496329
+                },
+                "2": {
+                  "windows": 48,
+                  "exec16_l1": 0.17041225296755633,
+                  "first_step_l1": 0.03309769198919336,
+                  "full32_l1": 0.28872328499952954,
+                  "arm_mae_16": 0.18962040822952986,
+                  "gripper_mae_16": 0.20554572468002638
+                },
+                "3": {
+                  "windows": 48,
+                  "exec16_l1": 0.07831709762103856,
+                  "first_step_l1": 0.024061470156690728,
+                  "full32_l1": 0.09433363960124552,
+                  "arm_mae_16": 0.08514606254175305,
+                  "gripper_mae_16": 0.09620631486177444
+                },
+                "4": {
+                  "windows": 48,
+                  "exec16_l1": 0.03003621780468772,
+                  "first_step_l1": 0.010253402671272246,
+                  "full32_l1": 0.044632170970241226,
+                  "arm_mae_16": 0.03037203485534216,
+                  "gripper_mae_16": 0.06143307685852051
+                },
+                "5": {
+                  "windows": 48,
+                  "exec16_l1": 0.02735537513702487,
+                  "first_step_l1": 0.018981260276632383,
+                  "full32_l1": 0.029672269728810836,
+                  "arm_mae_16": 0.02733395665806408,
+                  "gripper_mae_16": 0.038983209863848366
+                },
+                "6": {
+                  "windows": 29,
+                  "exec16_l1": 0.015255310572683811,
+                  "first_step_l1": 0.01965521109689559,
+                  "full32_l1": 0.015255310572683811,
+                  "arm_mae_16": 0.01347025880461623,
+                  "gripper_mae_16": 0.02243957045520174
+                }
+              },
+              "by_task": {
+                "turn_switch": {
+                  "blocks": 317,
+                  "exec16_l1": 0.07962345613948178,
+                  "first_step_l1": 0.02026173180951752,
+                  "full32_l1": 0.13458110540752719
+                }
+              },
+              "event_f1_stitched": {
+                "episodes": 48,
+                "episodes_with_target_events": 48,
+                "episodes_with_predicted_events": 48,
+                "stitched_steps": 4722,
+                "left": {
+                  "tp": 0,
+                  "fp": 52,
+                  "fn": 26,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "matched_events": 0,
+                  "mean_abs_timing_error": null
+                },
+                "right": {
+                  "tp": 0,
+                  "fp": 109,
+                  "fn": 22,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "matched_events": 0,
+                  "mean_abs_timing_error": null
+                },
+                "overall": {
+                  "tp": 0,
+                  "fp": 161,
+                  "fn": 48,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "matched_events": 0,
+                  "mean_abs_timing_error": null
+                },
+                "episode_macro_f1": {
+                  "left": 0.0,
+                  "right": 0.0
+                },
+                "by_task": {
+                  "turn_switch": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 52,
+                      "fn": 26,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "matched_events": 0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 109,
+                      "fn": 22,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "matched_events": 0,
+                      "mean_abs_timing_error": null
+                    }
+                  }
+                },
+                "note": "Executed predictions are stitched in block order (first 16 steps per block, non-overlapping) into one full-episode command sequence; transitions use the same threshold 0.5 and +/-1-step greedy matching as detailed_eval. For causal protocols the t=0 active command a_0 is prepended as the initial state."
+              }
+            }
+          },
+          "first_block_equal": true
+        },
+        "blind": {
+          "tasks": [
+            "click_alarmclock",
+            "place_a2b_right",
+            "handover_mic"
+          ],
+          "episodes": 149,
+          "max_blocks": 15,
+          "modes": {
+            "teacher_history": {
+              "blocks": 1489,
+              "episodes": 149,
+              "exec16_l1": 0.05363296068606859,
+              "first_step_l1": 0.010830166701037777,
+              "full32_l1": 0.08218922589866781,
+              "arm_mae_16": 0.057792981826833026,
+              "gripper_mae_16": 0.0653709290380908,
+              "by_block": {
+                "0": {
+                  "windows": 149,
+                  "exec16_l1": 0.058293214705366414,
+                  "first_step_l1": 0.00707360375328802,
+                  "full32_l1": 0.09659765783272334,
+                  "arm_mae_16": 0.07143076711753071,
+                  "gripper_mae_16": 0.007070246958892618
+                },
+                "1": {
+                  "windows": 149,
+                  "exec16_l1": 0.03711720739160008,
+                  "first_step_l1": 0.006644348702987269,
+                  "full32_l1": 0.0590757658367589,
+                  "arm_mae_16": 0.04405184291403166,
+                  "gripper_mae_16": 0.00996739238550599
+                },
+                "2": {
+                  "windows": 149,
+                  "exec16_l1": 0.04458605173050157,
+                  "first_step_l1": 0.008168090094621574,
+                  "full32_l1": 0.053343165903383456,
+                  "arm_mae_16": 0.045148884643169254,
+                  "gripper_mae_16": 0.12830526691755192
+                },
+                "3": {
+                  "windows": 149,
+                  "exec16_l1": 0.024241784001519315,
+                  "first_step_l1": 0.00974961440176578,
+                  "full32_l1": 0.029380520277550358,
+                  "arm_mae_16": 0.02109769246097179,
+                  "gripper_mae_16": 0.10699150226260191
+                },
+                "4": {
+                  "windows": 149,
+                  "exec16_l1": 0.02113601440820068,
+                  "first_step_l1": 0.008826332734803976,
+                  "full32_l1": 0.05444479001460959,
+                  "arm_mae_16": 0.02527827301043892,
+                  "gripper_mae_16": 0.025968559130076195
+                },
+                "5": {
+                  "windows": 138,
+                  "exec16_l1": 0.057594477860392006,
+                  "first_step_l1": 0.009372121111903367,
+                  "full32_l1": 0.09341425072077823,
+                  "arm_mae_16": 0.06839819374136573,
+                  "gripper_mae_16": 0.01611764621718422
+                },
+                "6": {
+                  "windows": 107,
+                  "exec16_l1": 0.06561862378790279,
+                  "first_step_l1": 0.013704552133963004,
+                  "full32_l1": 0.09932673436145638,
+                  "arm_mae_16": 0.07287549543429479,
+                  "gripper_mae_16": 0.015402698375841725
+                },
+                "7": {
+                  "windows": 99,
+                  "exec16_l1": 0.045609991306043936,
+                  "first_step_l1": 0.013285397134504912,
+                  "full32_l1": 0.08517471397051005,
+                  "arm_mae_16": 0.049605244098024234,
+                  "gripper_mae_16": 0.027305565943772144
+                },
+                "8": {
+                  "windows": 99,
+                  "exec16_l1": 0.09609807532685197,
+                  "first_step_l1": 0.015791245620942328,
+                  "full32_l1": 0.1279673668546508,
+                  "arm_mae_16": 0.10163493106386276,
+                  "gripper_mae_16": 0.07484095714835808
+                },
+                "9": {
+                  "windows": 84,
+                  "exec16_l1": 0.1023856738133223,
+                  "first_step_l1": 0.01671304414932958,
+                  "full32_l1": 0.144356253210433,
+                  "arm_mae_16": 0.11233903895654726,
+                  "gripper_mae_16": 0.032678228204271624
+                },
+                "10": {
+                  "windows": 54,
+                  "exec16_l1": 0.12482220745059075,
+                  "first_step_l1": 0.018060577028126527,
+                  "full32_l1": 0.20884315603999076,
+                  "arm_mae_16": 0.12831660155293154,
+                  "gripper_mae_16": 0.13076364976802357
+                },
+                "11": {
+                  "windows": 50,
+                  "exec16_l1": 0.045020842850208284,
+                  "first_step_l1": 0.01439835261553526,
+                  "full32_l1": 0.07179137013852596,
+                  "arm_mae_16": 0.029376420727930962,
+                  "gripper_mae_16": 0.30699071153998375
+                },
+                "12": {
+                  "windows": 50,
+                  "exec16_l1": 0.03362291876226663,
+                  "first_step_l1": 0.014069015458226204,
+                  "full32_l1": 0.061533399298787116,
+                  "arm_mae_16": 0.01806093002669513,
+                  "gripper_mae_16": 0.2909693966433406
+                },
+                "13": {
+                  "windows": 50,
+                  "exec16_l1": 0.07630020022392273,
+                  "first_step_l1": 0.010840296810492873,
+                  "full32_l1": 0.07808076441287995,
+                  "arm_mae_16": 0.08226311847567558,
+                  "gripper_mae_16": 0.03817333727143705
+                },
+                "14": {
+                  "windows": 13,
+                  "exec16_l1": 0.01172220900368232,
+                  "first_step_l1": 0.01264634937979281,
+                  "full32_l1": 0.01172220900368232,
+                  "arm_mae_16": 0.011510236296229638,
+                  "gripper_mae_16": 0.020958533653846152
+                }
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "blocks": 297,
+                  "exec16_l1": 0.036632073729578093,
+                  "first_step_l1": 0.008579289301538565,
+                  "full32_l1": 0.04608759107789407
+                },
+                "handover_mic": {
+                  "blocks": 713,
+                  "exec16_l1": 0.0728511457797793,
+                  "first_step_l1": 0.014147099772205782,
+                  "full32_l1": 0.11421260748027208
+                },
+                "place_a2b_right": {
+                  "blocks": 479,
+                  "exec16_l1": 0.035567610903734455,
+                  "first_step_l1": 0.007247259044823418,
+                  "full32_l1": 0.05690637511387856
+                }
+              },
+              "event_f1_stitched": {
+                "episodes": 149,
+                "episodes_with_target_events": 149,
+                "episodes_with_predicted_events": 149,
+                "stitched_steps": 22759,
+                "left": {
+                  "tp": 32,
+                  "fp": 259,
+                  "fn": 94,
+                  "precision": 0.10996563573883161,
+                  "recall": 0.25396825396825395,
+                  "f1": 0.15347721822541965,
+                  "matched_events": 32,
+                  "mean_abs_timing_error": 0.71875
+                },
+                "right": {
+                  "tp": 29,
+                  "fp": 304,
+                  "fn": 143,
+                  "precision": 0.08708708708708708,
+                  "recall": 0.1686046511627907,
+                  "f1": 0.11485148514851486,
+                  "matched_events": 29,
+                  "mean_abs_timing_error": 0.6896551724137931
+                },
+                "overall": {
+                  "tp": 61,
+                  "fp": 563,
+                  "fn": 237,
+                  "precision": 0.09775641025641026,
+                  "recall": 0.20469798657718122,
+                  "f1": 0.13232104121475055,
+                  "matched_events": 61,
+                  "mean_abs_timing_error": 0.7049180327868853
+                },
+                "episode_macro_f1": {
+                  "left": 0.1283882783882784,
+                  "right": 0.10286596119929453
+                },
+                "by_task": {
+                  "click_alarmclock": {
+                    "left": {
+                      "tp": 1,
+                      "fp": 21,
+                      "fn": 21,
+                      "precision": 0.045454545454545456,
+                      "recall": 0.045454545454545456,
+                      "f1": 0.045454545454545456,
+                      "matched_events": 1,
+                      "mean_abs_timing_error": 1.0
+                    },
+                    "right": {
+                      "tp": 1,
+                      "fp": 45,
+                      "fn": 27,
+                      "precision": 0.021739130434782608,
+                      "recall": 0.03571428571428571,
+                      "f1": 0.02702702702702703,
+                      "matched_events": 1,
+                      "mean_abs_timing_error": 1.0
+                    }
+                  },
+                  "handover_mic": {
+                    "left": {
+                      "tp": 16,
+                      "fp": 202,
+                      "fn": 50,
+                      "precision": 0.07339449541284404,
+                      "recall": 0.24242424242424243,
+                      "f1": 0.11267605633802817,
+                      "matched_events": 16,
+                      "mean_abs_timing_error": 0.6875
+                    },
+                    "right": {
+                      "tp": 16,
+                      "fp": 204,
+                      "fn": 68,
+                      "precision": 0.07272727272727272,
+                      "recall": 0.19047619047619047,
+                      "f1": 0.10526315789473684,
+                      "matched_events": 16,
+                      "mean_abs_timing_error": 0.75
+                    }
+                  },
+                  "place_a2b_right": {
+                    "left": {
+                      "tp": 15,
+                      "fp": 36,
+                      "fn": 23,
+                      "precision": 0.29411764705882354,
+                      "recall": 0.39473684210526316,
+                      "f1": 0.33707865168539325,
+                      "matched_events": 15,
+                      "mean_abs_timing_error": 0.7333333333333333
+                    },
+                    "right": {
+                      "tp": 12,
+                      "fp": 55,
+                      "fn": 48,
+                      "precision": 0.1791044776119403,
+                      "recall": 0.2,
+                      "f1": 0.1889763779527559,
+                      "matched_events": 12,
+                      "mean_abs_timing_error": 0.5833333333333334
+                    }
+                  }
+                },
+                "note": "Executed predictions are stitched in block order (first 16 steps per block, non-overlapping) into one full-episode command sequence; transitions use the same threshold 0.5 and +/-1-step greedy matching as detailed_eval. For causal protocols the t=0 active command a_0 is prepended as the initial state."
+              }
+            },
+            "self_history": {
+              "blocks": 1489,
+              "episodes": 149,
+              "exec16_l1": 0.05697181402735945,
+              "first_step_l1": 0.013912320734443316,
+              "full32_l1": 0.08399457642484877,
+              "arm_mae_16": 0.05849450901208559,
+              "gripper_mae_16": 0.10231985887725224,
+              "by_block": {
+                "0": {
+                  "windows": 149,
+                  "exec16_l1": 0.058293214705366414,
+                  "first_step_l1": 0.00707360375328802,
+                  "full32_l1": 0.09659765783272334,
+                  "arm_mae_16": 0.07143076711753071,
+                  "gripper_mae_16": 0.007070246958892618
+                },
+                "1": {
+                  "windows": 149,
+                  "exec16_l1": 0.03913524901906916,
+                  "first_step_l1": 0.0076921490496087,
+                  "full32_l1": 0.05957608592490222,
+                  "arm_mae_16": 0.04646943403320424,
+                  "gripper_mae_16": 0.010780511748970755
+                },
+                "2": {
+                  "windows": 149,
+                  "exec16_l1": 0.04348009192828564,
+                  "first_step_l1": 0.007978884090322552,
+                  "full32_l1": 0.05183052209724716,
+                  "arm_mae_16": 0.043726976032700114,
+                  "gripper_mae_16": 0.12835500719363258
+                },
+                "3": {
+                  "windows": 149,
+                  "exec16_l1": 0.02619072087827895,
+                  "first_step_l1": 0.015203283006644138,
+                  "full32_l1": 0.03133525271531219,
+                  "arm_mae_16": 0.019489520662245435,
+                  "gripper_mae_16": 0.1539497964784203
+                },
+                "4": {
+                  "windows": 149,
+                  "exec16_l1": 0.025681603437402105,
+                  "first_step_l1": 0.013167485416610569,
+                  "full32_l1": 0.058382342532027086,
+                  "arm_mae_16": 0.026528502369124518,
+                  "gripper_mae_16": 0.0764247818956239
+                },
+                "5": {
+                  "windows": 138,
+                  "exec16_l1": 0.05844457657582572,
+                  "first_step_l1": 0.011333044892899803,
+                  "full32_l1": 0.09318816087012975,
+                  "arm_mae_16": 0.06743200948171696,
+                  "gripper_mae_16": 0.03656466272862061
+                },
+                "6": {
+                  "windows": 107,
+                  "exec16_l1": 0.061244287902367446,
+                  "first_step_l1": 0.013526550002114952,
+                  "full32_l1": 0.09424111102577125,
+                  "arm_mae_16": 0.06662978955205077,
+                  "gripper_mae_16": 0.02570038199181033
+                },
+                "7": {
+                  "windows": 99,
+                  "exec16_l1": 0.04327452143259121,
+                  "first_step_l1": 0.013077498952190231,
+                  "full32_l1": 0.08282667980294185,
+                  "arm_mae_16": 0.046628082547374446,
+                  "gripper_mae_16": 0.030934517601072187
+                },
+                "8": {
+                  "windows": 99,
+                  "exec16_l1": 0.09290121063458348,
+                  "first_step_l1": 0.01601988927995071,
+                  "full32_l1": 0.12349345595716979,
+                  "arm_mae_16": 0.09734905322877258,
+                  "gripper_mae_16": 0.08243404464288191
+                },
+                "9": {
+                  "windows": 84,
+                  "exec16_l1": 0.09986868514984269,
+                  "first_step_l1": 0.019133585867695983,
+                  "full32_l1": 0.1331506003944447,
+                  "arm_mae_16": 0.10698285681151208,
+                  "gripper_mae_16": 0.054590958170592785
+                },
+                "10": {
+                  "windows": 54,
+                  "exec16_l1": 0.14510652639351232,
+                  "first_step_l1": 0.025105688891087014,
+                  "full32_l1": 0.2069832009556531,
+                  "arm_mae_16": 0.1473174723710313,
+                  "gripper_mae_16": 0.13861624182512364
+                },
+                "11": {
+                  "windows": 50,
+                  "exec16_l1": 0.0822525917366147,
+                  "first_step_l1": 0.028375327326357364,
+                  "full32_l1": 0.11776604246348142,
+                  "arm_mae_16": 0.06225879680365324,
+                  "gripper_mae_16": 0.4123320876061916
+                },
+                "12": {
+                  "windows": 50,
+                  "exec16_l1": 0.0662816258519888,
+                  "first_step_l1": 0.028412665221840144,
+                  "full32_l1": 0.09310605578124523,
+                  "arm_mae_16": 0.03192658423446119,
+                  "gripper_mae_16": 0.6015092088282108
+                },
+                "13": {
+                  "windows": 50,
+                  "exec16_l1": 0.08346799612045289,
+                  "first_step_l1": 0.024454398648813366,
+                  "full32_l1": 0.08501201629638672,
+                  "arm_mae_16": 0.07393325403332711,
+                  "gripper_mae_16": 0.26661697956733404
+                },
+                "14": {
+                  "windows": 13,
+                  "exec16_l1": 0.013996881576111684,
+                  "first_step_l1": 0.01881103904452175,
+                  "full32_l1": 0.013996881576111684,
+                  "arm_mae_16": 0.009447124679214679,
+                  "gripper_mae_16": 0.08697040264423077
+                }
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "blocks": 297,
+                  "exec16_l1": 0.03885888697200075,
+                  "first_step_l1": 0.011216279055463942,
+                  "full32_l1": 0.04817923484605295
+                },
+                "handover_mic": {
+                  "blocks": 713,
+                  "exec16_l1": 0.07741149335441298,
+                  "first_step_l1": 0.01817047705577547,
+                  "full32_l1": 0.11555336320545488
+                },
+                "place_a2b_right": {
+                  "blocks": 479,
+                  "exec16_l1": 0.03777775969594476,
+                  "first_step_l1": 0.009192976443678086,
+                  "full32_l1": 0.059225769481905555
+                }
+              },
+              "event_f1_stitched": {
+                "episodes": 149,
+                "episodes_with_target_events": 149,
+                "episodes_with_predicted_events": 149,
+                "stitched_steps": 22759,
+                "left": {
+                  "tp": 17,
+                  "fp": 369,
+                  "fn": 109,
+                  "precision": 0.04404145077720207,
+                  "recall": 0.1349206349206349,
+                  "f1": 0.06640625,
+                  "matched_events": 17,
+                  "mean_abs_timing_error": 0.5882352941176471
+                },
+                "right": {
+                  "tp": 12,
+                  "fp": 459,
+                  "fn": 160,
+                  "precision": 0.025477707006369428,
+                  "recall": 0.06976744186046512,
+                  "f1": 0.03732503888024884,
+                  "matched_events": 12,
+                  "mean_abs_timing_error": 0.75
+                },
+                "overall": {
+                  "tp": 29,
+                  "fp": 828,
+                  "fn": 269,
+                  "precision": 0.0338389731621937,
+                  "recall": 0.09731543624161074,
+                  "f1": 0.050216450216450215,
+                  "matched_events": 29,
+                  "mean_abs_timing_error": 0.6551724137931034
+                },
+                "episode_macro_f1": {
+                  "left": 0.07692307692307691,
+                  "right": 0.0341423494201272
+                },
+                "by_task": {
+                  "click_alarmclock": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 32,
+                      "fn": 22,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "matched_events": 0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 70,
+                      "fn": 28,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "matched_events": 0,
+                      "mean_abs_timing_error": null
+                    }
+                  },
+                  "handover_mic": {
+                    "left": {
+                      "tp": 4,
+                      "fp": 303,
+                      "fn": 62,
+                      "precision": 0.013029315960912053,
+                      "recall": 0.06060606060606061,
+                      "f1": 0.021447721179624665,
+                      "matched_events": 4,
+                      "mean_abs_timing_error": 1.0
+                    },
+                    "right": {
+                      "tp": 9,
+                      "fp": 288,
+                      "fn": 75,
+                      "precision": 0.030303030303030304,
+                      "recall": 0.10714285714285714,
+                      "f1": 0.047244094488188976,
+                      "matched_events": 9,
+                      "mean_abs_timing_error": 0.6666666666666666
+                    }
+                  },
+                  "place_a2b_right": {
+                    "left": {
+                      "tp": 13,
+                      "fp": 34,
+                      "fn": 25,
+                      "precision": 0.2765957446808511,
+                      "recall": 0.34210526315789475,
+                      "f1": 0.3058823529411765,
+                      "matched_events": 13,
+                      "mean_abs_timing_error": 0.46153846153846156
+                    },
+                    "right": {
+                      "tp": 3,
+                      "fp": 101,
+                      "fn": 57,
+                      "precision": 0.028846153846153848,
+                      "recall": 0.05,
+                      "f1": 0.036585365853658534,
+                      "matched_events": 3,
+                      "mean_abs_timing_error": 1.0
+                    }
+                  }
+                },
+                "note": "Executed predictions are stitched in block order (first 16 steps per block, non-overlapping) into one full-episode command sequence; transitions use the same threshold 0.5 and +/-1-step greedy matching as detailed_eval. For causal protocols the t=0 active command a_0 is prepended as the initial state."
+              }
+            }
+          },
+          "first_block_equal": true
+        }
+      }
+    }
+  },
+  "protocol": "P1.5 self-history block rollout"
+}

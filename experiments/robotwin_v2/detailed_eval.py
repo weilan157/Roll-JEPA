@@ -186,6 +186,7 @@ def evaluate_task(
                     "phrase_embeddings",
                     "previous_action",
                     "previous_action_mask",
+                    "current_qpos",
                 )
                 output = policy.predict(
                     **{key: inputs[key] for key in predict_keys if key in inputs}
@@ -198,13 +199,52 @@ def evaluate_task(
             errors_norm = (prediction_norm - target_norm).abs()
             weights = torch.ones(14, device=errors_norm.device, dtype=torch.float32)
             weights[GRIPPER] = policy.gripper_loss_weight
-            step_l1 = (errors_norm * weights).sum(dim=-1) / weights.sum()
+            weight_sum = weights.sum()
+            step_l1 = (errors_norm * weights).sum(dim=-1) / weight_sum
             errors_raw = (prediction_raw - target_raw).abs()
             mask_f = mask.float()
             counts = mask_f.sum(dim=1).clamp_min(1.0)
             step_indices = torch.arange(CHUNK, device=mask.device).unsqueeze(0)
             mask16 = mask & (step_indices < EXEC_HORIZON)
             counts16 = mask16.float().sum(dim=1).clamp_min(1.0)
+            # P1.5 diagnostics: action-change (delta) error and active-motion error.
+            # The reference command for k=0 is the last executed command (history);
+            # if it is unavailable (t=0) step 0 is excluded from these two metrics.
+            if "previous_action" in inputs and "previous_action_mask" in inputs:
+                prev_raw = inputs["previous_action"].detach().float()
+                prev_norm = policy.normalize_action(prev_raw).float()
+                prev_available = inputs["previous_action_mask"].detach().bool()
+            else:
+                prev_raw = torch.zeros(
+                    batch_size_actual, 14, dtype=torch.float32, device=prediction_norm.device
+                )
+                prev_norm = policy.normalize_action(prev_raw).float()
+                prev_available = torch.zeros(
+                    batch_size_actual, dtype=torch.bool, device=prediction_norm.device
+                )
+            target_prev = torch.cat([prev_norm.unsqueeze(1), target_norm[:, :-1]], dim=1)
+            pred_prev = torch.cat([prev_norm.unsqueeze(1), prediction_norm[:, :-1]], dim=1)
+            motion_valid = mask.clone()
+            motion_valid[:, 0] = motion_valid[:, 0] & prev_available
+            target_motion = (
+                (target_norm - target_prev).abs() * weights
+            ).sum(dim=-1) / weight_sum
+            pred_motion = (
+                (prediction_norm - pred_prev).abs() * weights
+            ).sum(dim=-1) / weight_sum
+            delta_step_err = (
+                ((prediction_norm - pred_prev) - (target_norm - target_prev)).abs() * weights
+            ).sum(dim=-1) / weight_sum
+            active_threshold = 0.01
+            active_step = motion_valid & (target_motion > active_threshold)
+            mask16_motion = mask16 & motion_valid
+            mask16_active = mask16 & active_step
+            motion16_counts = mask16_motion.float().sum(dim=1)
+            active16_counts = mask16_active.float().sum(dim=1)
+            delta16 = (delta_step_err * mask16_motion.float()).sum(dim=1) / motion16_counts.clamp_min(1.0)
+            active16 = (step_l1 * mask16_active.float()).sum(dim=1) / active16_counts.clamp_min(1.0)
+            motion16_mean = (target_motion * mask16_motion.float()).sum(dim=1) / motion16_counts.clamp_min(1.0)
+            active16_fraction = active16_counts / motion16_counts.clamp_min(1.0)
 
             def _raw_group_sum(dim_indices: list[int], active_mask: torch.Tensor) -> torch.Tensor:
                 active = active_mask.float().unsqueeze(-1)
@@ -277,6 +317,19 @@ def evaluate_task(
                     "arm_right16": float(arm_r16[i]),
                     "gripper16": float(grip16[i]),
                     "raw16": float(raw16[i]),
+                    "delta16_l1": (
+                        float(delta16[i]) if float(motion16_counts[i]) > 0.0 else None
+                    ),
+                    "active16_l1": (
+                        float(active16[i]) if float(active16_counts[i]) > 0.0 else None
+                    ),
+                    "motion16_mean": (
+                        float(motion16_mean[i]) if float(motion16_counts[i]) > 0.0 else None
+                    ),
+                    "active16_fraction": (
+                        float(active16_fraction[i]) if float(motion16_counts[i]) > 0.0 else None
+                    ),
+                    "active16_any": int(float(active16_counts[i]) > 0.0),
                     "events": frame_events,
                 }
                 for k in PREFIXES:
@@ -293,6 +346,7 @@ def evaluate_task(
     scalar_keys = [
         "l1", "raw", "arm_left", "arm_right", "gripper",
         "arm_left16", "arm_right16", "gripper16", "raw16",
+        "delta16_l1", "active16_l1", "motion16_mean", "active16_fraction", "active16_any",
     ]
     for k in PREFIXES:
         scalar_keys.extend([f"prefix_{k}_l1", f"prefix_{k}_raw"])

@@ -1,0 +1,1060 @@
+{
+  "schema": "rolljepa.robotwin_raster_closed_loop.v1",
+  "created_at": "2027-01-02T09:13:54+0800",
+  "warning": "RASTER (Mesa lavapipe, shader dir default) NON-REFERENCE rendering; NOT RT benchmark; eval_success is protocol smoke only",
+  "action_source": "v2",
+  "task": "click_bell",
+  "scene": "demo_clean",
+  "seed": 0,
+  "limits": [
+    350
+  ],
+  "execution_horizon": 16,
+  "simulator_root": "/home/weiqi/RoboTwin-raster",
+  "simulator_head": "5fafb0efb7bab9678796642b05a8939ca1068a47",
+  "shader_line": "sapien.render.set_camera_shader_dir(\"default\")",
+  "env_vars": {
+    "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "LD_LIBRARY_PATH": "/usr/lib/wsl/lib:/usr/lib/x86_64-linux-gnu",
+    "CUDA_VISIBLE_DEVICES": null
+  },
+  "camera_speedup": true,
+  "state_mode": "qpos",
+  "trials": [
+    {
+      "trial": 0,
+      "limit": 350,
+      "steps": 48,
+      "success": true,
+      "obs_log": [
+        {
+          "take_action_cnt": 0,
+          "render_s": 6.661,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              229.98,
+              229.25,
+              229.27
+            ],
+            "std": [
+              27.62,
+              28.3,
+              28.18
+            ],
+            "min": 7,
+            "max": 255,
+            "unique_colors": 351
+          },
+          "observation_groups": [
+            "front_camera",
+            "head_camera",
+            "left_camera",
+            "right_camera"
+          ],
+          "rgb_cameras": [
+            "head_camera"
+          ],
+          "endpose_keys": [
+            "left_endpose",
+            "left_gripper",
+            "right_endpose",
+            "right_gripper"
+          ],
+          "joint_action_vector_shape": [
+            14
+          ],
+          "state30": {
+            "shape": [
+              30
+            ],
+            "finite": true,
+            "min": -0.3138,
+            "max": 1.0
+          },
+          "qpos14": {
+            "shape": [
+              14
+            ],
+            "finite": true,
+            "values": [
+              -0.0,
+              -0.0,
+              -0.0,
+              0.0,
+              0.0,
+              -0.0,
+              0.9861,
+              -0.0,
+              -0.0,
+              -0.0,
+              0.0,
+              0.0,
+              -0.0,
+              0.9861
+            ]
+          },
+          "obs_state_key_passed": "qpos",
+          "image": "/home/weiqi/robotwin_logs/raster_cl_v2_t0_step0000.png"
+        },
+        {
+          "take_action_cnt": 16,
+          "render_s": 1.749,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              219.17,
+              218.45,
+              218.47
+            ],
+            "std": [
+              51.23,
+              51.45,
+              51.38
+            ],
+            "min": 7,
+            "max": 255,
+            "unique_colors": 385
+          },
+          "observation_groups": [
+            "front_camera",
+            "head_camera",
+            "left_camera",
+            "right_camera"
+          ],
+          "rgb_cameras": [
+            "head_camera"
+          ],
+          "endpose_keys": [
+            "left_endpose",
+            "left_gripper",
+            "right_endpose",
+            "right_gripper"
+          ],
+          "joint_action_vector_shape": [
+            14
+          ],
+          "state30": {
+            "shape": [
+              30
+            ],
+            "finite": true,
+            "min": -0.74265,
+            "max": 1.21201
+          },
+          "qpos14": {
+            "shape": [
+              14
+            ],
+            "finite": true,
+            "values": [
+              -0.3163,
+              1.212,
+              1.0077,
+              -0.7426,
+              -0.0012,
+              -0.3116,
+              0.9985,
+              -0.0101,
+              -0.0422,
+              0.0025,
+              0.0196,
+              0.0089,
+              0.0116,
+              0.9852
+            ]
+          },
+          "obs_state_key_passed": "qpos",
+          "image": "/home/weiqi/robotwin_logs/raster_cl_v2_t0_step0016.png"
+        },
+        {
+          "take_action_cnt": 32,
+          "render_s": 1.788,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              205.55,
+              205.22,
+              205.3
+            ],
+            "std": [
+              69.65,
+              69.78,
+              69.72
+            ],
+            "min": 0,
+            "max": 255,
+            "unique_colors": 547
+          },
+          "observation_groups": [
+            "front_camera",
+            "head_camera",
+            "left_camera",
+            "right_camera"
+          ],
+          "rgb_cameras": [
+            "head_camera"
+          ],
+          "endpose_keys": [
+            "left_endpose",
+            "left_gripper",
+            "right_endpose",
+            "right_gripper"
+          ],
+          "joint_action_vector_shape": [
+            14
+          ],
+          "state30": {
+            "shape": [
+              30
+            ],
+            "finite": true,
+            "min": -1.33222,
+            "max": 2.13882
+          },
+          "qpos14": {
+            "shape": [
+              14
+            ],
+            "finite": true,
+            "values": [
+              -0.5815,
+              2.1388,
+              1.9146,
+              -1.3322,
+              -0.0038,
+              -0.5639,
+              0.7849,
+              -0.0026,
+              -0.0079,
+              -0.0077,
+              -0.0235,
+              0.0021,
+              -0.0105,
+              0.9965
+            ]
+          },
+          "obs_state_key_passed": "qpos",
+          "image": "/home/weiqi/robotwin_logs/raster_cl_v2_t0_step0032.png"
+        }
+      ],
+      "actions": [
+        {
+          "take_action_cnt": 1,
+          "finite": true,
+          "min": -0.089,
+          "max": 0.9929,
+          "left_gripper": 0.9929,
+          "right_gripper": 0.9848,
+          "queue_after": 15,
+          "env_step_s": 0.079,
+          "policy_s": 0.684,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 2,
+          "finite": true,
+          "min": -0.0717,
+          "max": 1.0093,
+          "left_gripper": 1.0012,
+          "right_gripper": 1.0093,
+          "queue_after": 14,
+          "env_step_s": 0.046,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 3,
+          "finite": true,
+          "min": -0.0495,
+          "max": 0.9914,
+          "left_gripper": 0.9914,
+          "right_gripper": 0.9709,
+          "queue_after": 13,
+          "env_step_s": 0.048,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 4,
+          "finite": true,
+          "min": -0.0673,
+          "max": 1.0108,
+          "left_gripper": 0.992,
+          "right_gripper": 1.0108,
+          "queue_after": 12,
+          "env_step_s": 0.047,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 5,
+          "finite": true,
+          "min": -0.1397,
+          "max": 0.9956,
+          "left_gripper": 0.9956,
+          "right_gripper": 0.9784,
+          "queue_after": 11,
+          "env_step_s": 0.047,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 6,
+          "finite": true,
+          "min": -0.0835,
+          "max": 1.034,
+          "left_gripper": 1.0098,
+          "right_gripper": 1.034,
+          "queue_after": 10,
+          "env_step_s": 0.05,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 7,
+          "finite": true,
+          "min": -0.1518,
+          "max": 0.9821,
+          "left_gripper": 0.9688,
+          "right_gripper": 0.9821,
+          "queue_after": 9,
+          "env_step_s": 0.056,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 8,
+          "finite": true,
+          "min": -0.1985,
+          "max": 0.9882,
+          "left_gripper": 0.9882,
+          "right_gripper": 0.9839,
+          "queue_after": 8,
+          "env_step_s": 0.048,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 9,
+          "finite": true,
+          "min": -0.1591,
+          "max": 0.9866,
+          "left_gripper": 0.9856,
+          "right_gripper": 0.9866,
+          "queue_after": 7,
+          "env_step_s": 0.05,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 10,
+          "finite": true,
+          "min": -0.3124,
+          "max": 0.9996,
+          "left_gripper": 0.988,
+          "right_gripper": 0.9996,
+          "queue_after": 6,
+          "env_step_s": 0.054,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 11,
+          "finite": true,
+          "min": -0.4507,
+          "max": 1.0081,
+          "left_gripper": 1.0081,
+          "right_gripper": 0.9684,
+          "queue_after": 5,
+          "env_step_s": 0.052,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 12,
+          "finite": true,
+          "min": -0.4678,
+          "max": 1.0399,
+          "left_gripper": 1.0399,
+          "right_gripper": 0.9837,
+          "queue_after": 4,
+          "env_step_s": 0.05,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 13,
+          "finite": true,
+          "min": -0.5531,
+          "max": 1.0101,
+          "left_gripper": 1.0101,
+          "right_gripper": 0.9794,
+          "queue_after": 3,
+          "env_step_s": 0.059,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 14,
+          "finite": true,
+          "min": -0.6256,
+          "max": 1.0276,
+          "left_gripper": 1.0276,
+          "right_gripper": 0.9817,
+          "queue_after": 2,
+          "env_step_s": 0.059,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 15,
+          "finite": true,
+          "min": -0.6775,
+          "max": 1.0522,
+          "left_gripper": 1.0522,
+          "right_gripper": 0.9866,
+          "queue_after": 1,
+          "env_step_s": 0.043,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 16,
+          "finite": true,
+          "min": -0.745,
+          "max": 1.2167,
+          "left_gripper": 1.0155,
+          "right_gripper": 0.992,
+          "queue_after": 0,
+          "env_step_s": 0.062,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 17,
+          "finite": true,
+          "min": -0.8755,
+          "max": 1.2656,
+          "left_gripper": 0.9039,
+          "right_gripper": 0.9979,
+          "queue_after": 15,
+          "env_step_s": 0.069,
+          "policy_s": 0.216,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 18,
+          "finite": true,
+          "min": -0.9124,
+          "max": 1.3453,
+          "left_gripper": 0.9197,
+          "right_gripper": 0.9877,
+          "queue_after": 14,
+          "env_step_s": 0.043,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 19,
+          "finite": true,
+          "min": -0.9728,
+          "max": 1.4303,
+          "left_gripper": 0.9329,
+          "right_gripper": 1.0022,
+          "queue_after": 13,
+          "env_step_s": 0.041,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 20,
+          "finite": true,
+          "min": -1.0065,
+          "max": 1.5148,
+          "left_gripper": 0.92,
+          "right_gripper": 0.9962,
+          "queue_after": 12,
+          "env_step_s": 0.04,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 21,
+          "finite": true,
+          "min": -1.0415,
+          "max": 1.6046,
+          "left_gripper": 0.9224,
+          "right_gripper": 1.0062,
+          "queue_after": 11,
+          "env_step_s": 0.044,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 22,
+          "finite": true,
+          "min": -1.1113,
+          "max": 1.7108,
+          "left_gripper": 0.8832,
+          "right_gripper": 0.9905,
+          "queue_after": 10,
+          "env_step_s": 0.042,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 23,
+          "finite": true,
+          "min": -1.1032,
+          "max": 1.7783,
+          "left_gripper": 0.9249,
+          "right_gripper": 1.0057,
+          "queue_after": 9,
+          "env_step_s": 0.04,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 24,
+          "finite": true,
+          "min": -1.2074,
+          "max": 1.8324,
+          "left_gripper": 0.9135,
+          "right_gripper": 0.9851,
+          "queue_after": 8,
+          "env_step_s": 0.046,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 25,
+          "finite": true,
+          "min": -1.2207,
+          "max": 1.8435,
+          "left_gripper": 0.8798,
+          "right_gripper": 1.0002,
+          "queue_after": 7,
+          "env_step_s": 0.039,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 26,
+          "finite": true,
+          "min": -1.257,
+          "max": 1.9555,
+          "left_gripper": 0.9191,
+          "right_gripper": 1.0036,
+          "queue_after": 6,
+          "env_step_s": 0.05,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 27,
+          "finite": true,
+          "min": -1.2894,
+          "max": 1.9495,
+          "left_gripper": 0.8873,
+          "right_gripper": 1.0146,
+          "queue_after": 5,
+          "env_step_s": 0.035,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 28,
+          "finite": true,
+          "min": -1.3059,
+          "max": 2.0479,
+          "left_gripper": 0.8631,
+          "right_gripper": 1.0014,
+          "queue_after": 4,
+          "env_step_s": 0.041,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 29,
+          "finite": true,
+          "min": -1.3026,
+          "max": 2.0365,
+          "left_gripper": 0.884,
+          "right_gripper": 0.9976,
+          "queue_after": 3,
+          "env_step_s": 0.047,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 30,
+          "finite": true,
+          "min": -1.3178,
+          "max": 2.0546,
+          "left_gripper": 0.8536,
+          "right_gripper": 1.003,
+          "queue_after": 2,
+          "env_step_s": 0.033,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 31,
+          "finite": true,
+          "min": -1.3367,
+          "max": 2.0992,
+          "left_gripper": 0.7629,
+          "right_gripper": 0.9949,
+          "queue_after": 1,
+          "env_step_s": 0.031,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 32,
+          "finite": true,
+          "min": -1.332,
+          "max": 2.1444,
+          "left_gripper": 0.7848,
+          "right_gripper": 0.9909,
+          "queue_after": 0,
+          "env_step_s": 0.043,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 33,
+          "finite": true,
+          "min": -1.3409,
+          "max": 2.156,
+          "left_gripper": 0.4076,
+          "right_gripper": 1.0008,
+          "queue_after": 15,
+          "env_step_s": 0.032,
+          "policy_s": 0.255,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 34,
+          "finite": true,
+          "min": -1.3421,
+          "max": 2.1537,
+          "left_gripper": 0.4152,
+          "right_gripper": 1.0067,
+          "queue_after": 14,
+          "env_step_s": 0.029,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 35,
+          "finite": true,
+          "min": -1.3554,
+          "max": 2.16,
+          "left_gripper": 0.4148,
+          "right_gripper": 0.9971,
+          "queue_after": 13,
+          "env_step_s": 0.023,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 36,
+          "finite": true,
+          "min": -1.3387,
+          "max": 2.1655,
+          "left_gripper": 0.3929,
+          "right_gripper": 1.0064,
+          "queue_after": 12,
+          "env_step_s": 0.028,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 37,
+          "finite": true,
+          "min": -1.3353,
+          "max": 2.2007,
+          "left_gripper": 0.3753,
+          "right_gripper": 1.0039,
+          "queue_after": 11,
+          "env_step_s": 0.028,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 38,
+          "finite": true,
+          "min": -1.3287,
+          "max": 2.2268,
+          "left_gripper": 0.3656,
+          "right_gripper": 1.0099,
+          "queue_after": 10,
+          "env_step_s": 0.03,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 39,
+          "finite": true,
+          "min": -1.3306,
+          "max": 2.2266,
+          "left_gripper": 0.3554,
+          "right_gripper": 1.006,
+          "queue_after": 9,
+          "env_step_s": 0.048,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 40,
+          "finite": true,
+          "min": -1.3488,
+          "max": 2.204,
+          "left_gripper": 0.3539,
+          "right_gripper": 1.0066,
+          "queue_after": 8,
+          "env_step_s": 0.024,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 41,
+          "finite": true,
+          "min": -1.3139,
+          "max": 2.2156,
+          "left_gripper": 0.3465,
+          "right_gripper": 1.0031,
+          "queue_after": 7,
+          "env_step_s": 0.035,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 42,
+          "finite": true,
+          "min": -1.3065,
+          "max": 2.2173,
+          "left_gripper": 0.3311,
+          "right_gripper": 1.006,
+          "queue_after": 6,
+          "env_step_s": 0.024,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 43,
+          "finite": true,
+          "min": -1.303,
+          "max": 2.2208,
+          "left_gripper": 0.292,
+          "right_gripper": 1.0165,
+          "queue_after": 5,
+          "env_step_s": 0.035,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 44,
+          "finite": true,
+          "min": -1.2826,
+          "max": 2.2199,
+          "left_gripper": 0.2999,
+          "right_gripper": 1.0067,
+          "queue_after": 4,
+          "env_step_s": 0.021,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 45,
+          "finite": true,
+          "min": -1.2902,
+          "max": 2.2255,
+          "left_gripper": 0.2733,
+          "right_gripper": 1.0057,
+          "queue_after": 3,
+          "env_step_s": 0.019,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 46,
+          "finite": true,
+          "min": -1.2589,
+          "max": 2.2168,
+          "left_gripper": 0.2553,
+          "right_gripper": 1.0091,
+          "queue_after": 2,
+          "env_step_s": 0.033,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 47,
+          "finite": true,
+          "min": -1.2668,
+          "max": 2.2156,
+          "left_gripper": 0.2035,
+          "right_gripper": 1.0024,
+          "queue_after": 1,
+          "env_step_s": 0.032,
+          "policy_s": 0.0,
+          "eval_success_after": false
+        },
+        {
+          "take_action_cnt": 48,
+          "finite": true,
+          "min": -1.2524,
+          "max": 2.2297,
+          "left_gripper": 0.1888,
+          "right_gripper": 1.0015,
+          "queue_after": 0,
+          "env_step_s": 1.793,
+          "policy_s": 0.0,
+          "eval_success_after": true
+        }
+      ],
+      "setup_s": 28.203,
+      "reset_state": {
+        "take_action_cnt": 0,
+        "eval_success": false,
+        "plan_success": true,
+        "step_lim_before": 400
+      },
+      "step_lim_set": 350,
+      "loop_s": 15.254,
+      "eval_success": true,
+      "take_action_cnt": 48,
+      "steps_equal_limit": false,
+      "plan_success": true,
+      "stage_success_tag": true,
+      "check_success_now": true,
+      "obs_total_calls": 4,
+      "obs_loop_calls": 3,
+      "obs_internal_success_calls": 1,
+      "obs_consistency": true,
+      "obs_render_times_s": [
+        6.622,
+        1.712,
+        1.751,
+        1.743
+      ],
+      "obs_all_calls": [
+        {
+          "call_index": 1,
+          "internal": false,
+          "render_s": 6.622,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              229.98,
+              229.25,
+              229.27
+            ],
+            "std": [
+              27.62,
+              28.3,
+              28.18
+            ],
+            "min": 7,
+            "max": 255,
+            "unique_colors": 351
+          },
+          "rgb_cameras": [
+            "head_camera"
+          ]
+        },
+        {
+          "call_index": 2,
+          "internal": false,
+          "render_s": 1.712,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              219.17,
+              218.45,
+              218.47
+            ],
+            "std": [
+              51.23,
+              51.45,
+              51.38
+            ],
+            "min": 7,
+            "max": 255,
+            "unique_colors": 385
+          },
+          "rgb_cameras": [
+            "head_camera"
+          ]
+        },
+        {
+          "call_index": 3,
+          "internal": false,
+          "render_s": 1.751,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              205.55,
+              205.22,
+              205.3
+            ],
+            "std": [
+              69.65,
+              69.78,
+              69.72
+            ],
+            "min": 0,
+            "max": 255,
+            "unique_colors": 547
+          },
+          "rgb_cameras": [
+            "head_camera"
+          ]
+        },
+        {
+          "call_index": 4,
+          "internal": true,
+          "render_s": 1.743,
+          "rgb": {
+            "shape": [
+              240,
+              320,
+              3
+            ],
+            "dtype": "uint8",
+            "mean": [
+              205.53,
+              205.35,
+              205.5
+            ],
+            "std": [
+              67.11,
+              67.22,
+              67.17
+            ],
+            "min": 0,
+            "max": 255,
+            "unique_colors": 558
+          },
+          "rgb_cameras": [
+            "head_camera"
+          ]
+        }
+      ],
+      "env_step_s_mean": 0.0785,
+      "env_step_s_max": 1.793,
+      "policy_s_sum": 1.155,
+      "policy_s_mean": 0.0241,
+      "total_s": 43.46,
+      "refresh_steps": [
+        0,
+        16,
+        32
+      ],
+      "obs_state_keys_passed": [
+        "qpos",
+        "qpos",
+        "qpos"
+      ],
+      "state30_all_refreshes": true,
+      "qpos14_all_refreshes": true,
+      "state_attached_every_refresh": true
+    }
+  ],
+  "timings": {
+    "policy_load_s": 3.91,
+    "total_s": 43.46
+  },
+  "errors": [],
+  "versions": {
+    "python": "3.10.22",
+    "torch": "2.4.1+cu121",
+    "sapien": "3.0.0b1",
+    "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "sapien_device_summary": "GPU: llvmpipe (LLVM 22.1.2, 256 bits)\n  Supported: 1\n  Present:   1\n  cudaId:    -1\n  rayTrace:  1\n  cudaMode   -1\n",
+  "camera_speedup_note": "install_camera_speedup(['head_camera']): only head_camera rendered; other cameras skipped",
+  "policy": {
+    "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/full_v2_prev_action_qpos/best.pt",
+    "plans": "/home/weiqi/Roll-JEPA/experiments/robotwin_v2/plans/robotwin_task_plans_subset.json",
+    "class": "V2Inference",
+    "execution_horizon": 16,
+    "chunk_size": 32,
+    "device": "cpu",
+    "uses_action_history": true,
+    "per_arm_dim": 15,
+    "num_arms": 2,
+    "state_mode": "qpos",
+    "obs_state_key": "qpos"
+  },
+  "summary": {
+    "n_trials": 1,
+    "trials": [
+      {
+        "trial": 0,
+        "limit": 350,
+        "steps": 48,
+        "success": true,
+        "success_interpretation": "policy smoke (non-reference raster; not a benchmark)",
+        "step_limit_respected": true,
+        "refresh_steps": [
+          0,
+          16,
+          32
+        ],
+        "obs_total_calls": 4,
+        "obs_consistency": true,
+        "setup_s": 28.203,
+        "loop_s": 15.254,
+        "env_step_s_mean": 0.0785,
+        "obs_render_times_s": [
+          6.622,
+          1.712,
+          1.751,
+          1.743
+        ]
+      }
+    ],
+    "all_steps_le_limit": true,
+    "obs_contract": {
+      "observation_keys": "endpose, joint_action, observation, pointcloud",
+      "head_rgb": "HWC uint8 RGB 240x320x3",
+      "endpose": "left_endpose(7), left_gripper(1), right_endpose(7), right_gripper(1)",
+      "qpos_30d": "built externally by build_state_30d(env, obs): [left endpose7, gripper_cmd, arm_qpos6, gripper_norm] x2; env.get_obs itself does not include measured qpos"
+    }
+  },
+  "nvidia_smi_after": "6109 MiB, 44 %"
+}

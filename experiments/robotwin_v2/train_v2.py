@@ -305,6 +305,8 @@ def prepare_batch(
         "previous_action_mask",
         "next_previous_action",
         "next_previous_action_mask",
+        "current_qpos",
+        "future_qpos",
         "action_sequence",
         "action_mask",
         "next_action_sequence",

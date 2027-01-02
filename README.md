@@ -161,8 +161,40 @@ correct the earlier reading in several ways:
   both models use it (replacing qpos with the train centre worsens val by 42–78%).
   Replay qpos has dynamic-segment errors (train handover_block >5 mm on 9.4% of
   retained frames; max 51 mm), so error-aware masking/weighting and better qpos
-  collection are the next steps. Relative-qpos actions (A3) are designed but not
-  trained; 35-task training remains deferred.
+  collection are the next steps. Relative-qpos actions (A3) were designed at
+  that point and are tested in P1.5 below; 35-task training remains deferred.
+- **P1.5: timing audit found and fixed the action-observation causality offset,
+  then A3 relative arms / gripper heads and raster protocol validation were tested.**
+  RoboTwin HDF5 `joint_action/vector` is the current drive target (not measured
+  qpos), and RGB/endpose/qpos are captured after `a_t` was applied; the legacy
+  target `a_t..a_{t+31}` therefore starts with an already-executed command and
+  A1's `a_{t-1}` history is one command stale. Retained cache frames cover only
+  85.35% of raw rows and 32 retained steps span 35-37 raw steps. We built
+  raw-frame caches and the causal protocol `pi(o_t, q_t, a_t) -> [a_{t+1}..a_{t+32}]`
+  (future obs at raw t+32, next target `a_{t+33}..`, JEPA conditioned on the new
+  chunk). Under this protocol raw causal persistence Exec16 is 0.0399 (val) /
+  0.0449 (blind); active-motion and delta-action diagnostics were added.
+  A3.1 predicts arm deltas relative to the measured start-of-block qpos (decoded
+  in-head, zero-residual init) with absolute gripper commands, an optional
+  independent gripper head and open/close event head. In the causal-protocol
+  screen, relative arms cut Exec16 from B1's 0.1336/0.0942 to **0.0667/0.0488**
+  (val/blind, −50%/−48%) and Prefix1 by 83–85%; blind Active-motion L1
+  (0.0576) is better than raw causal persistence (0.0771), while val Exec16
+  (1.67×) and Delta Action L1 still trail persistence. An independent gripper
+  head (B3) lowers gripper MAE by 22–27% and raises the stitched blind event F1
+  under teacher history to 0.1975 (0.0837 under self-history); the event BCE
+  loss (B4) did not improve event F1. Self-history block rollout raises blind
+  Exec16 by +37.8% for causal absolute A1 (B0) versus +17.8%/+8.6%/+6.2% for
+  B2/B3/B4. These are single-seed, 3-epoch offline results, not closed-loop
+  success; B2/B4 selected epoch 1 as best.
+  A2 30D online observation building (`state30` or 14D qpos) is implemented and
+  verified with real checkpoints. WSL raster rendering (non-reference shader)
+  now exercises get_obs/take_action, the 16-step queue, success/step-limit reads
+  and A1/A2/A3 checkpoints; **raster results are not RT benchmark scores and no
+  reference-RT closed-loop success exists yet.** Details in
+  [V2.1 P1.5 causal/A3 report](experiments/robotwin_v2/V21_P15_CAUSAL_A3.md),
+  [raster validation](experiments/robotwin_v2/RASTER_CLOSED_LOOP.md) and the
+  [independent timing audit](experiments/robotwin_v2/TIMING_AUDIT_INDEPENDENT.md).
 
 These are offline demonstration metrics from 3 training tasks, one seed and
 3 epochs, not closed-loop success. Current plans are conditioned at step 0 only,
@@ -172,21 +204,26 @@ episodes (52,604 raw rows; ~11 min with 3 workers, seed from the archive) and
 retained-frame alignment is verified, but A2 shows mixed results (val worse,
 blind better) and replay qpos has dynamic-segment errors. The language and JEPA
 designs also need revision before scaling to the full 35-task recipe (24 epochs),
-and 35-task training remains deferred. 70 V2 tests pass (215 combined
+and 35-task training remains deferred. 82 V2 tests pass (227 combined
 with the legacy suites; the optional `benchmarks/metaworld` test needs a separate
 `metaworld` environment). The
 downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;
 `SiglipModel` format) loaded offline; the audit documents its API and EOS-pooling
 requirement. A RoboTwin 2.0 environment was also set up on WSL and its
 `check_env` passes, but SAPIEN ray tracing fails with `Vulkan Device is not
-visible to CUDA`, so no closed-loop rollout has been run and no success rate is
-claimed (see the V2.1 report §8 and the [simulator setup audit](experiments/robotwin_v2/SIM_SETUP_AUDIT.md)).
+visible to CUDA`; reference-RT closed-loop rollout is therefore still blocked.
+WSL raster validation is non-reference protocol evidence only and no RT success
+rate is claimed (see the [simulator setup audit](experiments/robotwin_v2/SIM_SETUP_AUDIT.md)
+and [raster validation](experiments/robotwin_v2/RASTER_CLOSED_LOOP.md)).
 
 See the [V2 guide](experiments/robotwin_v2/README.md), the
 [training and ablation report](experiments/robotwin_v2/TRAINING_AND_ABLATIONS.md),
 the [V2.1 P0 diagnostics and protocol corrections](experiments/robotwin_v2/V21_P0_DIAGNOSTICS.md),
 the [V2.1 P1 action-history report](experiments/robotwin_v2/V21_P1_ACTION_HISTORY.md),
 the [V2.1 P1 qpos/A2 report](experiments/robotwin_v2/V21_P1_QPOS_A2.md),
+the [V2.1 P1.5 causal/A3 report](experiments/robotwin_v2/V21_P15_CAUSAL_A3.md),
+the [raster closed-loop validation](experiments/robotwin_v2/RASTER_CLOSED_LOOP.md),
+the [independent timing audit](experiments/robotwin_v2/TIMING_AUDIT_INDEPENDENT.md),
 the [full qpos collection audit](experiments/robotwin_v2/QPOS_COLLECTION.md),
 the [qpos replay probe](experiments/robotwin_v2/QPOS_PROBE.md),
 the [RoboTwin audit](experiments/robotwin_v2/ROBOTWIN_AUDIT.md), the

@@ -139,8 +139,9 @@ def build_split(
     *,
     data_root: Path,
     qpos_root: Path,
+    cache_prefix: str = "robotwin_v2_cache_",
 ) -> dict[str, Any]:
-    cache_dir = data_root / f"robotwin_v2_cache_{split}"
+    cache_dir = data_root / f"{cache_prefix}{split}"
     index = json.loads((cache_dir / "episodes.json").read_text(encoding="utf-8"))
     frames = np.memmap(cache_dir / "frames.i32", dtype=np.int32, mode="r")
     episodes = index["episodes"]
@@ -214,8 +215,10 @@ def build_split(
         "qpos_min": qpos_min.tolist(),
         "qpos_max": qpos_max.tolist(),
         "align_note": (
-            "source npz arrays are ordered by raw HDF5 rows; frames.i32 selects retained rows"
+            "source npz arrays are ordered by raw HDF5 rows; frames.i32 selects the cache rows"
         ),
+        "cache_dir": str(cache_dir.resolve()),
+        "cache_prefix": cache_prefix,
         "episodes_meta": episode_meta,
     }
     (cache_dir / "qpos_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -231,6 +234,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", default="data")
     parser.add_argument("--qpos-root", default="data/robotwin_v2_qpos")
+    parser.add_argument(
+        "--cache-prefix", default="robotwin_v2_cache_",
+        help="Cache directory prefix; use robotwin_v2_raw_cache_ for raw-frame caches.",
+    )
     parser.add_argument("--splits", nargs="+", default=["train", "val", "blind"])
     args = parser.parse_args()
     data_root = Path(args.data_root)
@@ -238,7 +245,10 @@ def main() -> None:
     summary = {"splits": {}}
     for split in args.splits:
         summary["splits"][split] = build_split(
-            split, data_root=data_root, qpos_root=qpos_root
+            split,
+            data_root=data_root,
+            qpos_root=qpos_root,
+            cache_prefix=args.cache_prefix,
         )
     out = qpos_root / "cache_build_summary.json"
     out.parent.mkdir(parents=True, exist_ok=True)

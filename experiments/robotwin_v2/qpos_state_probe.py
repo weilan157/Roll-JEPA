@@ -45,6 +45,7 @@ _PREDICTION_KEYS = (
     "spatial_shapes",
     "previous_action",
     "previous_action_mask",
+    "current_qpos",
 )
 QPOS_LEFT = slice(8, 15)
 QPOS_RIGHT = slice(23, 30)

@@ -1,0 +1,85 @@
+{
+  "date": "2027-01-02 09:15 (Australia/Perth)",
+  "question": "Explain discrepancy in raw causal persistence Exec16 val/blind vs lead raw cache/HDF5 recomputation; confirm raw t=0 history.",
+  "conclusion": "No loading/order/horizon/ep_end/mask bug. Our raw table used train-split action bounds for all splits (consistent with existing V2 eval/P0); lead raw cache/protocol_metric_baselines used split-specific robotwin_stats action bounds. Both are internally correct.",
+  "raw_cache_vs_hdf5_action_max_abs_diff": {
+    "train": 0.0,
+    "val": 0.0,
+    "blind": 0.0
+  },
+  "counts": {
+    "episodes": {
+      "train": 148,
+      "val": 48,
+      "blind": 149
+    },
+    "raw_rows": {
+      "train": 25123,
+      "val": 4722,
+      "blind": 22759
+    },
+    "first_step_valid_frames": {
+      "train": 24975,
+      "val": 4674,
+      "blind": 22610
+    }
+  },
+  "persistence_current_a_t_offset1_H16_frame_weighted": {
+    "train_bounds": {
+      "train": 0.04720887030814588,
+      "val": 0.039941725034462874,
+      "blind": 0.044845909337492836
+    },
+    "split_bounds": {
+      "train": 0.04720887030814588,
+      "val": 0.04553031296974969,
+      "blind": 0.04594242324190971
+    }
+  },
+  "persistence_current_a_t_offset1_H16_first_step": {
+    "train_bounds": {
+      "train": 0.005820755676113535,
+      "val": 0.004849701228253353,
+      "blind": 0.00563068578763488
+    },
+    "split_bounds": {
+      "train": 0.005820755676113535,
+      "val": 0.005526186993365912,
+      "blind": 0.005764532631282384
+    }
+  },
+  "bounds_same_as_train": {
+    "train": true,
+    "val": false,
+    "blind": false
+  },
+  "recommendation": "For comparability with existing V2 model evaluation and P0 retained baselines, raw and legacy_retained baselines must both use train-split action bounds; current protocol_metric_baselines uses per-split stats and should be changed/labeled. Report both if needed.",
+  "raw_t0_history": {
+    "current_previous_action": "a_t (a_0 at t=0)",
+    "a_0_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "mask": true,
+    "formula": "previous_index=t+shift-1; previous_valid=(t+shift-1>=0), with shift=1 gives all t valid",
+    "next_branch": "next observation j=t+h; next previous = a_j = a_{t+h}; index t+h+shift-1; valid if t+h<L; next target starts j+1",
+    "verified_from": "data/robotwin_v2_raw_cache_{train,val,blind} row0 and retained cache first frames; all split first actions identical"
+  },
+  "artifacts": [
+    "/home/weiqi/robotwin_work/check_bounds.py",
+    "/home/weiqi/robotwin_work/compare_raw_cache.py",
+    "/home/weiqi/robotwin_work/raw_discrepancy_check.json"
+  ]
+}

@@ -58,6 +58,135 @@ def action_chunk_loss(
     return per_step.mean()
 
 
+def grouped_action_loss(
+    prediction: torch.Tensor,
+    target: torch.Tensor,
+    mask: torch.Tensor,
+    *,
+    loss_type: str = "l1",
+    use_action_mask: bool = True,
+    gripper_loss_weight: float = 1.0,
+    arm_dims: tuple[int, ...] = (0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12),
+    gripper_dims: tuple[int, ...] = (6, 13),
+) -> dict[str, torch.Tensor]:
+    """Separate arm and gripper regression losses (A3.1 independent heads).
+
+    ``L_arm`` is the masked mean L1 over the 12 arm coordinates and ``L_grip``
+    the masked mean L1 over the 2 gripper coordinates; the returned ``loss`` is
+    ``L_arm + gripper_loss_weight * L_grip``.  This replaces the implicit
+    2 * 0.2 / 12.4 = 3.23% gripper share of the shared weighted loss with an
+    explicit gripper term.
+    """
+    if prediction.shape != target.shape:
+        raise ValueError(
+            f"prediction and target shapes differ: {tuple(prediction.shape)} vs {tuple(target.shape)}"
+        )
+    errors = _elementwise(prediction, target, loss_type)
+    arm = errors[..., list(arm_dims)].mean(dim=-1)
+    gripper = errors[..., list(gripper_dims)].mean(dim=-1)
+    if use_action_mask:
+        mask_f = mask.to(device=arm.device, dtype=arm.dtype)
+        if mask_f.shape != arm.shape:
+            raise ValueError(
+                f"action mask shape {tuple(mask_f.shape)} does not match {tuple(arm.shape)}"
+            )
+        denom = mask_f.sum().clamp_min(1.0)
+        arm_loss = (arm * mask_f).sum() / denom
+        gripper_loss = (gripper * mask_f).sum() / denom
+    else:
+        arm_loss = arm.mean()
+        gripper_loss = gripper.mean()
+    return {
+        "arm": arm_loss,
+        "gripper": gripper_loss,
+        "loss": arm_loss + float(gripper_loss_weight) * gripper_loss,
+    }
+
+
+def derive_gripper_events(
+    target_raw: torch.Tensor,
+    previous_raw: torch.Tensor,
+    previous_mask: torch.Tensor,
+    action_mask: torch.Tensor,
+    *,
+    threshold: float = 0.5,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Derive open/close event targets from raw gripper commands.
+
+    The command is considered open when ``raw >= threshold`` (matches
+    detailed_eval).  For chunk step ``k`` the previous state is the last
+    executed command at ``k=0`` (``previous_raw``) and the target at ``k-1``
+    otherwise.  At ``k=0`` without history the step is masked out.
+
+    Returns ``(events, event_mask)`` where events are ordered
+    ``[left_open, left_close, right_open, right_close]``.
+    """
+    if target_raw.ndim != 3 or target_raw.shape[-1] != 14:
+        raise ValueError("target_raw must be [B, T, 14]")
+    if previous_raw.shape != (target_raw.shape[0], 14):
+        raise ValueError("previous_raw must be [B, 14]")
+    batch, steps, _ = target_raw.shape
+    device = target_raw.device
+    target_open = target_raw[..., [6, 13]] >= float(threshold)
+    previous_open = previous_raw[..., [6, 13]] >= float(threshold)
+    prev_open = torch.cat([previous_open.unsqueeze(1), target_open[:, :-1]], dim=1)
+    valid = action_mask.to(device=device, dtype=torch.bool)
+    first_valid = previous_mask.to(device=device, dtype=torch.bool)
+    valid = valid.clone()
+    valid[:, 0] = valid[:, 0] & first_valid
+    opened = (~prev_open) & target_open
+    closed = prev_open & (~target_open)
+    events = torch.stack(
+        [opened[..., 0], closed[..., 0], opened[..., 1], closed[..., 1]], dim=-1
+    ).float()
+    return events, valid
+
+
+def gripper_event_loss(
+    logits: torch.Tensor,
+    target_raw: torch.Tensor,
+    previous_raw: torch.Tensor,
+    previous_mask: torch.Tensor,
+    action_mask: torch.Tensor,
+    *,
+    threshold: float = 0.5,
+    pos_weight: float = 20.0,
+    event_mask: torch.Tensor | None = None,
+) -> dict[str, torch.Tensor]:
+    """Masked BCE on open/close event logits (A3.1 B4 event supervision)."""
+    if logits.ndim != 3 or logits.shape[-1] != 4:
+        raise ValueError("event logits must be [B, T, 4]")
+    events, valid = derive_gripper_events(
+        target_raw,
+        previous_raw,
+        previous_mask,
+        action_mask,
+        threshold=threshold,
+    )
+    if logits.shape[:2] != events.shape[:2]:
+        raise ValueError(
+            f"event logits {tuple(logits.shape)} vs event targets {tuple(events.shape)}"
+        )
+    if event_mask is not None:
+        valid = valid & event_mask.to(device=valid.device, dtype=torch.bool)
+    positives = events[valid]
+    count = float(valid.sum().item())
+    positive_count = float(positives.sum().item()) if positives.numel() else 0.0
+    if count == 0.0:
+        zero = logits.sum() * 0.0
+        return {"loss": zero, "positives": zero, "valid": zero}
+    selected = logits[valid]
+    weight = torch.tensor(float(pos_weight), device=logits.device, dtype=logits.dtype)
+    bce = F.binary_cross_entropy_with_logits(
+        selected.float(), positives.float(), pos_weight=weight, reduction="mean"
+    )
+    return {
+        "loss": bce,
+        "positives": torch.tensor(positive_count, device=logits.device, dtype=torch.float32),
+        "valid": torch.tensor(count, device=logits.device, dtype=torch.float32),
+    }
+
+
 def jepa_world_loss(
     predictions: Mapping[int, torch.Tensor],
     targets: Mapping[int, torch.Tensor],
@@ -100,4 +229,10 @@ def jepa_world_loss(
     return {**per_horizon, "loss": mean_loss}
 
 
-__all__ = ["action_chunk_loss", "jepa_world_loss"]
+__all__ = [
+    "action_chunk_loss",
+    "derive_gripper_events",
+    "gripper_event_loss",
+    "grouped_action_loss",
+    "jepa_world_loss",
+]

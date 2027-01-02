@@ -25,10 +25,10 @@
   checkpoint 保存加载、配置构建）。
 - [x] 源任务训练脚手架：RoboTwin 数据包装器、结构化 plan 表、阶段式解冻与
   分组学习率、SigLIP 图像预处理接入、官方评测/未知任务盲测仍待接入真实数据。
-- [x] CPU 单测（**70 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
+- [x] CPU 单测（**82 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
   过滤、离线指标、语义/损失消融开关、推理与规划器、V2.1 诊断、resume-warmup
   与 A1 历史动作）与完整 V2 smoke；V2 + 旧 Qwen/legacy/robotwin 测试
-  **215 passed**（可选
+  **227 passed**（可选
   `benchmarks/metaworld` 需单独的 metaworld 环境；裸 `pytest` 会在收集该文件时
   报缺包）。
 - [x] 两份基础设施审计：`ROBOTWIN_AUDIT.md`（数据/训练/评测接口、任务划分提案）
@@ -86,6 +86,19 @@
   >5 mm 9.4%，max 51 mm），不宣称 qpos 有效、不启动 35 任务；A3 只做设计。
   详见 [V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md) 与
   [QPOS_COLLECTION.md](QPOS_COLLECTION.md)。
+- [x] **V2.1 P1.5 因果时序审计 + A3 + Raster 协议验证（2027-01-02）**：确认 HDF5
+  `joint_action/vector` 是 drive target、row t 观测在 `a_t` 之后；旧目标
+  `a_t..` 首步已执行、A1 历史晚一步。构建 raw-frame caches 并实现
+  `action_shift: 1` 的因果协议 `π(o_t,q_t,a_t)→a_{t+1..t+32}`（含 next/JEPA
+  同步修正与 t=0 的 `a_0` 历史）；实现 A3.1 相对手臂增量（零残差初始化）+
+  绝对夹爪 + 独立夹爪头/事件头 + 分组损失，训练 B0–B4。新增 Active-motion L1、
+  Delta Action L1、整段 episode 拼接事件 F1 与 A1 自身历史分块 rollout 探针。
+  A2 30D 在线推理接口（`state30`/14D qpos）已实现并用真实 A2 checkpoint 与
+  raster 1-trial 验证。WSL raster 非参考渲染跑通 expert/16-step queue/A1/A2
+  checkpoint 协议 smoke；参考 RT 仍阻塞，**无 RT 闭环成功率**。结果见
+  [V2.1 P1.5 报告](V21_P15_CAUSAL_A3.md)、
+  [Raster 协议验证](RASTER_CLOSED_LOOP.md) 与
+  [独立时序审计](TIMING_AUDIT_INDEPENDENT.md)。
 
 本轮**没有**执行 35/50 任务全量训练、24-epoch 生产配方、Progress Head 监督训练
 或 RoboTwin 闭环 rollout。V2.1 已把 RoboTwin 2.0 环境、依赖与最小 clean 资产
@@ -501,10 +514,10 @@ clean full；其余 4 个变体 checkpoint 未变。完整数据、时间对齐�
    全量采集与状态输入已完成（§5.7）：345/345 episodes、52,604 raw rows、
    offset 0 对齐通过；A2 两个匹配变体 val 变差（+2.6%/+1.6%）、blind 改善
    （−3.1%/−4.2%），qpos 被模型显著使用但净收益随 split 不一致；回放 qpos
-   动态段误差（handover_block >5 mm 9.4%、max 51 mm）是重要限制。下一步按
-   误差 mask/加权、独立 qpos encoder、夹爪分离、改进 qpos 采集后再决定 A3；
-   A3 相对 qpos 动作已设计但未训练（见 V2.1 P1 qpos/A2 报告 §5）。仍然不能
-   把 `joint_action`（14D 命令）当作当前真实 qpos。
+   动态段误差（handover_block >5 mm 9.4%、max 51 mm）是重要限制。P1.5 已确认
+   旧监督的因果错位并实现 raw 因果协议与新基线；A3 相对手臂/夹爪分离已完成
+   B0–B4 首轮对照（§5.8）。仍然不能把 `joint_action`（14D 命令）当作当前真实
+   qpos。
 8. **语言（P2）与 JEPA（P3）重设计、在线 MPC 暂缓**：语言需 episode 级计划、
    阶段可审计标签、更强视觉接地监督，并修复 next-action 的跨阶段条件；JEPA
    需先做 scene/robot 分项 loss、EMA target、λ 与 multi-horizon sweep 及表征
@@ -576,13 +589,97 @@ gripper norm(1)]`，总 30D），action head/JEPA world 维度保持不变，A1 
   encoder、夹爪分离或更高质量 qpos 采集。A3（相对 qpos 动作）已设计但未训练，
   见 [V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md) §5。
 
+### 5.8 V2.1 P1.5：因果时序审计、A3 相对动作与夹爪分离、Raster 协议验证（2027-01-02）
+
+**时序审计（详见 [V2.1 P1.5 报告](V21_P15_CAUSAL_A3.md) 与
+[独立审计](TIMING_AUDIT_INDEPENDENT.md)）**：
+
+- RoboTwin `get_obs` 中 `joint_action/vector` 来自 `joint.get_drive_target()`
+  （当前命令），不是实测 qpos；RGB/endpose 与它在同一次捕获中读取。qpos 回放
+  offset 0 对齐（1.89 mm）说明 row `t` 的状态在 `a_t` 施加之后。因此旧
+  `a_t..a_{t+31}` 目标的首步是已执行命令，A1 的 `previous_action=a_{t-1}` 也晚于
+  最近命令 `a_t`。RGB 逐像素行对齐因参考 RT 在 WSL 阻塞未能直接验证（代码顺序 +
+  endpose/qpos + raster 单帧支持此推断）。
+- retained cache 仅 44,897/52,604（85.35%）raw 行；32 retained 步实际跨 35–37 raw
+  步（val 仅保留 69.5%，future `t+32` 实际约 +36 raw 步）。因此新协议采用
+  **raw-frame cache**：target `a_{t+1..t+32}`、history `a_t`（t=0 的 `a_0` 有效）、
+  future obs raw `t+32`、next target `a_{t+33..t+64}`、next history `a_{t+32}`；
+  JEPA condition=`a_{t+1..t+32}`。`dataloader.robotwin_dataset.action_shift=1`
+  实现，旧配置默认 0 兼容；`V2Inference` 对 causal checkpoint 在首帧从当前
+  drive target seed history。
+- 新增诊断基线（train action bounds，与模型评测一致；raw causal）：persistence
+  Exec16 val **0.03994** / blind **0.04485**、Active-motion L1 **0.09144** /
+  **0.07707**、Delta Action L1 **0.00469** / **0.00536**；copy-state+命令夹爪
+  Exec16 0.04449/0.04659；copy-state+实测夹爪 norm 0.05021/0.05487。旧协议
+  retained persistence Exec16 0.04975/0.04489（P0 锚点）。评审“grip match=1.0”
+  已确认是 `endpose gripper == joint_action gripper` 的恒等；真实实测夹爪复制
+  远差。raw 与 retained 数值不可跨协议比较。
+- A1 自身历史分块 rollout 量化了 history 误差累积：A1 full blind Exec16 从
+  teacher 0.1036 退化到 self 0.1387（+33.9%），no_language 0.0977→0.1226
+  （+25.5%）；整段拼接事件 F1（teacher→self）full 0.115→0.113、
+  no_language 0.070→0.037；val 两者事件 F1 均为 0。详见 §4 与
+  `self_history_rollout_A1.json`。
+
+**A3.1**：手臂 12 维预测相对 block 起始实测关节的归一化增量，头内解码
+`normalize(q_t)+Δ`；夹爪保持绝对命令；零残差初始化；B3/B4 增加独立夹爪 MLP
+（32×2）与分组损失 `L_arm+1.0·L_grip`，B4 再加 32×4 open/close 事件头与
+`0.5·L_event`。B0–B4 均 raw causal、no_language、3 epochs、seed 8。
+
+**B0–B4 结果**（raw causal、no_language、3 epochs、seed 8；frame-weighted；完整
+表见 [V2.1 P1.5 报告](V21_P15_CAUSAL_A3.md) §3 与
+[tables.md](results/mini_ablations/v21/p15/tables.md)）：
+
+| Variant | Val Exec16 | Val Active | Val Delta | Val Prefix1 | Blind Exec16 | Blind task-eq | Blind Active | Blind Delta | Blind Prefix1 | Blind Event F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B0 A1 history (16D) | 0.1347 | 0.1472 | 0.0449 | 0.1119 | 0.0967 | 0.0843 | 0.1065 | 0.0228 | 0.0717 | 0.0995 |
+| B1 A2 history+qpos (绝对) | 0.1336 | 0.1553 | 0.0443 | 0.1093 | 0.0942 | 0.0820 | 0.1013 | 0.0230 | 0.0684 | 0.1000 |
+| B2 相对手臂（共享头） | **0.0667** | **0.1087** | 0.0120 | 0.0184 | **0.0488** | **0.0435** | **0.0576** | 0.0078 | 0.0104 | 0.0823 |
+| B3 +独立夹爪头/分组损失 | 0.0705 | 0.1243 | **0.0109** | **0.0166** | 0.0500 | 0.0446 | 0.0600 | **0.0075** | **0.0095** | **0.1408** |
+| B4 +事件 BCE（λ_e=0.5） | 0.0718 | 0.1191 | 0.0118 | 0.0185 | 0.0542 | 0.0477 | 0.0602 | 0.0083 | 0.0110 | 0.1033 |
+| *raw causal persistence* | *0.0399* | *0.0914* | *0.0047* | *0.0049* | *0.0449* | – | *0.0771* | *0.0054* | *0.0056* | *0.0000* |
+
+- **相对手臂（B2）是明确收益**：相对 B1，val/blind Exec16 −50.1%/−48.2%、
+  Prefix1 −83%/−85%、Active −30%/−43%、Delta −73%/−66%；blind
+  Active-motion 0.0576 已优于 raw causal persistence 0.0771。但 val Exec16
+  仍为 persistence 的 1.67×，Delta 仍为 2.6×（blind 1.45×），Full32 val
+  1.53×/blind 1.04×，尚未全面跨过 persistence。B2 的 best checkpoint 为
+  epoch1（后续 unfreeze 未改善验证 L1）。
+- **独立夹爪头（B3）改善夹爪/事件但略伤整体**：gripper16 MAE 较 B2 降
+  27%/22%，blind detailed Event F1 0.0823→0.1408，整段 episode 拼接事件 F1
+  （teacher history）0.1110→0.1975、self history 0.0436→0.0837；代价是
+  Exec16 +5.8%/+2.4%、val Active +14.3%。B4 的事件 BCE 未改善事件 F1
+  （detailed 0.1033、stitched teacher/self 0.1323/0.0502，均低于 B3），
+  且 gripper MAE 与 Exec16 略差；当前超参下不推荐。
+- **val 夹爪事件仍未学会**：B0–B4 的 val detailed Event F1 为 0–0.0014，
+  整段拼接 val 也为 0；blind 在 teacher history 下最高为 B3 0.1975，但
+  self history 仅 0.0837。
+- **自身历史误差累积**：A1 full blind Exec16 teacher 0.1036→self 0.1387
+  （+33.9%），no_language 0.0977→0.1226（+25.5%）；整段拼接 blind 事件 F1
+  full 0.115→0.113、no_language 0.070→0.037。因果协议下 B0 blind +37.8%，
+  B2/B3/B4 仅 +17.8%/+8.6%/+6.2%（B2/B4 best 为 epoch1，训练量较少需注意）；
+  relative arm 的 arm MAE16 几乎不变而 gripper MAE16 约翻倍。
+- **训练成本与稳定性**：3-epoch 训练计算时间（各 epoch 秒数之和，B0–B3 期间
+  2–3 job 并发，含竞争）B0 59.5 / B1 62.0 / B2 72.2 / B3 60.6 / B4 49.2 min。
+  B1 的 stage3 在 stage2 后遭遇一次 `CUDA error: unknown error`，从
+  `checkpoint_epoch_2.pt` 恢复完成 stage3（val L1 0.17595，最佳 epoch3）；
+  其余 run 正常结束。并发 3 个训练 job 出现过这一错误，后续正式实验应控制并发。
+- **A2 30D 在线推理与 raster A3 路径**：真实 A2 checkpoint CPU 前向与 raster
+  state30/qpos 两种输入均验证；A3 的 B3/B4（relative arm + 独立夹爪头）在
+  raster 非参考渲染各 350 步、全部 finite、无异常，`history_at_start` 从 env
+  drive targets 精确 seed、`current_qpos` 22/22 传入；两 trial 均未
+  `eval_success`（仅协议验证）。详见 [RASTER_CLOSED_LOOP.md](RASTER_CLOSED_LOOP.md)
+  §8–§9。
+- **边界**：单 seed、3 训练任务、单验证任务、3 epochs；无参考 RT 闭环；所有
+  结论为离线预测/协议验证，不是闭环成功率。下一轮先对 B2/B3 做多 seed 复验，
+  再考虑 B5 误差感知 qpos、夹爪事件阈值/类别平衡与参考 RT 三任务闭环。
+
 ## 6. 快速验证
 
 ```bash
 cd /home/weiqi/Roll-JEPA
 # CPU 单测（随机 tiny SigLIP，不加载 375M 权重）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests -q
-# V2 + 旧 Qwen/legacy/robotwin 测试（当前 215 passed；裸 pytest 会因可选
+# V2 + 旧 Qwen/legacy/robotwin 测试（当前 227 passed；裸 pytest 会因可选
 # benchmarks/metaworld 缺少 metaworld 包在收集阶段中断）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests experiments/qwen35_fusion benchmarks/robotwin -q
 # 端到端前向/反传/checkpoint smoke（tiny SigLIP；CPU 或 GPU）
@@ -636,6 +733,14 @@ bash scripts/collect_v21_p1_history.sh
 bash scripts/run_v22_qpos.sh
 # A2 val/blind、detailed 与 qpos 因果探针
 bash scripts/collect_v22_qpos.sh
+# V2.1 P1.5：raw caches 与因果/诊断基线（数据构建见 V2.1 P1.5 报告 §7）
+.venv/bin/python -m experiments.robotwin_v2.build_qpos_cache --splits train val blind --cache-prefix robotwin_v2_raw_cache_
+.venv/bin/python -m experiments.robotwin_v2.action_timing_audit
+.venv/bin/python -m experiments.robotwin_v2.protocol_metric_baselines
+# B0–B4 因果协议训练（各 3 epochs；同一时间只跑 1–3 个会互相拖慢）
+bash scripts/run_v23_causal.sh
+# B0–B4 detailed、诊断指标、摘要与 B0 self-history
+bash scripts/collect_v23_causal.sh
 
 # 单独离线评估一个 checkpoint
 .venv/bin/python -m experiments.robotwin_v2.eval_v2 \
@@ -644,14 +749,18 @@ bash scripts/collect_v22_qpos.sh
 
 本轮结果与解释见 [V2.1 P0 诊断与评测修正](V21_P0_DIAGNOSTICS.md)、
 [V2.1 P1 历史动作报告](V21_P1_ACTION_HISTORY.md)、
-[V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md) 与
+[V2.1 P1 qpos/A2 报告](V21_P1_QPOS_A2.md)、
+[V2.1 P1.5 因果/A3 报告](V21_P15_CAUSAL_A3.md)、
+[Raster 协议验证](RASTER_CLOSED_LOOP.md) 与
+[独立时序审计](TIMING_AUDIT_INDEPENDENT.md) 以及
 [TRAINING_AND_ABLATIONS.md](TRAINING_AND_ABLATIONS.md)（后者为 V2.0 历史记录，
 顶部有更正声明），原始指标/图表在 `results/mini_ablations/` 与
 `results/mini_ablations/v21/`（P1 在 `v21/p1/`）。核心结论：当前 task-level
 step-0 语言条件未被验证有效、JEPA 的 world 优势主要来自 robot 状态、渐进解冻
-未被验证；P1 的历史动作输入带来首个一致离线动作收益，但所有模型仍落后于
-persistence，且没有闭环结果；A2 的 qpos state 呈现 val 变差/blind 改善的
-混合结果，暂不能作为一致收益；详见 §5.4、§5.6、§5.7 与 V2.1 报告。
+未被验证；P1 的历史动作输入带来首个一致离线动作收益（但旧协议存在因果错位，
+已在 P1.5 重审）；A2 的 qpos state 呈现 val 变差/blind 改善的混合结果；P1.5
+确认旧监督首步泄漏并切换到 raw 因果协议，B0–B4 结果见 §5.8；WSL raster 仅为
+非参考协议验证，参考 RT 闭环仍阻塞；详见 §5.4、§5.6–§5.8 与各 V2.1 报告。
 
 完整 50 任务训练（后续，需要先准备 35 任务 cache、完整 plan 表与数据预算）：
 

@@ -1,0 +1,220 @@
+{
+  "splits": {
+    "train": {
+      "legacy_retained": {
+        "protocol": "legacy_retained",
+        "action_bounds": "train",
+        "active_motion_threshold": 0.01,
+        "baselines": {
+          "persistence_current_action": {
+            "frames": 21785,
+            "exec16_l1": 0.04747316364261931,
+            "delta16_l1": 0.00595503447826889,
+            "active16_l1": 0.08437369736101338,
+            "motion16_mean": 0.00639197300492168,
+            "active16_fraction": 0.23875258205187058,
+            "share_windows_with_active_motion": 0.42322699104888684
+          },
+          "copy_state_cmd_gripper": {
+            "frames": 21785,
+            "exec16_l1": 0.04834255936857792,
+            "delta16_l1": 0.006036846142643041,
+            "active16_l1": 0.08553522252244639,
+            "motion16_mean": 0.00639197300492168,
+            "active16_fraction": 0.23875258205187058,
+            "share_windows_with_active_motion": 0.42322699104888684
+          },
+          "copy_measured_state": {
+            "frames": 21785,
+            "exec16_l1": 0.05996572154033493,
+            "delta16_l1": 0.006961441647577963,
+            "active16_l1": 0.09891932708264006,
+            "motion16_mean": 0.00639197300492168,
+            "active16_fraction": 0.23875258205187058,
+            "share_windows_with_active_motion": 0.42322699104888684
+          }
+        },
+        "note": "Persistence repeats the current command a_t (legacy: target row t; causal: last executed a_t). Copy-state repeats measured qpos arms and either the endpose gripper command or the measured gripper norm. Expert action targets are used; these are diagnostic references, not deployable policies."
+      },
+      "raw_causal": {
+        "protocol": "raw_causal",
+        "action_bounds": "train",
+        "active_motion_threshold": 0.01,
+        "baselines": {
+          "persistence_current_action": {
+            "frames": 25123,
+            "exec16_l1": 0.04720887030814588,
+            "delta16_l1": 0.005522975620966587,
+            "active16_l1": 0.09549144088136918,
+            "motion16_mean": 0.005522975620966587,
+            "active16_fraction": 0.20713963963963963,
+            "share_windows_with_active_motion": 0.36552163356287065
+          },
+          "copy_state_cmd_gripper": {
+            "frames": 25123,
+            "exec16_l1": 0.04804961199820352,
+            "delta16_l1": 0.005594891795773686,
+            "active16_l1": 0.0965934586472217,
+            "motion16_mean": 0.005522975620966587,
+            "active16_fraction": 0.20713963963963963,
+            "share_windows_with_active_motion": 0.36552163356287065
+          },
+          "copy_measured_state": {
+            "frames": 25123,
+            "exec16_l1": 0.060050449788560306,
+            "delta16_l1": 0.006509130777841184,
+            "active16_l1": 0.11005832068748644,
+            "motion16_mean": 0.005522975620966587,
+            "active16_fraction": 0.20713963963963963,
+            "share_windows_with_active_motion": 0.36552163356287065
+          }
+        },
+        "note": "Persistence repeats the current command a_t (legacy: target row t; causal: last executed a_t). Copy-state repeats measured qpos arms and either the endpose gripper command or the measured gripper norm. Expert action targets are used; these are diagnostic references, not deployable policies."
+      }
+    },
+    "val": {
+      "legacy_retained": {
+        "protocol": "legacy_retained",
+        "action_bounds": "train",
+        "active_motion_threshold": 0.01,
+        "baselines": {
+          "persistence_current_action": {
+            "frames": 3280,
+            "exec16_l1": 0.04975423457495842,
+            "delta16_l1": 0.006398640439311321,
+            "active16_l1": 0.0824485797503106,
+            "motion16_mean": 0.006874799135493482,
+            "active16_fraction": 0.3207317073170732,
+            "share_windows_with_active_motion": 0.5417682926829268
+          },
+          "copy_state_cmd_gripper": {
+            "frames": 3280,
+            "exec16_l1": 0.05187942063018876,
+            "delta16_l1": 0.006999523314105239,
+            "active16_l1": 0.08343821021007716,
+            "motion16_mean": 0.006874799135493482,
+            "active16_fraction": 0.3207317073170732,
+            "share_windows_with_active_motion": 0.5417682926829268
+          },
+          "copy_measured_state": {
+            "frames": 3280,
+            "exec16_l1": 0.05715138392495717,
+            "delta16_l1": 0.00757452209472439,
+            "active16_l1": 0.08895035086899869,
+            "motion16_mean": 0.006874799135493482,
+            "active16_fraction": 0.3207317073170732,
+            "share_windows_with_active_motion": 0.5417682926829268
+          }
+        },
+        "note": "Persistence repeats the current command a_t (legacy: target row t; causal: last executed a_t). Copy-state repeats measured qpos arms and either the endpose gripper command or the measured gripper norm. Expert action targets are used; these are diagnostic references, not deployable policies."
+      },
+      "raw_causal": {
+        "protocol": "raw_causal",
+        "action_bounds": "train",
+        "active_motion_threshold": 0.01,
+        "baselines": {
+          "persistence_current_action": {
+            "frames": 4722,
+            "exec16_l1": 0.039941725034462874,
+            "delta16_l1": 0.004686976136064331,
+            "active16_l1": 0.09144013336228807,
+            "motion16_mean": 0.004686976136064331,
+            "active16_fraction": 0.22507488232777065,
+            "share_windows_with_active_motion": 0.3767471410419314
+          },
+          "copy_state_cmd_gripper": {
+            "frames": 4722,
+            "exec16_l1": 0.04448844756634858,
+            "delta16_l1": 0.005311023087339257,
+            "active16_l1": 0.09236083409756513,
+            "motion16_mean": 0.004686976136064331,
+            "active16_fraction": 0.22507488232777065,
+            "share_windows_with_active_motion": 0.3767471410419314
+          },
+          "copy_measured_state": {
+            "frames": 4722,
+            "exec16_l1": 0.05020914618555353,
+            "delta16_l1": 0.005839994340633493,
+            "active16_l1": 0.09820039055371772,
+            "motion16_mean": 0.004686976136064331,
+            "active16_fraction": 0.22507488232777065,
+            "share_windows_with_active_motion": 0.3767471410419314
+          }
+        },
+        "note": "Persistence repeats the current command a_t (legacy: target row t; causal: last executed a_t). Copy-state repeats measured qpos arms and either the endpose gripper command or the measured gripper norm. Expert action targets are used; these are diagnostic references, not deployable policies."
+      }
+    },
+    "blind": {
+      "legacy_retained": {
+        "protocol": "legacy_retained",
+        "action_bounds": "train",
+        "active_motion_threshold": 0.01,
+        "baselines": {
+          "persistence_current_action": {
+            "frames": 19832,
+            "exec16_l1": 0.04488802228182509,
+            "delta16_l1": 0.005734201535320092,
+            "active16_l1": 0.06961323086297526,
+            "motion16_mean": 0.006177556223496489,
+            "active16_fraction": 0.24723515826594186,
+            "share_windows_with_active_motion": 0.49480637353771684
+          },
+          "copy_state_cmd_gripper": {
+            "frames": 19832,
+            "exec16_l1": 0.04641365346801241,
+            "delta16_l1": 0.005909811147232371,
+            "active16_l1": 0.07018517188160453,
+            "motion16_mean": 0.006177556223496489,
+            "active16_fraction": 0.24723515826594186,
+            "share_windows_with_active_motion": 0.49480637353771684
+          },
+          "copy_measured_state": {
+            "frames": 19832,
+            "exec16_l1": 0.054374093670476416,
+            "delta16_l1": 0.006620699628653929,
+            "active16_l1": 0.07902810370328348,
+            "motion16_mean": 0.006177556223496489,
+            "active16_fraction": 0.24723515826594186,
+            "share_windows_with_active_motion": 0.49480637353771684
+          }
+        },
+        "note": "Persistence repeats the current command a_t (legacy: target row t; causal: last executed a_t). Copy-state repeats measured qpos arms and either the endpose gripper command or the measured gripper norm. Expert action targets are used; these are diagnostic references, not deployable policies."
+      },
+      "raw_causal": {
+        "protocol": "raw_causal",
+        "action_bounds": "train",
+        "active_motion_threshold": 0.01,
+        "baselines": {
+          "persistence_current_action": {
+            "frames": 22759,
+            "exec16_l1": 0.044845909337492836,
+            "delta16_l1": 0.005362612523878344,
+            "active16_l1": 0.0770657634337578,
+            "motion16_mean": 0.005362612523878344,
+            "active16_fraction": 0.21486367353959127,
+            "share_windows_with_active_motion": 0.43165341183707545
+          },
+          "copy_state_cmd_gripper": {
+            "frames": 22759,
+            "exec16_l1": 0.046586210634441946,
+            "delta16_l1": 0.005534543683358181,
+            "active16_l1": 0.07747380125655041,
+            "motion16_mean": 0.005362612523878344,
+            "active16_fraction": 0.21486367353959127,
+            "share_windows_with_active_motion": 0.43165341183707545
+          },
+          "copy_measured_state": {
+            "frames": 22759,
+            "exec16_l1": 0.054870901328338294,
+            "delta16_l1": 0.006234941342165008,
+            "active16_l1": 0.08656474793884465,
+            "motion16_mean": 0.005362612523878344,
+            "active16_fraction": 0.21486367353959127,
+            "share_windows_with_active_motion": 0.43165341183707545
+          }
+        },
+        "note": "Persistence repeats the current command a_t (legacy: target row t; causal: last executed a_t). Copy-state repeats measured qpos arms and either the endpose gripper command or the measured gripper norm. Expert action targets are used; these are diagnostic references, not deployable policies."
+      }
+    }
+  }
+}

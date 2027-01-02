@@ -38,6 +38,9 @@ class RoboTwinDataset(Dataset):
     def __init__(self, config):
         cfg = config.dataset
         self.chunk = config.common.action_chunk_size
+        self.action_shift = int(cfg.get("action_shift", 0))
+        if self.action_shift not in (0, 1):
+            raise ValueError("dataset.action_shift must be 0 (legacy) or 1 (causal next action)")
         self.use_proprio = config.model.use_proprio
         self.cameras = list(cfg.camera_names)
         self.size = tuple(cfg.image_size)
@@ -96,20 +99,33 @@ class RoboTwinDataset(Dataset):
         start = int(self.ends[ep]) - length
         t = int(idx) - start
         h = self.chunk
+        offset = getattr(self, "action_shift", 0)
         future = min(t + h, length - 1)
+        future_valid = t + h < length
         frames = (int(self.frames[idx]), int(self.frames[start + future]))
         pixels = read_images(self.root / rel, offsets, self.cameras, frames, self.size)
-        indices = t + self.steps
-        mask = torch.from_numpy(indices < length)
+        current_indices = t + offset + np.arange(h)
+        next_indices = t + h + offset + np.arange(h)
+        current_mask = torch.from_numpy(current_indices < length)
+        next_mask = torch.from_numpy(next_indices < length)
         # Clamp at the last real action as in LiLa-WAM. Invalid targets are masked.
-        actions = torch.from_numpy(self.vectors[start + np.minimum(indices, length - 1), :14])
-        # A1 history: only already-executed expert commands are exposed.
-        # At t=0 there is no previous command (mask=0). The next-action branch
-        # sees the future observation at t+32, so its history is a_{t+31}.
-        previous_index = start + max(t - 1, 0)
-        next_previous_index = start + min(t + h - 1, length - 1)
-        previous_valid = t > 0
-        next_previous_valid = t + h < length
+        current_actions = torch.from_numpy(
+            self.vectors[start + np.minimum(current_indices, length - 1), :14]
+        )
+        next_actions = torch.from_numpy(
+            self.vectors[start + np.minimum(next_indices, length - 1), :14]
+        )
+        # History: with action_shift=0 this is the legacy a_{t-1} (masked at
+        # t=0); with action_shift=1 the last executed/active command at
+        # observation row t is a_t (target starts at a_{t+1}).  At t=0 of the
+        # causal protocol the current drive target is a_0 (home target, both
+        # grippers open=1), so the history is valid at t=0 as well.  The next
+        # branch likewise uses a_{t+h} (the command active at the future
+        # observation row t+h) and its target starts at a_{t+h+1}.
+        previous_index = start + min(max(t + offset - 1, 0), length - 1)
+        next_previous_index = start + min(t + h + offset - 1, length - 1)
+        previous_valid = (t + offset - 1) >= 0
+        next_previous_valid = future_valid
         previous_action = (
             torch.from_numpy(np.array(self.vectors[previous_index, :14], dtype=np.float32))
             if previous_valid
@@ -123,11 +139,11 @@ class RoboTwinDataset(Dataset):
         sample = dict(
             pixel_values=pixels[0],
             future_pixel_values=pixels[1],
-            action_sequence=actions[:h],
-            action_mask=mask[:h],
-            next_action_sequence=actions[h:],
-            next_action_mask=mask[h:],
-            future_observation_mask=t + h < length,
+            action_sequence=current_actions,
+            action_mask=current_mask,
+            next_action_sequence=next_actions,
+            next_action_mask=next_mask,
+            future_observation_mask=future_valid,
             previous_action=previous_action,
             previous_action_mask=torch.tensor(previous_valid, dtype=torch.bool),
             next_previous_action=next_previous_action,
@@ -150,7 +166,12 @@ class RoboTwinDataset(Dataset):
                 future_state = torch.cat(
                     [poses[1, :8], qpos[1, :7], poses[1, 8:], qpos[1, 7:]], dim=0
                 ).unsqueeze(0)
-                sample.update(state=state, future_state=future_state)
+                sample.update(
+                    state=state,
+                    future_state=future_state,
+                    current_qpos=qpos[0],
+                    future_qpos=qpos[1],
+                )
         return sample
 
 

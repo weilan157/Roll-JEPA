@@ -119,6 +119,11 @@ class V2Inference:
         self.queue: deque = deque()
         self._last_action: np.ndarray | None = None
         self._previous_action: np.ndarray | None = None
+        # Causal raw-frame checkpoints (dataset.action_shift=1) are trained with
+        # the last active command a_t as history at every row, including t=0
+        # where a_0 is the home drive target.  Seed that from the observation's
+        # current drive targets on the first decision of an episode.
+        self.history_at_start = int(_cfg(self.config, "dataset.action_shift", 0)) == 1
         if task_name is not None:
             self.set_task(task_name)
 
@@ -166,6 +171,107 @@ class V2Inference:
         return None if self.manager is None else self.manager.current_subtask
 
     # ------------------------------------------------------------------
+    def _initial_previous_action(
+        self, observation: Mapping[str, Any]
+    ) -> torch.Tensor | None:
+        """Return the current drive target for the causal first decision, if known."""
+        if not self.history_at_start:
+            return None
+        raw = None
+        if "previous_action" in observation:
+            raw = observation["previous_action"]
+        else:
+            joint_action = observation.get("joint_action")
+            if isinstance(joint_action, Mapping):
+                raw = joint_action.get("vector")
+        if raw is None:
+            return None
+        vector = np.asarray(raw, dtype=np.float32).reshape(-1)
+        if vector.size != 14 or not np.isfinite(vector).all():
+            return None
+        return torch.from_numpy(np.ascontiguousarray(vector, dtype=np.float32)).reshape(1, -1)
+
+    # ------------------------------------------------------------------
+    @staticmethod
+    def _qpos_vector(observation: Mapping[str, Any]) -> torch.Tensor | None:
+        """Read a 14D measured qpos vector from an observation, if provided."""
+        raw = observation.get("qpos")
+        if raw is None:
+            return None
+        if isinstance(raw, Mapping):
+            try:
+                left = np.asarray(raw["left_arm"], dtype=np.float32).reshape(-1)
+                right = np.asarray(raw["right_arm"], dtype=np.float32).reshape(-1)
+                left_grip = float(np.asarray(raw["left_gripper_norm"]).reshape(-1)[0])
+                right_grip = float(np.asarray(raw["right_gripper_norm"]).reshape(-1)[0])
+            except KeyError as exc:
+                raise ValueError(
+                    "observation['qpos'] mapping requires left_arm(6), right_arm(6), "
+                    "left_gripper_norm and right_gripper_norm"
+                ) from exc
+            if left.size != 6 or right.size != 6:
+                raise ValueError("observation['qpos'] arms must each contain 6 joints")
+            vector = np.concatenate([left, [left_grip], right, [right_grip]])
+        else:
+            vector = np.asarray(raw, dtype=np.float32).reshape(-1)
+        if vector.size != 14:
+            raise ValueError(
+                "observation['qpos'] must be 14D measured [left_arm(6), left_gripper_norm(1), "
+                f"right_arm(6), right_gripper_norm(1)], got {vector.size}"
+            )
+        if not np.isfinite(vector).all():
+            raise ValueError("observation['qpos'] contains non-finite values")
+        return torch.from_numpy(np.ascontiguousarray(vector, dtype=np.float32)).reshape(1, -1)
+
+    def robot_state_and_qpos(
+        self, observation: Mapping[str, Any]
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        """Build the policy state and the measured 14D qpos reference.
+
+        Legacy 16D policies use the raw endpose state and ignore qpos.  A2/A3
+        policies (``per_arm_dim=15``, 30D) require either a prebuilt
+        ``observation["state30"]`` in the per-arm layout
+        ``[endpose(7), gripper command(1), arm qpos(6), measured gripper norm(1)]``
+        or ``observation["qpos"]`` (14D measured, or a mapping).  The 30D state
+        is assembled as ``[left endpose7, left cmd, left qpos7, right
+        endpose7, right cmd, right qpos7]`` to match the training cache.
+        """
+        endpose = torch.from_numpy(observation_pose(observation["endpose"])).reshape(1, -1)
+        per_arm = int(getattr(self.policy.state_encoder, "per_arm_dim", 8))
+        num_arms = int(getattr(self.policy.state_encoder, "num_arms", 2))
+        if per_arm == 8:
+            return endpose, None
+        if per_arm != 15 or num_arms != 2:
+            raise ValueError(
+                f"Unsupported state layout per_arm_dim={per_arm}, num_arms={num_arms}"
+            )
+        state30_raw = observation.get("state30") if hasattr(observation, "get") else None
+        if state30_raw is not None:
+            state30 = torch.as_tensor(
+                np.asarray(state30_raw, dtype=np.float32).reshape(1, -1)
+            )
+            if state30.shape[1] != 30:
+                raise ValueError(
+                    f"observation['state30'] must be 30D, got {state30.shape[1]}"
+                )
+            if not torch.isfinite(state30).all():
+                raise ValueError("observation['state30'] contains non-finite values")
+            qpos = torch.cat([state30[:, 8:15], state30[:, 23:30]], dim=-1)
+            return state30, qpos
+        qpos = self._qpos_vector(observation)
+        if qpos is None:
+            raise ValueError(
+                "This checkpoint expects a 30D A2/A3 state. Provide "
+                "observation['state30'] (per-arm [endpose7, gripper_cmd, arm_qpos6, "
+                "measured_gripper_norm]) or observation['qpos'] (14D measured "
+                "[left_arm6, left_gripper_norm, right_arm6, right_gripper_norm])."
+            )
+        state30 = torch.cat(
+            [endpose[:, :8], qpos[:, :7], endpose[:, 8:], qpos[:, 7:]], dim=-1
+        )
+        return state30, qpos
+
+    # ------------------------------------------------------------------
     def _model_inputs(self, observation: Mapping[str, Any], step_index: int) -> dict[str, Any]:
         if self.plan is None:
             raise ValueError("Select a plan with set_task/set_plan first")
@@ -173,15 +279,23 @@ class V2Inference:
         rgb = observation["observation"][camera]["rgb"]
         frame = torch.from_numpy(rgb_chw(rgb, self.image_size)).unsqueeze(0).unsqueeze(0)
         visual = prepare_siglip_batch(self.backbone, frame)
-        state = torch.from_numpy(observation_pose(observation["endpose"])).reshape(1, -1)
+        state, current_qpos = self.robot_state_and_qpos(observation)
         history: dict[str, Any] = {}
         if self.policy.uses_action_history:
             # Teacher forcing at offline evaluation uses the expert previous
             # command; at deployment this is the last command returned by
-            # ``step``.  The first decision of an episode has no history.
+            # ``step``.  Causal checkpoints were trained with the current drive
+            # target a_t as history, so the first decision of an episode is
+            # seeded from the observation's current drive targets when present;
+            # legacy checkpoints keep the no-history mask at step 0.
             if self._previous_action is None:
-                previous = torch.zeros(1, self.policy.action_dim, dtype=torch.float32)
-                previous_mask = torch.tensor([False], dtype=torch.bool)
+                seeded = self._initial_previous_action(observation)
+                if seeded is not None:
+                    previous = seeded
+                    previous_mask = torch.tensor([True], dtype=torch.bool)
+                else:
+                    previous = torch.zeros(1, self.policy.action_dim, dtype=torch.float32)
+                    previous_mask = torch.tensor([False], dtype=torch.bool)
             else:
                 previous = torch.from_numpy(
                     np.asarray(self._previous_action, dtype=np.float32).reshape(1, -1)
@@ -210,6 +324,8 @@ class V2Inference:
         for key in ("pixel_attention_mask", "spatial_shapes"):
             if key in visual:
                 inputs[key] = visual[key]
+        if current_qpos is not None:
+            inputs["current_qpos"] = current_qpos.to(self.device)
         return inputs
 
     @torch.inference_mode()

@@ -9,11 +9,16 @@ from typing import Any, Mapping, Sequence
 import torch
 from torch import nn
 
-from .action import BimanualActionHead
+from .action import ARM_DIMS, GRIPPER_DIMS, BimanualActionHead
 from .backbone import SigLIP2Backbone
 from .dynamics import DynamicsPredictor
 from .fusion import TaskGuidedFusionAdapter
-from .losses import action_chunk_loss, jepa_world_loss
+from .losses import (
+    action_chunk_loss,
+    gripper_event_loss,
+    grouped_action_loss,
+    jepa_world_loss,
+)
 from .progress import ProgressHead, ProgressOutput, progress_loss
 from .schema import TaskPlan
 from .state import BimanualStateEncoder, PreviousActionEncoder
@@ -31,6 +36,7 @@ DEFAULT_LAMBDAS = {
     "jepa": 0.5,
     "progress": 0.1,
     "grounding": 0.0,
+    "event": 0.0,
 }
 
 
@@ -103,8 +109,11 @@ class RollJEPAV2Policy(nn.Module):
         use_proprio: bool = True,
         semantic_mode: str = "normal",
         gripper_loss_weight: float = 0.2,
+        gripper_lambda: float = 1.0,
         action_loss_type: str = "l1",
         use_action_mask: bool = True,
+        action_representation: str = "absolute",
+        event_pos_weight: float = 20.0,
         lambdas: Mapping[str, float] | None = None,
     ) -> None:
         super().__init__()
@@ -125,9 +134,19 @@ class RollJEPAV2Policy(nn.Module):
                 f"semantic_mode must be 'normal' or 'none', got {self.semantic_mode!r}"
             )
         self.gripper_loss_weight = float(gripper_loss_weight)
+        self.gripper_lambda = float(gripper_lambda)
         self.action_loss_type = action_loss_type
         self.use_action_mask = bool(use_action_mask)
+        self.action_representation = str(action_representation)
+        self.event_pos_weight = float(event_pos_weight)
         self.lambdas = {**DEFAULT_LAMBDAS, **dict(lambdas or {})}
+        if self.action_representation not in ("absolute", "relative_arm"):
+            raise ValueError(
+                "action_representation must be 'absolute' or 'relative_arm', "
+                f"got {self.action_representation!r}"
+            )
+        if self.gripper_lambda < 0:
+            raise ValueError("gripper_lambda must be non-negative")
 
         # ---- structural validation -------------------------------------
         if not self.use_proprio:
@@ -156,6 +175,14 @@ class RollJEPAV2Policy(nn.Module):
             )
         if action_head.action_chunk_size != self.action_chunk_size or action_head.action_dim != self.action_dim:
             raise ValueError("action head chunk/action dimensions disagree with policy")
+        if getattr(action_head, "representation", "absolute") != self.action_representation:
+            raise ValueError(
+                "action head representation disagrees with policy.action_representation"
+            )
+        if self.lambdas.get("event", 0.0) > 0 and not getattr(
+            action_head, "use_event_head", False
+        ):
+            raise ValueError("lambdas.event > 0 requires an action head with use_event_head")
         expected_world_dim = fusion.model_dim + state_encoder.output_dim
         if dynamics.world_dim != expected_world_dim:
             raise ValueError(
@@ -204,6 +231,18 @@ class RollJEPAV2Policy(nn.Module):
     def uses_action_history(self) -> bool:
         return self.previous_action_encoder is not None
 
+    @property
+    def uses_relative_arms(self) -> bool:
+        return self.action_representation == "relative_arm"
+
+    @property
+    def uses_split_action_heads(self) -> bool:
+        return bool(getattr(self.action_head, "split_gripper", False))
+
+    @property
+    def uses_gripper_events(self) -> bool:
+        return bool(getattr(self.action_head, "use_event_head", False))
+
     # ------------------------------------------------------------------
     # Normalization
     # ------------------------------------------------------------------
@@ -218,6 +257,71 @@ class RollJEPAV2Policy(nn.Module):
 
     def denormalize_state(self, state: torch.Tensor) -> torch.Tensor:
         return _denormalize_values(state, self.state_min, self.state_max)
+
+    def normalize_arm_reference(self, qpos: torch.Tensor | None) -> torch.Tensor:
+        """Normalize measured 14D qpos to the 12D arm reference for relative arms.
+
+        ``qpos`` has the measured layout ``[left_arm(6), left_gripper_norm(1),
+        right_arm(6), right_gripper_norm(1)]`` (the same 14D array stored by
+        ``qpos_state.f32``).  Only arm coordinates are used; the gripper is
+        always predicted as an absolute command.
+        """
+        if qpos is None:
+            raise ValueError(
+                "current_qpos is required for action_representation='relative_arm'"
+            )
+        qpos = qpos.float()
+        if qpos.ndim != 2 or qpos.shape[1] != 14:
+            raise ValueError(
+                "current_qpos must be [B, 14] ordered "
+                "[left_arm(6), left_gripper_norm(1), right_arm(6), right_gripper_norm(1)], "
+                f"got {tuple(qpos.shape)}"
+            )
+        raw_arm = torch.cat([qpos[:, :6], qpos[:, 7:13]], dim=-1)
+        return _normalize_values(
+            raw_arm,
+            self.action_min[list(ARM_DIMS)],
+            self.action_max[list(ARM_DIMS)],
+        )
+
+    def action_parts(
+        self, joint: torch.Tensor, current_qpos: torch.Tensor | None = None
+    ) -> dict[str, torch.Tensor | None]:
+        """Run the action head and decode relative arms when configured."""
+        reference = (
+            self.normalize_arm_reference(current_qpos)
+            if self.uses_relative_arms
+            else None
+        )
+        return self.action_head.forward_parts(joint, arm_reference_norm=reference)
+
+    def _action_loss(
+        self,
+        prediction: torch.Tensor,
+        target_normalized: torch.Tensor,
+        mask: torch.Tensor,
+    ) -> dict[str, torch.Tensor]:
+        """Policy action loss; grouped arm/gripper losses for split heads."""
+        if not self.uses_split_action_heads:
+            loss = action_chunk_loss(
+                prediction,
+                target_normalized,
+                mask,
+                loss_type=self.action_loss_type,
+                use_action_mask=self.use_action_mask,
+                gripper_loss_weight=self.gripper_loss_weight,
+            )
+            return {"loss": loss}
+        return grouped_action_loss(
+            prediction,
+            target_normalized,
+            mask,
+            loss_type=self.action_loss_type,
+            use_action_mask=self.use_action_mask,
+            gripper_loss_weight=self.gripper_lambda,
+            arm_dims=tuple(ARM_DIMS),
+            gripper_dims=tuple(GRIPPER_DIMS),
+        )
 
     # ------------------------------------------------------------------
     # Encoding
@@ -334,7 +438,10 @@ class RollJEPAV2Policy(nn.Module):
         spatial_shapes: torch.Tensor | None = None,
         previous_action: torch.Tensor | None = None,
         previous_action_mask: torch.Tensor | None = None,
+        current_qpos: torch.Tensor | None = None,
+        future_qpos: torch.Tensor | None = None,
     ) -> dict[str, torch.Tensor]:
+        del current_qpos, future_qpos  # accepted for a uniform batch interface
         semantics = self.encode_semantics(
             phrase_embeddings=phrase_embeddings,
             role_input_ids=role_input_ids,
@@ -367,7 +474,10 @@ class RollJEPAV2Policy(nn.Module):
         spatial_shapes: torch.Tensor | None = None,
         previous_action: torch.Tensor | None = None,
         previous_action_mask: torch.Tensor | None = None,
+        current_qpos: torch.Tensor | None = None,
+        future_qpos: torch.Tensor | None = None,
     ) -> dict[str, Any]:
+        del future_qpos  # only the current reference is needed at inference
         encoded = self.encode(
             pixel_values,
             state,
@@ -380,13 +490,20 @@ class RollJEPAV2Policy(nn.Module):
             previous_action=previous_action,
             previous_action_mask=previous_action_mask,
         )
-        action = self.action_head(encoded["joint"])
+        parts = self.action_parts(encoded["joint"], current_qpos)
+        action = parts["action"]
         progress = self.progress_head(encoded["joint"]) if self.progress_head is not None else None
-        return {
+        output: dict[str, Any] = {
             "action": action,
             "progress": progress,
             **encoded,
         }
+        if self.uses_relative_arms or self.uses_split_action_heads:
+            output["arm_delta"] = parts["arm_delta"]
+            output["gripper"] = parts["gripper"]
+        if parts.get("events") is not None:
+            output["gripper_events"] = parts["events"]
+        return output
 
     def predict_action(
         self,
@@ -412,6 +529,8 @@ class RollJEPAV2Policy(nn.Module):
         spatial_shapes: torch.Tensor | None = None,
         previous_action: torch.Tensor | None = None,
         previous_action_mask: torch.Tensor | None = None,
+        current_qpos: torch.Tensor | None = None,
+        future_qpos: torch.Tensor | None = None,
         action_sequence: torch.Tensor | None = None,
         action_mask: torch.Tensor | None = None,
         future_pixel_values: torch.Tensor | None = None,
@@ -444,13 +563,17 @@ class RollJEPAV2Policy(nn.Module):
         )
         joint = current["joint"]
         world = current["world"]
-        action_prediction = self.action_head(joint)
+        parts = self.action_parts(joint, current_qpos)
+        action_prediction = parts["action"]
         progress_output: ProgressOutput | None = (
             self.progress_head(joint) if self.progress_head is not None else None
         )
         result: dict[str, Any] = {
             **current,
             "action": action_prediction,
+            "action_arm_delta": parts["arm_delta"],
+            "gripper": parts["gripper"],
+            "gripper_events": parts["events"],
             "progress": progress_output,
             "next_action": None,
             "jepa_predictions": None,
@@ -473,20 +596,56 @@ class RollJEPAV2Policy(nn.Module):
                 action_mask = torch.ones(
                     normalized_action.shape[:2], dtype=torch.bool, device=normalized_action.device
                 )
-            action_loss = action_chunk_loss(
-                action_prediction,
-                normalized_action,
-                action_mask,
-                loss_type=self.action_loss_type,
-                use_action_mask=self.use_action_mask,
-                gripper_loss_weight=self.gripper_loss_weight,
+            action_losses = self._action_loss(
+                action_prediction, normalized_action, action_mask
             )
+            action_loss = action_losses["loss"]
             losses["action"] = action_loss
+            for component, value in action_losses.items():
+                if component != "loss":
+                    losses[f"action_{component}"] = value
             total = (
                 self.lambdas["action"] * action_loss
                 if total is None
                 else total + self.lambdas["action"] * action_loss
             )
+            if (
+                self.uses_gripper_events
+                and parts.get("events") is not None
+                and self.lambdas["event"] > 0
+            ):
+                previous_raw = (
+                    previous_action
+                    if previous_action is not None
+                    else torch.zeros(
+                        action_sequence.shape[0],
+                        self.action_dim,
+                        dtype=action_sequence.dtype,
+                        device=action_sequence.device,
+                    )
+                )
+                previous_valid = (
+                    previous_action_mask
+                    if previous_action_mask is not None
+                    else torch.zeros(
+                        action_sequence.shape[0], dtype=torch.bool, device=action_sequence.device
+                    )
+                )
+                event = gripper_event_loss(
+                    parts["events"],
+                    action_sequence,
+                    previous_raw,
+                    previous_valid,
+                    action_mask,
+                    pos_weight=self.event_pos_weight,
+                )
+                losses["event"] = event["loss"]
+                losses["event_positives"] = event["positives"]
+                total = (
+                    self.lambdas["event"] * event["loss"]
+                    if total is None
+                    else total + self.lambdas["event"] * event["loss"]
+                )
 
         # Ablations set auxiliary lambdas to zero.  Skip the corresponding
         # heads and targets entirely so "lambda=0" is a real compute and
@@ -534,8 +693,11 @@ class RollJEPAV2Policy(nn.Module):
             future_world = future["world"]
             result["future_world"] = future_world
             if use_next_action:
-                next_prediction = self.action_head(future["joint"])
+                next_parts = self.action_parts(future["joint"], future_qpos)
+                next_prediction = next_parts["action"]
                 result["next_action"] = next_prediction
+                result["next_action_arm_delta"] = next_parts["arm_delta"]
+                result["next_gripper_events"] = next_parts["events"]
                 next_normalized = self.normalize_action(next_action_sequence)
                 if next_normalized.shape[1:] != (self.action_chunk_size, self.action_dim):
                     raise ValueError("next_action_sequence has an invalid shape")
@@ -543,20 +705,58 @@ class RollJEPAV2Policy(nn.Module):
                     next_action_mask = torch.ones(
                         next_normalized.shape[:2], dtype=torch.bool, device=next_normalized.device
                     )
-                next_loss = action_chunk_loss(
-                    next_prediction,
-                    next_normalized,
-                    next_action_mask,
-                    loss_type=self.action_loss_type,
-                    use_action_mask=self.use_action_mask,
-                    gripper_loss_weight=self.gripper_loss_weight,
+                next_losses = self._action_loss(
+                    next_prediction, next_normalized, next_action_mask
                 )
+                next_loss = next_losses["loss"]
                 losses["next_action"] = next_loss
+                for component, value in next_losses.items():
+                    if component != "loss":
+                        losses[f"next_action_{component}"] = value
                 total = (
                     self.lambdas["next_action"] * next_loss
                     if total is None
                     else total + self.lambdas["next_action"] * next_loss
                 )
+                if (
+                    self.uses_gripper_events
+                    and next_parts.get("events") is not None
+                    and self.lambdas["event"] > 0
+                ):
+                    next_previous_raw = (
+                        next_previous_action
+                        if next_previous_action is not None
+                        else torch.zeros(
+                            next_action_sequence.shape[0],
+                            self.action_dim,
+                            dtype=next_action_sequence.dtype,
+                            device=next_action_sequence.device,
+                        )
+                    )
+                    next_previous_valid = (
+                        next_previous_action_mask
+                        if next_previous_action_mask is not None
+                        else torch.zeros(
+                            next_action_sequence.shape[0],
+                            dtype=torch.bool,
+                            device=next_action_sequence.device,
+                        )
+                    )
+                    next_event = gripper_event_loss(
+                        next_parts["events"],
+                        next_action_sequence,
+                        next_previous_raw,
+                        next_previous_valid,
+                        next_action_mask,
+                        pos_weight=self.event_pos_weight,
+                    )
+                    losses["next_event"] = next_event["loss"]
+                    losses["next_event_positives"] = next_event["positives"]
+                    total = (
+                        self.lambdas["event"] * next_event["loss"]
+                        if total is None
+                        else total + self.lambdas["event"] * next_event["loss"]
+                    )
 
         if use_jepa:
             targets: dict[int, torch.Tensor] = {}
@@ -677,12 +877,26 @@ def build_v2_policy(
         if previous_action_encoder is not None
         else 0
     )
+    representation = str(action_cfg.get("representation", "absolute"))
+    split_gripper = bool(action_cfg.get("independent_gripper_head", False))
+    arm_zero_init = bool(
+        action_cfg.get("arm_zero_init", representation == "relative_arm")
+    )
+    use_event_head = bool(action_cfg.get("event_head", False))
+    gripper_hidden_dims = tuple(
+        int(dim) for dim in (_cfg_get(action_cfg, "gripper_hidden_dims", (512, 512)) or (512, 512))
+    )
     action_head = BimanualActionHead(
         input_dim=4 * fusion.model_dim + state_encoder.output_dim + history_dim,
         hidden_dims=tuple(_cfg_get(action_cfg, "hidden_dims", (1024, 1024, 1024, 1024))),
         action_chunk_size=chunk_size,
         action_dim=action_dim,
         dropout=float(_cfg_get(action_cfg, "dropout", 0.0)),
+        representation=representation,
+        arm_zero_init=arm_zero_init,
+        split_gripper=split_gripper,
+        gripper_hidden_dims=gripper_hidden_dims,
+        use_event_head=use_event_head,
     )
     dynamics_cfg = _cfg_get(config, "model.dynamics", {}) or {}
     horizons = tuple(int(h) for h in (_cfg_get(dynamics_cfg, "horizons", (32,)) or (32,)))
@@ -734,8 +948,11 @@ def build_v2_policy(
         use_proprio=bool(_cfg_get(config, "model.use_proprio", True)),
         semantic_mode=str(_cfg_get(config, "model.semantic.mode", "normal")),
         gripper_loss_weight=float(_cfg_get(config, "training.gripper_loss_weight", 0.2)),
+        gripper_lambda=float(_cfg_get(config, "training.gripper_lambda", 1.0)),
         action_loss_type=str(_cfg_get(config, "training.action_loss", "l1")),
         use_action_mask=bool(_cfg_get(config, "training.use_action_mask", True)),
+        action_representation=representation,
+        event_pos_weight=float(_cfg_get(config, "training.event_pos_weight", 20.0)),
         lambdas=lambdas or None,
     )
     if freeze_backbone is not None:
