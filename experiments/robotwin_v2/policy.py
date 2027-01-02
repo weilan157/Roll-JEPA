@@ -110,6 +110,7 @@ class RollJEPAV2Policy(nn.Module):
         semantic_mode: str = "normal",
         gripper_loss_weight: float = 0.2,
         gripper_lambda: float = 1.0,
+        gripper_loss_mode: str = "auto",
         action_loss_type: str = "l1",
         use_action_mask: bool = True,
         action_representation: str = "absolute",
@@ -147,6 +148,21 @@ class RollJEPAV2Policy(nn.Module):
             )
         if self.gripper_lambda < 0:
             raise ValueError("gripper_lambda must be non-negative")
+        if str(gripper_loss_mode) not in ("auto", "weighted", "grouped"):
+            raise ValueError(
+                "gripper_loss_mode must be 'auto', 'weighted' or 'grouped', "
+                f"got {gripper_loss_mode!r}"
+            )
+        # auto preserves the V2.1 P1.5 behavior: shared heads use the legacy
+        # weighted loss (gripper weight 0.2), split gripper heads use grouped
+        # losses.  V2.2 decoupling sets this explicitly:
+        #   B2-G: shared head + grouped loss  (gripper_loss_mode=grouped)
+        #   B3-L: split head  + weighted loss (gripper_loss_mode=weighted)
+        self.gripper_loss_mode = (
+            ("grouped" if getattr(action_head, "split_gripper", False) else "weighted")
+            if str(gripper_loss_mode) == "auto"
+            else str(gripper_loss_mode)
+        )
 
         # ---- structural validation -------------------------------------
         if not self.use_proprio:
@@ -301,8 +317,12 @@ class RollJEPAV2Policy(nn.Module):
         target_normalized: torch.Tensor,
         mask: torch.Tensor,
     ) -> dict[str, torch.Tensor]:
-        """Policy action loss; grouped arm/gripper losses for split heads."""
-        if not self.uses_split_action_heads:
+        """Policy action loss; grouped vs legacy weighted gripper loss.
+
+        ``gripper_loss_mode`` is independent of whether the gripper has its own
+        head, which allows separating head architecture from loss weighting.
+        """
+        if self.gripper_loss_mode == "weighted":
             loss = action_chunk_loss(
                 prediction,
                 target_normalized,
@@ -949,6 +969,7 @@ def build_v2_policy(
         semantic_mode=str(_cfg_get(config, "model.semantic.mode", "normal")),
         gripper_loss_weight=float(_cfg_get(config, "training.gripper_loss_weight", 0.2)),
         gripper_lambda=float(_cfg_get(config, "training.gripper_lambda", 1.0)),
+        gripper_loss_mode=str(_cfg_get(config, "training.gripper_loss_mode", "auto")),
         action_loss_type=str(_cfg_get(config, "training.action_loss", "l1")),
         use_action_mask=bool(_cfg_get(config, "training.use_action_mask", True)),
         action_representation=representation,

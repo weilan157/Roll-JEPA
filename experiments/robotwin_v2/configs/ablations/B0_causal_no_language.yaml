@@ -87,6 +87,7 @@ training:
   action_loss: l1
   use_action_mask: true
   gripper_loss_weight: 0.2
+  gripper_loss_mode: weighted
   lambdas:
     action: 1.0
     next_action: 1.0

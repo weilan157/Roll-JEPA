@@ -25,10 +25,10 @@
   checkpoint 保存加载、配置构建）。
 - [x] 源任务训练脚手架：RoboTwin 数据包装器、结构化 plan 表、阶段式解冻与
   分组学习率、SigLIP 图像预处理接入、官方评测/未知任务盲测仍待接入真实数据。
-- [x] CPU 单测（**82 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
+- [x] CPU 单测（**86 个 V2 测试**，随机 tiny SigLIP，不依赖预训练权重；覆盖任务
   过滤、离线指标、语义/损失消融开关、推理与规划器、V2.1 诊断、resume-warmup
   与 A1 历史动作）与完整 V2 smoke；V2 + 旧 Qwen/legacy/robotwin 测试
-  **227 passed**（可选
+  **231 passed**（可选
   `benchmarks/metaworld` 需单独的 metaworld 环境；裸 `pytest` 会在收集该文件时
   报缺包）。
 - [x] 两份基础设施审计：`ROBOTWIN_AUDIT.md`（数据/训练/评测接口、任务划分提案）
@@ -99,6 +99,24 @@
   [V2.1 P1.5 报告](V21_P15_CAUSAL_A3.md)、
   [Raster 协议验证](RASTER_CLOSED_LOOP.md) 与
   [独立时序审计](TIMING_AUDIT_INDEPENDENT.md)。
+- [x] **V2.2 P0 行为诊断 + 夹爪头/损失解耦（2027-01-02）**：视觉反事实（B2/B3，
+  V0–V5）显示自然错误图像使 blind Exec16 +14–21%、Active +27–35%、左右利手
+  准确率降 6–10 点；灰图对 Exec16 影响有限（blind +2.9–7.9%、val −14.6–+4.0%）、
+  固定初始帧 Exec16 −4–7% 但 B3 事件 F1 0.141→0.027；B3 val 无稳定正向接地
+  （V1/V3/V4 更好，V2/V5 仅 +3.1%/+1.1%）。夹爪诊断：F1 对容差高度敏感
+  （B3 blind self F1@1/4/8=0.084/0.226/0.369）、H16 teacher/self-history 下
+  45–65% FP 集中在块边界（self-command 降至 21–28%，H4 为 85–86% vs 基线 75%）、
+  B3 self 预测 682 事件（目标 298，中位间隔 5 vs 135），收益集中在
+  `place_a2b_right`；Self-Command 使 B3 blind ExecAll +21.6%、B2 +7.4% 并反转
+  B2/B3 blind 排序，预测事件 682→180。H4/H8/H16：B3 blind ExecAll
+  0.0555→0.0333→**0.0197**、F1@1 0.084→0.130→**0.242**、F1@8
+  0.369→0.455→**0.729**，块边界跳变 0.088→0.024。解耦：独立头在匹配 epoch/
+  损失下无收益；同 epoch 2×2 显示分组损失与 e3 视觉解冻强交互（e1 动作更差、
+  只改善 Event F1；e3 动作与 Event F1 均更好）；B2-G best-checkpoint（e3）
+  汇总指标最强，但 click Exec16 一致退步、B2-G 的 click Event F1 也退步、
+  相对 B2 的 blind Exec16 优势不显著；B2-G 暂列主候选（待 self-command/
+  H4/多 seed/闭环验证），B2 是强动作基线，B3 仅在事件 F1 上有多 seed 优势。
+  详见 §5.9 与 [V2.2 报告](V22_P0_P1.md)。
 
 本轮**没有**执行 35/50 任务全量训练、24-epoch 生产配方、Progress Head 监督训练
 或 RoboTwin 闭环 rollout。V2.1 已把 RoboTwin 2.0 环境、依赖与最小 clean 资产
@@ -673,13 +691,212 @@ gripper norm(1)]`，总 30D），action head/JEPA world 维度保持不变，A1 
   结论为离线预测/协议验证，不是闭环成功率。下一轮先对 B2/B3 做多 seed 复验，
   再考虑 B5 误差感知 qpos、夹爪事件阈值/类别平衡与参考 RT 三任务闭环。
 
+### 5.9 V2.2 P0 行为诊断与 P1 解耦/多 seed（2027-01-02）
+
+完整报告见 [V22_P0_P1.md](V22_P0_P1.md) 与
+[tables.md](results/mini_ablations/v22/p0/tables.md)。
+
+**评审两个新发现的复核**：
+
+- 夹爪事件阶段分布偏移：train 三个任务 344 次事件 **0 次在前 16 步**；val
+  `turn_switch` 48 个 episode 的 48 次事件全部在 **step 8**，前 17 步闭合侧
+  手臂夹爪命令轨迹 48 集完全一致（26 集左臂闭合、22 集右臂闭合；完整两臂
+  命令向量共 2 种）。B0–B4 均为 no_language，且 plan 只条件于固定 step 0；
+  val Event F1=0 不能只归因于夹爪头/类别不平衡。不应人为写“第 8 步闭合”规则
+  或直接加大 Event BCE。
+- B2/B3 自历史分任务 F1 与评审一致：B3 self blind 整体 0.0837，TP 34/41 来自
+  `place_a2b_right`（0.2537）；`handover_mic` 0.0233、445 FP；
+  `click_alarmclock` 0；B4 预测事件更多（857 vs 682）但 TP 更少（29 vs 41）。
+- B2→B3 同时改变独立夹爪头与夹爪损失定义：B2 加权损失等误差名义夹爪份额
+  3.23%（每维 gripper/arm 系数 0.2）；B3 分组损失按 12/2 维分别取均值，
+  `L_arm_mean + 1.0·L_grip_mean` 的名义份额为 **50%**（每维系数 6× arm，
+  相对 B2 为 30×；实际日志 action loss 中夹爪项 B2-G 58.3→52.1%、
+  B3 69.6→65.9%）。**更正**：P1.5 报告“14.3%”是把均值损失误当 14 维求和；
+  本轮已更正代码注释与报告。P1.2 用 B2-G/B3-L 拆开；实现 `gripper_loss_mode`
+  （weighted/grouped/auto），B2-G=共享头+grouped，B3-L=独立头+weighted(0.2)；
+  新增 `tests/test_v22_decoupling.py`（4 项）。
+
+**P0.1 视觉反事实（V0–V5）**：
+
+- 自然错误图像使 blind Exec16：B2 +20.6%（V2 同任务他集）/+16.9%（V4 跨任务），
+  B3 +14.3%/+17.3%；Active +27–35%；左右利手准确率 B2 0.945→0.849/0.842、
+  B3 0.957→0.888/0.903；B3 blind 事件 F1 0.141→0.114/0.061。
+- 灰图（OOD）对 Exec16 影响有限且不一致：blind B2 +7.9%/B3 +2.9%，val
+  B2 +4.0%/B3 −14.6%；固定初始帧（V5）使 blind Exec16 −4.0%（B3）/−6.8%
+  （B2），却使 B3 事件 F1 0.141→0.027、gripper MAE 0.059→0.105；即粗粒度
+  手臂轨迹有较强状态/历史捷径，动态视觉更新主要用于夹爪时机。
+- B3 val 没有稳定正向视觉接地：V1/V3/V4 灰图/错时/跨任务下 Exec16 反而
+  −14.6%/−13.0%/−3.3%，V2/V5 则小幅退化 +3.1%/+1.1%，臂选择准确率方向混合；
+  结合 best epoch3 视觉塔已解冻与 val 单任务，需在 8–10 任务/多 seed/语言
+  条件下重审。
+
+**P0.2 夹爪逐轨迹诊断（H=16）**：
+
+- 容差 F1：blind self B3 F1@1/2/4/8 = 0.084/0.145/0.227/0.369，B2 =
+  0.044/0.076/0.167/0.320；teacher B3 0.198/0.294/0.395/0.556。主要问题是
+  时机而非方向；side confusion B2 0–3、B3 self 11（集中在 handover_mic）。
+- **块边界误报（H16 teacher/self-history 最明显）**：blind FP 落在块内
+  offset 0/1/15 比例 B2 teacher 64.7%、B3 teacher 62.0%、B2 self 45.4%、
+  B3 self 52.9%（均匀基线 18.8%）；预测事件本身也有 43.7–63.1% 落在边界。
+  但 self-command（H16）降至 B2 27.6%/B3 21.5%，H8 为 56.4%/67.0%（基线
+  37.5%），H4 为 85.3%/85.7%（基线 75%）；块边界不是所有模式的首要归因。
+- **B3 抖动**：B3 self 预测事件 682（目标 298；左右 open/close 均过量），
+  预测间隔中位 5 步、≤4 步 233/483；目标中位 135 步、0 个 ≤4；B2 self 252 事件、
+  中位 2 步。B3 F1 提升集中在 place（0.2537），handover FP/ep 8.90、side
+  confusion 11，click F1@1=0。
+- **闭合后保持尚可**：匹配 close 后 4 步内预测保持闭合 B3 self 0.993（reopen
+  ≤4 仅 1）、B2 self 1.000（0）；B2/B3 self-command reopen≤4 为 1/0。问题
+  主要是额外开闭/边界误报/时机。
+- 首次闭合误差 blind self B3 +6.19 步（中位 +7，绝对 9.12）、B2 +5.20（中位
+  +3，绝对 11.31）；val 目标 step 8，B2/B3 self 首次闭合平均晚 +43.2/+21.8 步，
+  ±8 内 F1 仍 0。
+
+**P0.3 Self-Command**：把 30D state 的 gripper command 槽（索引 7/22）也换成
+模型自己上一块执行命令。B2 val/blind ExecAll 0.0894/0.0595→0.0928/0.0639
+（+3.9%/+7.4%）；B3 0.0855/0.0555→0.0923/0.0676（+7.9%/+21.6%），B3 blind
+gripper MAE 0.0943→0.1806、预测事件 682→180、FP/ep 4.30→1.09、F1@1
+0.0837→0.0711。**该效应大于 B2–B3 差异并反转排序**：blind ExecAll 在
+self-history 下 B3 比 B2 低 6.7%，self-command 下 B2 反超 B3 5.5%；B2 的
+F1@8 也从 0.320 降到 0.241（−24.6%），B3 的 gripper MAE 优势反转（B2 0.1614
+< B3 0.1806），但 B3 的 F1 优势保留（F1@1 0.0711 vs 0.0383）。当前
+self-history 对 B3 的 ExecAll/grip MAE 与 B2/B3 的 F1@8 都偏乐观；后续以
+self-command 为准。
+
+**P0.4 重规划频率（self-history，blind）**：
+
+- B3 H16/H8/H4：ExecAll 0.0555/0.0333/**0.0197**，Active 0.0657/0.0368/
+  **0.0212**，gripper MAE 0.0943/0.0640/**0.0403**，F1@1 0.0837/0.1296/
+  **0.2422**，F1@8 0.3694/0.4546/**0.7292**；B2：0.0595/0.0387/0.0261、
+  0.0722/0.0404/0.0260、F1@1 0.0436/0.0674/0.0819。
+- 决策数/ep 约 10→19.5→38.6；offline batched GPU 前向约 4.0–4.2 ms/sample
+  （blind；全部 H 为 3.95–4.32）；
+  block-boundary 预测跳变 ~0.088→0.024（within-block ~0.007 不变）。val
+  F1@1 仍为 0，但 F1@8 在 H4 达 0.111（B3）/0.133（B2）。
+- **限制**：离线专家观测块 rollout，不是闭环；需参考 RT/raster 同条件验证。
+
+**P1.2 夹爪头/损失解耦结果（B2-G、B3-L；raw causal，seed 8，3 epochs）**：
+
+| Run | Head / 损失 | Val L1 e1/e2/e3 | 最佳 | 计算时间 | Val JEPA MSE |
+| --- | --- | --- | ---: | ---: | --- |
+| B2 | 共享 / 加权 | 0.11579 / 0.11686 / 0.11614 | e1 | 72.2 min* | 0.040/0.050/0.049 |
+| B2-G | 共享 / 分组 λg=1 | 0.12232 / 0.11907 / **0.11901** | e3 | 43.5 min† | 0.253/0.198/0.184 |
+| B3 | 独立 / 分组 λg=1 | 0.13081 / 0.12573 / **0.12428** | e3 | 60.6 min* | 0.567/0.515/0.503 |
+| B3-L | 独立 / 加权 0.2 | **0.12216** / 0.12967 / 0.12543 | e1 | 32.4 min | 0.044/0.055/0.054 |
+
+| Run | Split | Exec16 | Active | Delta | Prefix1 | Full32 | Grip16 | Event F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| B2 | val | 0.06665 | 0.10875 | 0.01203 | 0.01839 | 0.11462 | 0.11108 | 0.0014 |
+| **B2-G** | val | **0.06239** | **0.10492** | **0.00903** | **0.01375** | 0.11779 | **0.05236** | 0.0000 |
+| B3 | val | 0.07054 | 0.12435 | 0.01089 | 0.01661 | 0.12302 | 0.08113 | 0.0000 |
+| B3-L | val | 0.07273 | 0.12580 | 0.01121 | 0.01845 | 0.12094 | 0.10673 | 0.0000 |
+| B2 | blind | 0.04881 | 0.05761 | 0.00778 | 0.01041 | 0.07744 | 0.07510 | 0.0823 |
+| **B2-G** | blind | **0.04632** | **0.05859** | **0.00662** | **0.00965** | **0.07251** | **0.05238** | **0.1663** |
+| B3 | blind | 0.04998 | 0.06004 | 0.00745 | 0.00953 | 0.07966 | 0.05872 | 0.1408 |
+| B3-L | blind | 0.05114 | 0.05758 | 0.00780 | 0.01036 | 0.07821 | 0.07448 | 0.0863 |
+
+- **Best-checkpoint：B2-G 多数 frame-weighted 指标最强，但并非全面占优**。
+  相对 B2：val/blind Exec16 −6.4%/−5.1%、Delta −25.0%/−14.9%、grip16
+  −52.9%/−30.3%、blind Event F1 0.0823→**0.1663**；但 blind task-equal
+  Exec16 仅 −2.1%（0.04263 vs 0.04355），click Exec16 **+23.4% 变差**（place
+  −13.7%、handover −6.7%），val Full32 +2.8%、blind Active +1.7% 变差，
+  val Event F1 0（B2 有 3 TP）；blind Event F1 增量集中在 place/handover，
+  click 从 0.0593 降到 0。相对 B3：val 各项与 blind Exec16（−7.3%，task-equal
+  −4.3%）、grip16、Event F1 更好，但 blind Prefix1 **差 1.2%**（0.00965 vs
+  0.00953）、click/place Exec16 差 4.9%/5.8%、click Event F1 0 vs 0.0243。
+  blind 帧的 49% 来自 handover，frame-weighted 优势带任务构成依赖；B2-G 的
+  部署候选优势还需 self-command/H4/视觉反证与闭环验证。
+- **独立头在匹配 epoch/损失下无收益**：weighted 损失 e1 的 B3-L vs B2
+  val/blind Exec16 +9.1%/+4.8%；grouped 损失 e3 的 B3 vs B2-G +13.1%/+7.9%、
+  grip16 val +55.0%/blind +12.1%、blind Event F1 0.1408 vs 0.1663。B3-L 的
+  blind Event F1（0.0863）略高于 B2（0.0823）、grip16 略好，但动作没有收益。
+- **损失权重的因果受最佳 epoch/视觉状态混杂**：B2/B3-L 的最佳都是 e1（视觉
+  冻结），B2-G/B3 的最佳都是 e3（视觉解冻）；训练 val L1 上 B2 在三个 epoch
+  都优于 B2-G。best-checkpoint 的 B2-G−B2 / B3−B3L 差异不能直接归因于损失
+  函数；同 epoch 2×2 对照见下方。
+- **JEPA MSE**：weighted 组 B2/B3-L 为 0.040–0.055；grouped 组 B2-G
+  0.184–0.253、B3 0.503–0.567（同损失下独立头进一步抬高）。动作/夹爪指标
+  在 B2-G 反而更好，不能把 JEPA MSE 当世界模型收益。
+- **配对 bootstrap（task-equal、episode 配对、RNG seed 0、B=2000）**：
+  B2G vs B3L blind Exec16 diff −0.00306（95% CI −0.00418..−0.00201，P=1.0）、
+  Event F1 diff +0.0656（CI +0.0522..+0.0783，P=1.0）、val Exec16 diff
+  −0.01035（CI −0.01246..−0.00827）。注意这些是 task-equal 配对估计，与
+  frame-weighted 表差（−0.00482 / +0.0800）不是同一个数。
+- \* B2/B3 计时含 P1.5 期间并发；† B2-G stage2 曾因与视觉评估并发触发 CUDA
+  error（在 stage2 step 6260 崩溃，距结束约 20 步）并从 epoch1 恢复；按恢复后
+  速度估计丢失约 14 min，表中 43.5 min 仅为完成日志 epoch_seconds 之和，实际
+  约 57.5 min。后续应避免训练/评估并发；B2-G/B3-L 与 seeds 17/42 之间无训练
+  并发，seeds 17/42 串行。
+
+**P1.2 同 epoch 2×2 对照（B2/B3L 取 e1，B2-G/B3 取 e3；4 个缺失 epoch checkpoint 重评）**：
+
+完整 TS1/TS2 见 [same_epoch_tables.md](results/mini_ablations/v22/same_epoch_tables.md)。
+
+- **独立头无动作收益**：weighted e1 的 B3L−B2 val/blind Exec16 +0.0061/+0.0021
+  （CI 不含 0）；e3 val +0.0053、blind 持平（+0.0002，CI 含 0）。grouped
+  e1/e3 的 B3−B2G val +0.0061/+0.0082、blind e3 +0.0019（CI 不含 0），
+  Event F1 −0.0193/−0.0134；weighted e3 的 B3L−B2 Event F1 也低 0.0202
+  （CI 不含 0）。独立头在相同 epoch×损失下无收益，且多数对照下降低事件 F1。
+- **分组损失与 epoch/视觉状态强交互**：e1（视觉冻结）grouped 动作更差——
+  shared val +0.0054、blind task-eq +0.0031（CI 不含 0），split val +0.0055、
+  blind 持平；但 Event F1 +0.042/+0.028、Grip16 更好。e3（视觉解冻）grouped
+  动作更好——shared val −0.0027、blind −0.0034，split blind −0.0017、val
+  持平；Event F1 +0.024/+0.031。weighted 组最佳 e1、grouped 组最佳 e3；
+  **B2-G 的 best-checkpoint 领先是“分组损失 + 训练到 e3/视觉解冻”的组合，
+  不是只改损失就更好；e1 冻结阶段 B2 的动作更好。**
+- **任务代价**：分组损失在 e1/e3 都降低 click Exec16（shared B2G−B2
+  +0.0148/+0.0024；split B3−B3L +0.0019/+0.0026）。place/handover 方向随
+  epoch 变化：e3 时两头都改善 place（−0.0030/−0.0048）与 handover
+  （−0.0096/−0.0028）；e1 时 shared 仅 handover 改善（place +0.0022 略差），
+  split 仅 place 改善（handover +0.0028 更差）。click Event F1 退步只出现
+  在 B2-G（e1 0.0268 vs B2 0.0593；e3 0 vs 0.0375）；split 下 B3 的 click
+  Event F1 反而高于 B3-L（0.0280 vs 0.0168；0.0243 vs 0.0065）。
+- **部署判断**：按 best.pt 选模型，B2-G（e3）在汇总指标上仍是四项最强，且
+  e3 同 epoch 汇总指标优于 B3（val −0.0082、blind task-eq −0.0019、Event F1
+  +0.0134）和 B2（val −0.0027、blind −0.0034、Event F1 +0.0244）；B2-G
+  优先于 B3。但 B2-G 只有 seed 8，未做 self-command/H4/视觉/闭环，click
+  Exec16 一致退步、B2-G 的 click Event F1 也退步，因此仍是“下一阶段主候选
+  （共享头+分组损失并训练到 e3）”，非最终部署结论；B2 是强动作基线，B3
+  只在事件 F1 上有多 seed 优势。
+
+**P1.1 seeds 17/42 多 seed 复验**：
+
+完整 T6–T8 见 [seed_tables.md](results/mini_ablations/v22/seed_tables.md)，
+由 `seed_analysis.json` 生成（paired bootstrap：task-equal、RNG seed 0、B=2000）。
+
+| Model | Best epoch (8/17/42) | Best val L1 mean±std | Epoch3 val L1 mean±std | Blind task-eq Exec16 | Blind task-eq Event F1 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| B1 | 3/3/3 | 0.17383±0.00610 | 0.17383±0.00610 | 0.08049±0.00113 | 0.11190±0.00767 |
+| B2 | 1/2/1 | 0.11803±0.00196 | 0.12017±0.00379 | 0.04509±0.00202 | 0.08500±0.00686 |
+| B3 | 3/3/1 | 0.12376±0.00263 | 0.12651±0.00247 | 0.04516±0.00204 | 0.11872±0.01645 |
+
+- **Relative arm 动作收益多 seed 稳健**：blind task-eq Exec16 相对 B1 −44.0%
+  （B2）/−43.9%（B3），val −47.5%/−45.1%；paired bootstrap 的 B1 vs B2/B3
+  Exec16 CI 全部远离 0。
+- **B2 vs B3**：blind Exec16 统计持平（0.04509 vs 0.04516；per-seed paired
+  diff 的 95% CI 均含 0）；val B2 更好（0.06845 vs 0.07150，−4.3%；seed8/17
+  CI 不含 0，seed42 持平）。**B3 没有动作精度优势。**
+- **事件 F1**：B2（0.0850）低于 B1（0.1119）；B3（0.1187）高于 B2，且 3 个
+  seed 的 paired CI 均不含 0，但 seed 方差更大（0.100–0.132）。分任务：
+  place B3 0.2206 vs B2 0.1087；click B1 0.1389 > B2 0.0590 > B3 0.0272；
+  handover B3 0.1084 > B1 0.0948 > B2 0.0873。**B3 的 F1 优势集中在 place。**
+- **Best epoch 随 seed 变化**：B2 1/2/1、B3 3/3/1；只报固定 e3 或只报 best
+  都会改变部分结论（B3 seed42 best e1 0.12091 vs e3 0.12916）。
+- **结论**：B3 作为主候选只在“事件 F1”维度得到多 seed 支持，动作精度上
+  blind 与 B2 持平、val 更差；B1 的 click 事件 F1 最高，不能被当作单纯的
+  夹爪事件基线。val Event F1 仍 ≈0。最终候选排序需结合 self-command、H4、
+  同 epoch 与参考 RT 闭环。
+
+注：上表 T7 的 task-eq Exec16 为“各任务内 episode-mean Exec16 的等权平均”；
+§6.2/§6.4 的 task-eq 为“各任务 frame-weighted 的等权平均”，两者差异
+<0.3%（如 B2 seed8 blind 0.04345 vs 0.04355），不改变结论。
+
 ## 6. 快速验证
 
 ```bash
 cd /home/weiqi/Roll-JEPA
 # CPU 单测（随机 tiny SigLIP，不加载 375M 权重）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests -q
-# V2 + 旧 Qwen/legacy/robotwin 测试（当前 227 passed；裸 pytest 会因可选
+# V2 + 旧 Qwen/legacy/robotwin 测试（当前 231 passed；裸 pytest 会因可选
 # benchmarks/metaworld 缺少 metaworld 包在收集阶段中断）
 .venv/bin/python -m pytest experiments/robotwin_v2/tests experiments/qwen35_fusion benchmarks/robotwin -q
 # 端到端前向/反传/checkpoint smoke（tiny SigLIP；CPU 或 GPU）

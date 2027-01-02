@@ -195,16 +195,78 @@ correct the earlier reading in several ways:
   [V2.1 P1.5 causal/A3 report](experiments/robotwin_v2/V21_P15_CAUSAL_A3.md),
   [raster validation](experiments/robotwin_v2/RASTER_CLOSED_LOOP.md) and the
   [independent timing audit](experiments/robotwin_v2/TIMING_AUDIT_INDEPENDENT.md).
+- **V2.2 P0 behavior diagnostics: visual input matters, but state/history
+  shortcuts are strong; gripper failures are mostly timing and block-boundary
+  artifacts in H16 teacher/self-history.** Natural wrong-image interventions degrade blind Exec16 by
+  14–21% / active-motion by 27–35% and reduce dominant-arm accuracy (B2
+  0.945→0.84, B3 0.957→0.89–0.90). A gray image changes Exec16 little in
+  blind (+2.9–7.9%) and mixed in val (−14.6–+4.0%), and a fixed initial frame
+  even improves blind Exec16 by 4–7% (but collapses B3's gripper event F1 from
+  0.141 to 0.027). B3 on val (`turn_switch`) shows no consistent positive
+  visual grounding: V1/V3/V4 are better (−3 to −15%), while V2/V5 are only
+  +3.1%/+1.1% worse. Gripper event F1 rises strongly with tolerance (B3 blind
+  self-history 0.084→0.226→0.369 at ±1/4/8). In H16 teacher/self-history
+  45–65% of blind false alarms fall in the first two or last step of a
+  16-step chunk (uniform 18.8%), but self-command reduces this to 21–28% and
+  H4 is 85–86% vs a 75% baseline, so boundary concentration is regime-specific;
+  B3 self-history predicts 682 events vs 298 target (median interval 5 vs
+  135 steps) and its gain is concentrated in `place_a2b_right`, with
+  `handover_mic` at 8.9 FP/episode and 11 side confusions. `Self-Command`
+  (own gripper command in state) worsens B3 blind ExecAll by 21.6% and B2 by
+  7.4%, reverses the B2/B3 blind ordering, and cuts B3 predicted events
+  682→180; B2's F1@8 also drops 0.320→0.241. Shortening replanning to H=4/8/16
+  is a clear offline gain: B3 blind ExecAll 0.0555→0.0333→**0.0197**, gripper
+  F1@1 0.084→0.130→**0.242**, F1@8 0.369→0.455→**0.729**, boundary action jump
+  ~0.088→0.024, at 4.0–4.2 ms/sample offline (blind) and ~4× decisions. These
+  are offline diagnostics on expert observations, not closed-loop success.
+- **V2.2 P1.2 gripper decoupling: the independent gripper head gives no gain;
+  B2-G is the strongest best-checkpoint run on aggregate metrics, but the loss-weight effect is
+  confounded with best epoch/vision state.** At matched epochs the independent
+  head loses under both losses (weighted e1: B3-L vs B2 blind Exec16 0.0511 vs
+  0.0488; grouped e3: B3 vs B2-G 0.0500 vs 0.0463). B2-G's best checkpoint is
+  e3 (vision unfrozen) while B2/B3-L's is e1 (vision frozen); the same-epoch
+  2×2 shows the loss effect is epoch-conditional (weighted loss better at e1,
+  grouped loss better at e3; see below). B2-G relative to B2 gives
+  val/blind Exec16 −6.4%/−5.1% and blind Event F1 0.0823→**0.1663**, but the
+  blind gain is handover-driven (task-equal Exec16 only −2.1%), click Exec16
+  is +23.4% worse and blind Prefix1 is 1.2% worse than B3. JEPA MSE rises
+  mainly with grouped loss (B2 0.04–0.05, B2-G 0.18–0.25, B3 0.50–0.57) and
+  is not world-model evidence. B2-G is the leading candidate for the next
+  stage, pending self-command/H4/closed-loop checks. Full details, tables and
+  limitations are in the
+  [V2.2 P0/P1 report](experiments/robotwin_v2/V22_P0_P1.md) and
+  [V2.2 tables](experiments/robotwin_v2/results/mini_ablations/v22/p0/tables.md).
+- **V2.2 P1.2 same-epoch 2×2**: at e1 (vision frozen) grouped loss worsens
+  Exec16 (shared head blind +0.0031, val +0.0054) while improving Event F1
+  (+0.042); at e3 (vision unfrozen) it improves Exec16 (shared blind −0.0034,
+  val −0.0027) and Event F1 (+0.024). The independent head gives no action
+  gain at either epoch and lowers Event F1 under grouped loss (−0.0193 e1,
+  −0.0134 e3) and at e3 under weighted loss (−0.0202). Hence B2-G's best-checkpoint lead is "grouped loss + training
+  through vision unfreeze", not loss alone; it still dominates B3 and B2 on
+  aggregate metrics at e3, while B2-G's click Exec16 and click Event F1 regress
+  at both epochs (split-head B3's click F1 is higher than B3-L). B2-G is
+  single-seed and untested under self-command/H4/closed loop.
+- **V2.2 P1.1 multi-seed (B1/B2/B3 × seeds 8/17/42)**: the relative-arm action
+  gain is robust (blind task-equal [episode-mean] Exec16 0.0805→0.0451/0.0452, −44%; val
+  0.1303→0.0685/0.0715), but relative arm alone lowers gripper event F1
+  (B1 0.1119 → B2 0.0850). B3 restores event F1 to 0.1187, yet its blind
+  Exec16 is statistically tied with B2 and its val Exec16 is 4.3% worse;
+  B3's event-F1 gain is concentrated in `place_a2b_right` (0.221 vs 0.109),
+  while B1 has the highest click F1 (0.139). Val event F1 remains ≈0. Best
+  epochs vary (B2 1/2/1, B3 3/3/1); both fixed-e3 and best-checkpoint numbers
+  are reported in the [V2.2 seed tables](experiments/robotwin_v2/results/mini_ablations/v22/seed_tables.md).
 
-These are offline demonstration metrics from 3 training tasks, one seed and
-3 epochs, not closed-loop success. Current plans are conditioned at step 0 only,
+These are offline demonstration metrics from 3 training tasks and 3 epochs, not
+closed-loop success. B1/B2/B3 were replicated at seeds 8/17/42; B2-G/B3-L and
+the P0 diagnostics are seed 8 only, and all H4/H8 and self-command results are
+offline self-history rollouts on B2/B3. Current plans are conditioned at step 0 only,
 the progress head is untrained, and the HDF5 data contain no measured joint qpos.
 A P1 batch collector now obtains measured 14D joint qpos for all 345 clean
 episodes (52,604 raw rows; ~11 min with 3 workers, seed from the archive) and
 retained-frame alignment is verified, but A2 shows mixed results (val worse,
 blind better) and replay qpos has dynamic-segment errors. The language and JEPA
 designs also need revision before scaling to the full 35-task recipe (24 epochs),
-and 35-task training remains deferred. 82 V2 tests pass (227 combined
+and 35-task training remains deferred. 86 V2 tests pass (231 combined
 with the legacy suites; the optional `benchmarks/metaworld` test needs a separate
 `metaworld` environment). The
 downloaded 224 checkpoint is a FixRes SigLIP 2 model (375M parameters;

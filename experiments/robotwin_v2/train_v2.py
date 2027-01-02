@@ -337,6 +337,9 @@ def main() -> None:
 
     torch.manual_seed(args.seed)
     config = OmegaConf.load(args.config)
+    # Keep the saved checkpoint config in sync with the actual run seed so
+    # multi-seed runs are self-describing even when sharing one YAML recipe.
+    OmegaConf.update(config, "training.seed", int(args.seed))
     if args.plans is not None:
         config.dataset.plans_path = args.plans
     checkpoint_config = resolve_config_paths(config)

@@ -277,8 +277,11 @@ Persistence 在 active 步上的误差显著高于总体（如 raw val 0.0914 vs
   输入 joint），输出 32×2 绝对夹爪命令；与手臂 trunk 参数/梯度分离。事件头
   共享夹爪 trunk，输出 32×4 logits `[left_open, left_close, right_open, right_close]`。
 - **分组损失**：B3/B4 使用
-  `L_action = L_arm(12 维) + λ_g·L_grip(2 维)`，`λ_g=1.0`（夹爪损失份额从
-  共享加权头的约 3.23% 提高到 2/(12+2)=14.3%）；B4 另加
+  `L_action = L_arm_mean(12 维均值) + λ_g·L_grip_mean(2 维均值)`，`λ_g=1.0`
+  （等误差名义夹爪份额从共享加权头的 3.23% 提高到 50%；每维系数为 arm 的
+  6×，相对 B2 的 0.2 为 30×。**更正**：P1.5 原文曾误写为 `2/(12+2)=14.3%`，
+  把按 12/2 维分别取均值的损失当成了 14 维求和；实际实现以代码和
+  `losses.py` 为准，V2.2 已更正）；B4 另加
   `λ_e·L_event`（λ_e=0.5，BCEWithLogits，pos_weight=20，因为 gripper 事件约
   3.4 次/1000 步，正类极稀疏）。B2 使用原共享 32×14 头 + 原 gripper weight=0.2，
   以隔离“相对手臂参数化”效应；B3 再加独立夹爪头与分组损失；B4 再加事件监督。

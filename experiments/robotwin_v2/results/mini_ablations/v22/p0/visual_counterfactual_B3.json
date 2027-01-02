@@ -1,0 +1,2148 @@
+{
+  "probe": "V2.2 P0.1 visual counterfactual",
+  "conditions": [
+    "V0_correct",
+    "V1_gray",
+    "V2_same_task_other_episode",
+    "V3_same_episode_wrong_time",
+    "V4_cross_task",
+    "V5_fixed_initial"
+  ],
+  "protocol": "raw causal checkpoints; state/history/targets fixed; only current RGB replaced; frames with valid Exec16 only",
+  "variants": {
+    "B3_causal_split_no_language": {
+      "variant": "B3_causal_split_no_language",
+      "checkpoint": "/home/weiqi/Roll-JEPA/checkpoints/robotwin_v2/mini_ablations/B3_causal_split_no_language/best.pt",
+      "checkpoint_epoch": 3,
+      "action_representation": "relative_arm",
+      "split_scope": {
+        "val_stride": 1,
+        "blind_stride": 2
+      },
+      "splits": {
+        "val": {
+          "tasks": [
+            "turn_switch"
+          ],
+          "frames": 4674,
+          "stride": 1,
+          "verification": {
+            "samples": 8,
+            "max_abs_diff": 0.015625,
+            "mean_abs_diff": 0.0009331930195912719
+          },
+          "conditions": {
+            "V0_correct": {
+              "frames": 4674,
+              "elapsed_seconds": 35.6,
+              "frame_weighted": {
+                "frames": 4674,
+                "metrics": {
+                  "exec16_l1": 0.0704656068334666,
+                  "prefix1_l1": 0.0165980743872146,
+                  "full32_l1": 0.12417784075501383,
+                  "raw16_mae": 0.07897942248037644,
+                  "arm_left16_mae": 0.1003870738220011,
+                  "arm_right16_mae": 0.0565764935373655,
+                  "gripper16_mae": 0.08196525656819227,
+                  "delta16_l1": 0.010879520905043915,
+                  "motion16_mean": 0.004686976290420102,
+                  "active16_fraction": 0.22507488232777065,
+                  "active16_l1": 0.12425764225069444
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 0,
+                    "fp": 949,
+                    "fn": 182,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "right": {
+                    "tp": 0,
+                    "fp": 1089,
+                    "fn": 154,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "overall": {
+                    "tp": 0,
+                    "fp": 2038,
+                    "fn": 336,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.7713541666666667,
+                  "count": 1920
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.0704656068334666,
+                "prefix1_l1": 0.0165980743872146,
+                "full32_l1": 0.12417784075501383,
+                "raw16_mae": 0.07897942248037644,
+                "arm_left16_mae": 0.1003870738220011,
+                "arm_right16_mae": 0.0565764935373655,
+                "gripper16_mae": 0.08196525656819227,
+                "delta16_l1": 0.010879520905043915,
+                "motion16_mean": 0.004686976290420102,
+                "active16_fraction": 0.22507488232777065,
+                "active16_l1": 0.12425764225069444
+              },
+              "by_task": {
+                "turn_switch": {
+                  "frames": 4674,
+                  "metrics": {
+                    "exec16_l1": 0.0704656068334666,
+                    "prefix1_l1": 0.0165980743872146,
+                    "full32_l1": 0.12417784075501383,
+                    "raw16_mae": 0.07897942248037644,
+                    "arm_left16_mae": 0.1003870738220011,
+                    "arm_right16_mae": 0.0565764935373655,
+                    "gripper16_mae": 0.08196525656819227,
+                    "delta16_l1": 0.010879520905043915,
+                    "motion16_mean": 0.004686976290420102,
+                    "active16_fraction": 0.22507488232777065,
+                    "active16_l1": 0.12425764225069444
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 949,
+                      "fn": 182,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 1089,
+                      "fn": 154,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "overall": {
+                      "tp": 0,
+                      "fp": 2038,
+                      "fn": 336,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.7713541666666667,
+                    "count": 1920
+                  }
+                }
+              }
+            },
+            "V1_gray": {
+              "frames": 4674,
+              "elapsed_seconds": 34.46,
+              "frame_weighted": {
+                "frames": 4674,
+                "metrics": {
+                  "exec16_l1": 0.06020300608797012,
+                  "prefix1_l1": 0.014131051395367392,
+                  "full32_l1": 0.10040902052828655,
+                  "raw16_mae": 0.06509880682813768,
+                  "arm_left16_mae": 0.08875487611585631,
+                  "arm_right16_mae": 0.04871945104552008,
+                  "gripper16_mae": 0.04326866878562033,
+                  "delta16_l1": 0.008850303864796759,
+                  "motion16_mean": 0.004686976290420102,
+                  "active16_fraction": 0.22507488232777065,
+                  "active16_l1": 0.10679431118022917
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 0,
+                    "fp": 26,
+                    "fn": 182,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "right": {
+                    "tp": 0,
+                    "fp": 672,
+                    "fn": 154,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "overall": {
+                    "tp": 0,
+                    "fp": 698,
+                    "fn": 336,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.8494791666666667,
+                  "count": 1920
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.06020300608797012,
+                "prefix1_l1": 0.014131051395367392,
+                "full32_l1": 0.10040902052828655,
+                "raw16_mae": 0.06509880682813768,
+                "arm_left16_mae": 0.08875487611585631,
+                "arm_right16_mae": 0.04871945104552008,
+                "gripper16_mae": 0.04326866878562033,
+                "delta16_l1": 0.008850303864796759,
+                "motion16_mean": 0.004686976290420102,
+                "active16_fraction": 0.22507488232777065,
+                "active16_l1": 0.10679431118022917
+              },
+              "by_task": {
+                "turn_switch": {
+                  "frames": 4674,
+                  "metrics": {
+                    "exec16_l1": 0.06020300608797012,
+                    "prefix1_l1": 0.014131051395367392,
+                    "full32_l1": 0.10040902052828655,
+                    "raw16_mae": 0.06509880682813768,
+                    "arm_left16_mae": 0.08875487611585631,
+                    "arm_right16_mae": 0.04871945104552008,
+                    "gripper16_mae": 0.04326866878562033,
+                    "delta16_l1": 0.008850303864796759,
+                    "motion16_mean": 0.004686976290420102,
+                    "active16_fraction": 0.22507488232777065,
+                    "active16_l1": 0.10679431118022917
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 26,
+                      "fn": 182,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 672,
+                      "fn": 154,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "overall": {
+                      "tp": 0,
+                      "fp": 698,
+                      "fn": 336,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8494791666666667,
+                    "count": 1920
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": -14.563985476986495,
+                "active16_l1": -14.054130397253433,
+                "delta16_l1": -18.65171323221025,
+                "prefix1_l1": -14.863308443463433,
+                "full32_l1": -19.140951463006957,
+                "gripper16_mae": -47.210964014219506,
+                "arm_left16_mae": -11.587346122639394,
+                "arm_right16_mae": -13.88746809954968
+              }
+            },
+            "V2_same_task_other_episode": {
+              "frames": 4674,
+              "elapsed_seconds": 35.69,
+              "frame_weighted": {
+                "frames": 4674,
+                "metrics": {
+                  "exec16_l1": 0.07262716502482036,
+                  "prefix1_l1": 0.01694802682771864,
+                  "full32_l1": 0.12735105421936882,
+                  "raw16_mae": 0.08144630721973867,
+                  "arm_left16_mae": 0.10769325474473257,
+                  "arm_right16_mae": 0.054601797107517086,
+                  "gripper16_mae": 0.08323899686387726,
+                  "delta16_l1": 0.011174506309952715,
+                  "motion16_mean": 0.004686976290420102,
+                  "active16_fraction": 0.22507488232777065,
+                  "active16_l1": 0.13172948894422332
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 0,
+                    "fp": 1035,
+                    "fn": 182,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "right": {
+                    "tp": 0,
+                    "fp": 988,
+                    "fn": 154,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "overall": {
+                    "tp": 0,
+                    "fp": 2023,
+                    "fn": 336,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.7041666666666667,
+                  "count": 1920
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.07262716502482036,
+                "prefix1_l1": 0.01694802682771864,
+                "full32_l1": 0.12735105421936882,
+                "raw16_mae": 0.08144630721973867,
+                "arm_left16_mae": 0.10769325474473257,
+                "arm_right16_mae": 0.054601797107517086,
+                "gripper16_mae": 0.08323899686387726,
+                "delta16_l1": 0.011174506309952715,
+                "motion16_mean": 0.004686976290420102,
+                "active16_fraction": 0.22507488232777065,
+                "active16_l1": 0.13172948894422332
+              },
+              "by_task": {
+                "turn_switch": {
+                  "frames": 4674,
+                  "metrics": {
+                    "exec16_l1": 0.07262716502482036,
+                    "prefix1_l1": 0.01694802682771864,
+                    "full32_l1": 0.12735105421936882,
+                    "raw16_mae": 0.08144630721973867,
+                    "arm_left16_mae": 0.10769325474473257,
+                    "arm_right16_mae": 0.054601797107517086,
+                    "gripper16_mae": 0.08323899686387726,
+                    "delta16_l1": 0.011174506309952715,
+                    "motion16_mean": 0.004686976290420102,
+                    "active16_fraction": 0.22507488232777065,
+                    "active16_l1": 0.13172948894422332
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 1035,
+                      "fn": 182,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 988,
+                      "fn": 154,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "overall": {
+                      "tp": 0,
+                      "fp": 2023,
+                      "fn": 336,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.7041666666666667,
+                    "count": 1920
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": 3.0675364741585676,
+                "active16_l1": 6.013188853570992,
+                "delta16_l1": 2.7113823070282486,
+                "prefix1_l1": 2.108391807025557,
+                "full32_l1": 2.555378193936643,
+                "gripper16_mae": 1.5540002545167144,
+                "arm_left16_mae": 7.2780096526035285,
+                "arm_right16_mae": -3.4903125068085727
+              }
+            },
+            "V3_same_episode_wrong_time": {
+              "frames": 4674,
+              "elapsed_seconds": 35.65,
+              "frame_weighted": {
+                "frames": 4674,
+                "metrics": {
+                  "exec16_l1": 0.061301295759609055,
+                  "prefix1_l1": 0.01564297730939612,
+                  "full32_l1": 0.09851118768935972,
+                  "raw16_mae": 0.06633056005085215,
+                  "arm_left16_mae": 0.09081774049736524,
+                  "arm_right16_mae": 0.04544060907327909,
+                  "gripper16_mae": 0.055538871572331026,
+                  "delta16_l1": 0.009387865667058029,
+                  "motion16_mean": 0.004686976290420102,
+                  "active16_fraction": 0.22507488232777065,
+                  "active16_l1": 0.10323094303744304
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 1,
+                    "fp": 179,
+                    "fn": 181,
+                    "precision": 0.005555555555555556,
+                    "recall": 0.005494505494505495,
+                    "f1": 0.0055248618784530384,
+                    "mean_abs_timing_error": 1.0
+                  },
+                  "right": {
+                    "tp": 0,
+                    "fp": 1077,
+                    "fn": 154,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "overall": {
+                    "tp": 1,
+                    "fp": 1256,
+                    "fn": 335,
+                    "precision": 0.0007955449482895784,
+                    "recall": 0.002976190476190476,
+                    "f1": 0.0012554927809165098,
+                    "mean_abs_timing_error": 1.0
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.8744791666666667,
+                  "count": 1920
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.061301295759609055,
+                "prefix1_l1": 0.01564297730939612,
+                "full32_l1": 0.09851118768935972,
+                "raw16_mae": 0.06633056005085215,
+                "arm_left16_mae": 0.09081774049736524,
+                "arm_right16_mae": 0.04544060907327909,
+                "gripper16_mae": 0.055538871572331026,
+                "delta16_l1": 0.009387865667058029,
+                "motion16_mean": 0.004686976290420102,
+                "active16_fraction": 0.22507488232777065,
+                "active16_l1": 0.10323094303744304
+              },
+              "by_task": {
+                "turn_switch": {
+                  "frames": 4674,
+                  "metrics": {
+                    "exec16_l1": 0.061301295759609055,
+                    "prefix1_l1": 0.01564297730939612,
+                    "full32_l1": 0.09851118768935972,
+                    "raw16_mae": 0.06633056005085215,
+                    "arm_left16_mae": 0.09081774049736524,
+                    "arm_right16_mae": 0.04544060907327909,
+                    "gripper16_mae": 0.055538871572331026,
+                    "delta16_l1": 0.009387865667058029,
+                    "motion16_mean": 0.004686976290420102,
+                    "active16_fraction": 0.22507488232777065,
+                    "active16_l1": 0.10323094303744304
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 1,
+                      "fp": 179,
+                      "fn": 181,
+                      "precision": 0.005555555555555556,
+                      "recall": 0.005494505494505495,
+                      "f1": 0.0055248618784530384,
+                      "mean_abs_timing_error": 1.0
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 1077,
+                      "fn": 154,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "overall": {
+                      "tp": 1,
+                      "fp": 1256,
+                      "fn": 335,
+                      "precision": 0.0007955449482895784,
+                      "recall": 0.002976190476190476,
+                      "f1": 0.0012554927809165098,
+                      "mean_abs_timing_error": 1.0
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8744791666666667,
+                    "count": 1920
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": -13.005367420613899,
+                "active16_l1": -16.92185593770502,
+                "delta16_l1": -13.710670267606467,
+                "prefix1_l1": -5.754264353425168,
+                "full32_l1": -20.669269903227708,
+                "gripper16_mae": -32.24095928239473,
+                "arm_left16_mae": -9.532435761205162,
+                "arm_right16_mae": -19.682882002455315
+              }
+            },
+            "V4_cross_task": {
+              "frames": 4674,
+              "elapsed_seconds": 36.68,
+              "frame_weighted": {
+                "frames": 4674,
+                "metrics": {
+                  "exec16_l1": 0.06811145929351471,
+                  "prefix1_l1": 0.01581702143826913,
+                  "full32_l1": 0.10995495496933445,
+                  "raw16_mae": 0.07420172276057839,
+                  "arm_left16_mae": 0.08934188266943305,
+                  "arm_right16_mae": 0.06250073730285402,
+                  "gripper16_mae": 0.06388420032736418,
+                  "delta16_l1": 0.01011690189575244,
+                  "motion16_mean": 0.004686976290420102,
+                  "active16_fraction": 0.22507488232777065,
+                  "active16_l1": 0.11328778334931502
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 0,
+                    "fp": 279,
+                    "fn": 182,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "right": {
+                    "tp": 0,
+                    "fp": 1150,
+                    "fn": 154,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "overall": {
+                    "tp": 0,
+                    "fp": 1429,
+                    "fn": 336,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.7765625,
+                  "count": 1920
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.06811145929351471,
+                "prefix1_l1": 0.01581702143826913,
+                "full32_l1": 0.10995495496933445,
+                "raw16_mae": 0.07420172276057839,
+                "arm_left16_mae": 0.08934188266943305,
+                "arm_right16_mae": 0.06250073730285402,
+                "gripper16_mae": 0.06388420032736418,
+                "delta16_l1": 0.01011690189575244,
+                "motion16_mean": 0.004686976290420102,
+                "active16_fraction": 0.22507488232777065,
+                "active16_l1": 0.11328778334931502
+              },
+              "by_task": {
+                "turn_switch": {
+                  "frames": 4674,
+                  "metrics": {
+                    "exec16_l1": 0.06811145929351471,
+                    "prefix1_l1": 0.01581702143826913,
+                    "full32_l1": 0.10995495496933445,
+                    "raw16_mae": 0.07420172276057839,
+                    "arm_left16_mae": 0.08934188266943305,
+                    "arm_right16_mae": 0.06250073730285402,
+                    "gripper16_mae": 0.06388420032736418,
+                    "delta16_l1": 0.01011690189575244,
+                    "motion16_mean": 0.004686976290420102,
+                    "active16_fraction": 0.22507488232777065,
+                    "active16_l1": 0.11328778334931502
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 279,
+                      "fn": 182,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 1150,
+                      "fn": 154,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "overall": {
+                      "tp": 0,
+                      "fp": 1429,
+                      "fn": 336,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.7765625,
+                    "count": 1920
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": -3.340846188290856,
+                "active16_l1": -8.82831727906708,
+                "delta16_l1": -7.00967456147736,
+                "prefix1_l1": -4.705684109640526,
+                "full32_l1": -11.45364237226448,
+                "gripper16_mae": -22.059415169139715,
+                "arm_left16_mae": -11.002602956783624,
+                "arm_right16_mae": 10.471210559516035
+              }
+            },
+            "V5_fixed_initial": {
+              "frames": 4674,
+              "elapsed_seconds": 33.73,
+              "frame_weighted": {
+                "frames": 4674,
+                "metrics": {
+                  "exec16_l1": 0.07125454949552594,
+                  "prefix1_l1": 0.01819672736134635,
+                  "full32_l1": 0.12806582980638606,
+                  "raw16_mae": 0.08338530556484898,
+                  "arm_left16_mae": 0.098799425166865,
+                  "arm_right16_mae": 0.05409232582047121,
+                  "gripper16_mae": 0.1250218867729181,
+                  "delta16_l1": 0.011411666321515588,
+                  "motion16_mean": 0.004686976290420102,
+                  "active16_fraction": 0.22507488232777065,
+                  "active16_l1": 0.13010375130976048
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 0,
+                    "fp": 1550,
+                    "fn": 182,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "right": {
+                    "tp": 0,
+                    "fp": 1757,
+                    "fn": 154,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  },
+                  "overall": {
+                    "tp": 0,
+                    "fp": 3307,
+                    "fn": 336,
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1": 0.0,
+                    "mean_abs_timing_error": null
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.78125,
+                  "count": 1920
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.07125454949552594,
+                "prefix1_l1": 0.01819672736134635,
+                "full32_l1": 0.12806582980638606,
+                "raw16_mae": 0.08338530556484898,
+                "arm_left16_mae": 0.098799425166865,
+                "arm_right16_mae": 0.05409232582047121,
+                "gripper16_mae": 0.1250218867729181,
+                "delta16_l1": 0.011411666321515588,
+                "motion16_mean": 0.004686976290420102,
+                "active16_fraction": 0.22507488232777065,
+                "active16_l1": 0.13010375130976048
+              },
+              "by_task": {
+                "turn_switch": {
+                  "frames": 4674,
+                  "metrics": {
+                    "exec16_l1": 0.07125454949552594,
+                    "prefix1_l1": 0.01819672736134635,
+                    "full32_l1": 0.12806582980638606,
+                    "raw16_mae": 0.08338530556484898,
+                    "arm_left16_mae": 0.098799425166865,
+                    "arm_right16_mae": 0.05409232582047121,
+                    "gripper16_mae": 0.1250218867729181,
+                    "delta16_l1": 0.011411666321515588,
+                    "motion16_mean": 0.004686976290420102,
+                    "active16_fraction": 0.22507488232777065,
+                    "active16_l1": 0.13010375130976048
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 1550,
+                      "fn": 182,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 0,
+                      "fp": 1757,
+                      "fn": 154,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "overall": {
+                      "tp": 0,
+                      "fp": 3307,
+                      "fn": 336,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.78125,
+                    "count": 1920
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": 1.1196138052480973,
+                "active16_l1": 4.704828574866488,
+                "delta16_l1": 4.891257814716471,
+                "prefix1_l1": 9.631556871218645,
+                "full32_l1": 3.1309845844740636,
+                "gripper16_mae": 52.5303427421156,
+                "arm_left16_mae": -1.581526978215538,
+                "arm_right16_mae": -4.3908124409541935
+              }
+            }
+          }
+        },
+        "blind": {
+          "tasks": [
+            "click_alarmclock",
+            "place_a2b_right",
+            "handover_mic"
+          ],
+          "frames": 11346,
+          "stride": 2,
+          "verification": {
+            "samples": 8,
+            "max_abs_diff": 0.0078125,
+            "mean_abs_diff": 0.0006248561549000442
+          },
+          "conditions": {
+            "V0_correct": {
+              "frames": 11346,
+              "elapsed_seconds": 87.42,
+              "frame_weighted": {
+                "frames": 11346,
+                "metrics": {
+                  "exec16_l1": 0.05000595667484792,
+                  "prefix1_l1": 0.00952302075181565,
+                  "full32_l1": 0.08021574868146412,
+                  "raw16_mae": 0.05461574516785558,
+                  "arm_left16_mae": 0.05129608053220698,
+                  "arm_right16_mae": 0.0565554962704777,
+                  "gripper16_mae": 0.058755486350973274,
+                  "active16_l1": 0.06477807512507501,
+                  "delta16_l1": 0.007465941165885505,
+                  "motion16_mean": 0.005380829020184427,
+                  "active16_fraction": 0.2160430271845004
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 367,
+                    "fp": 1372,
+                    "fn": 1585,
+                    "precision": 0.21104082806210467,
+                    "recall": 0.1880122950819672,
+                    "f1": 0.19886209699268492,
+                    "mean_abs_timing_error": 0.5422343324250681
+                  },
+                  "right": {
+                    "tp": 288,
+                    "fp": 2641,
+                    "fn": 2373,
+                    "precision": 0.09832707408671902,
+                    "recall": 0.10822998872604284,
+                    "f1": 0.10304114490161002,
+                    "mean_abs_timing_error": 0.6284722222222222
+                  },
+                  "overall": {
+                    "tp": 655,
+                    "fp": 4013,
+                    "fn": 3958,
+                    "precision": 0.14031705227077979,
+                    "recall": 0.14199002818122697,
+                    "f1": 0.14114858312681824,
+                    "mean_abs_timing_error": 0.5801526717557252
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.9569385765355866,
+                  "count": 6154
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.044616240814137044,
+                "prefix1_l1": 0.008778864718285925,
+                "full32_l1": 0.06967477659483906,
+                "raw16_mae": 0.04997262974298358,
+                "arm_left16_mae": 0.0454415098458572,
+                "arm_right16_mae": 0.05277458688065264,
+                "gripper16_mae": 0.055160118706575535,
+                "active16_l1": 0.05353297432966123,
+                "delta16_l1": 0.006832398474845336,
+                "motion16_mean": 0.005378039446512114,
+                "active16_fraction": 0.20944877277895144
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "frames": 2147,
+                  "metrics": {
+                    "exec16_l1": 0.03419243140785092,
+                    "prefix1_l1": 0.007540837888085142,
+                    "full32_l1": 0.04700094555299877,
+                    "raw16_mae": 0.04186903460493071,
+                    "arm_left16_mae": 0.038672127347786224,
+                    "arm_right16_mae": 0.04200733811283581,
+                    "gripper16_mae": 0.05104484684282977,
+                    "active16_l1": 0.03318071029101031,
+                    "delta16_l1": 0.005818306780639302,
+                    "motion16_mean": 0.005690375968550064,
+                    "active16_fraction": 0.2106136469492315
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 194,
+                      "fn": 342,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 15,
+                      "fp": 385,
+                      "fn": 420,
+                      "precision": 0.0375,
+                      "recall": 0.034482758620689655,
+                      "f1": 0.03592814371257485,
+                      "mean_abs_timing_error": 0.7333333333333333
+                    },
+                    "overall": {
+                      "tp": 15,
+                      "fp": 579,
+                      "fn": 762,
+                      "precision": 0.025252525252525252,
+                      "recall": 0.019305019305019305,
+                      "f1": 0.02188183807439825,
+                      "mean_abs_timing_error": 0.7333333333333333
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 1.0,
+                    "count": 1147
+                  }
+                },
+                "place_a2b_right": {
+                  "frames": 3629,
+                  "metrics": {
+                    "exec16_l1": 0.03149361507590505,
+                    "prefix1_l1": 0.006612234879722818,
+                    "full32_l1": 0.04804399574031634,
+                    "raw16_mae": 0.03712245897892244,
+                    "arm_left16_mae": 0.023156933484998025,
+                    "arm_right16_mae": 0.04966180717703685,
+                    "gripper16_mae": 0.04140099160521802,
+                    "active16_l1": 0.04950832319642224,
+                    "delta16_l1": 0.004917437370633835,
+                    "motion16_mean": 0.004810920220431764,
+                    "active16_fraction": 0.168848167539267
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 212,
+                      "fp": 343,
+                      "fn": 379,
+                      "precision": 0.38198198198198197,
+                      "recall": 0.3587140439932318,
+                      "f1": 0.3699825479930192,
+                      "mean_abs_timing_error": 0.6037735849056604
+                    },
+                    "right": {
+                      "tp": 172,
+                      "fp": 901,
+                      "fn": 753,
+                      "precision": 0.1602982292637465,
+                      "recall": 0.18594594594594593,
+                      "f1": 0.17217217217217218,
+                      "mean_abs_timing_error": 0.6162790697674418
+                    },
+                    "overall": {
+                      "tp": 384,
+                      "fp": 1244,
+                      "fn": 1132,
+                      "precision": 0.23587223587223588,
+                      "recall": 0.2532981530343008,
+                      "f1": 0.24427480916030533,
+                      "mean_abs_timing_error": 0.609375
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9697560975609756,
+                    "count": 2050
+                  }
+                },
+                "handover_mic": {
+                  "frames": 5570,
+                  "metrics": {
+                    "exec16_l1": 0.06816267595865515,
+                    "prefix1_l1": 0.012183521387049815,
+                    "full32_l1": 0.11397938849120208,
+                    "raw16_mae": 0.07092639564509759,
+                    "arm_left16_mae": 0.07449546870478735,
+                    "arm_right16_mae": 0.06665461535208524,
+                    "gripper16_mae": 0.07303451767167883,
+                    "active16_l1": 0.07790988950155114,
+                    "delta16_l1": 0.009761451273262868,
+                    "motion16_mean": 0.005632822150554516,
+                    "active16_fraction": 0.2488845038483558
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 155,
+                      "fp": 835,
+                      "fn": 864,
+                      "precision": 0.15656565656565657,
+                      "recall": 0.1521099116781158,
+                      "f1": 0.15430562468889994,
+                      "mean_abs_timing_error": 0.45806451612903226
+                    },
+                    "right": {
+                      "tp": 101,
+                      "fp": 1355,
+                      "fn": 1200,
+                      "precision": 0.06936813186813187,
+                      "recall": 0.07763259031514219,
+                      "f1": 0.07326804497642365,
+                      "mean_abs_timing_error": 0.6336633663366337
+                    },
+                    "overall": {
+                      "tp": 256,
+                      "fp": 2190,
+                      "fn": 2064,
+                      "precision": 0.10466067048242028,
+                      "recall": 0.1103448275862069,
+                      "f1": 0.10742761225346202,
+                      "mean_abs_timing_error": 0.52734375
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9313493405478526,
+                    "count": 2957
+                  }
+                }
+              }
+            },
+            "V1_gray": {
+              "frames": 11346,
+              "elapsed_seconds": 83.42,
+              "frame_weighted": {
+                "frames": 11346,
+                "metrics": {
+                  "exec16_l1": 0.0514488854471907,
+                  "prefix1_l1": 0.009902876682916102,
+                  "full32_l1": 0.08472805776690043,
+                  "raw16_mae": 0.05704902147909286,
+                  "arm_left16_mae": 0.05599496695816233,
+                  "arm_right16_mae": 0.05546074160243572,
+                  "gripper16_mae": 0.06497602639945779,
+                  "active16_l1": 0.06757360569291228,
+                  "delta16_l1": 0.007969950186347245,
+                  "motion16_mean": 0.005380829020184427,
+                  "active16_fraction": 0.2160430271845004
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 214,
+                    "fp": 1580,
+                    "fn": 1738,
+                    "precision": 0.11928651059085842,
+                    "recall": 0.1096311475409836,
+                    "f1": 0.11425520555258943,
+                    "mean_abs_timing_error": 0.5747663551401869
+                  },
+                  "right": {
+                    "tp": 178,
+                    "fp": 2006,
+                    "fn": 2483,
+                    "precision": 0.0815018315018315,
+                    "recall": 0.06689214580984593,
+                    "f1": 0.07347781217750259,
+                    "mean_abs_timing_error": 0.7415730337078652
+                  },
+                  "overall": {
+                    "tp": 392,
+                    "fp": 3586,
+                    "fn": 4221,
+                    "precision": 0.09854198089492207,
+                    "recall": 0.08497723823975721,
+                    "f1": 0.09125829356303108,
+                    "mean_abs_timing_error": 0.6505102040816326
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.9028274293142672,
+                  "count": 6154
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.049500145537740105,
+                "prefix1_l1": 0.00946982589382954,
+                "full32_l1": 0.07904472899068125,
+                "raw16_mae": 0.056112874578583494,
+                "arm_left16_mae": 0.05667520288530543,
+                "arm_right16_mae": 0.05403462774911538,
+                "gripper16_mae": 0.06066063176892773,
+                "active16_l1": 0.06288014041791828,
+                "delta16_l1": 0.007724127950633412,
+                "motion16_mean": 0.005378039446512114,
+                "active16_fraction": 0.20944877277895144
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "frames": 2147,
+                  "metrics": {
+                    "exec16_l1": 0.0502272849002637,
+                    "prefix1_l1": 0.009445182469796648,
+                    "full32_l1": 0.07058675152650445,
+                    "raw16_mae": 0.05930407258766974,
+                    "arm_left16_mae": 0.07141942671420114,
+                    "arm_right16_mae": 0.05149656876229343,
+                    "gripper16_mae": 0.04638052308151362,
+                    "active16_l1": 0.05442320094283974,
+                    "delta16_l1": 0.007980813505128026,
+                    "motion16_mean": 0.005690375968550064,
+                    "active16_fraction": 0.2106136469492315
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 122,
+                      "fn": 342,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 11,
+                      "fp": 315,
+                      "fn": 424,
+                      "precision": 0.03374233128834356,
+                      "recall": 0.02528735632183908,
+                      "f1": 0.02890932982917214,
+                      "mean_abs_timing_error": 1.0
+                    },
+                    "overall": {
+                      "tp": 11,
+                      "fp": 437,
+                      "fn": 766,
+                      "precision": 0.024553571428571428,
+                      "recall": 0.014157014157014158,
+                      "f1": 0.017959183673469388,
+                      "mean_abs_timing_error": 1.0
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9267654751525719,
+                    "count": 1147
+                  }
+                },
+                "place_a2b_right": {
+                  "frames": 3629,
+                  "metrics": {
+                    "exec16_l1": 0.036826574671926265,
+                    "prefix1_l1": 0.006981912543746309,
+                    "full32_l1": 0.06073901470160057,
+                    "raw16_mae": 0.045012929437789305,
+                    "arm_left16_mae": 0.03464968957415428,
+                    "arm_right16_mae": 0.05017429190785773,
+                    "gripper16_mae": 0.06061856302035704,
+                    "active16_l1": 0.061152893372593074,
+                    "delta16_l1": 0.005834517574824955,
+                    "motion16_mean": 0.004810920220431764,
+                    "active16_fraction": 0.168848167539267
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 68,
+                      "fp": 316,
+                      "fn": 523,
+                      "precision": 0.17708333333333334,
+                      "recall": 0.11505922165820642,
+                      "f1": 0.13948717948717948,
+                      "mean_abs_timing_error": 0.6911764705882353
+                    },
+                    "right": {
+                      "tp": 73,
+                      "fp": 587,
+                      "fn": 852,
+                      "precision": 0.11060606060606061,
+                      "recall": 0.07891891891891892,
+                      "f1": 0.09211356466876972,
+                      "mean_abs_timing_error": 0.684931506849315
+                    },
+                    "overall": {
+                      "tp": 141,
+                      "fp": 903,
+                      "fn": 1375,
+                      "precision": 0.13505747126436782,
+                      "recall": 0.09300791556728233,
+                      "f1": 0.11015625,
+                      "mean_abs_timing_error": 0.6879432624113475
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9560975609756097,
+                    "count": 2050
+                  }
+                },
+                "handover_mic": {
+                  "frames": 5570,
+                  "metrics": {
+                    "exec16_l1": 0.061446577041030355,
+                    "prefix1_l1": 0.01198238266794566,
+                    "full32_l1": 0.10580842074393872,
+                    "raw16_mae": 0.06402162171029142,
+                    "arm_left16_mae": 0.06395649236756087,
+                    "arm_right16_mae": 0.060433022577194975,
+                    "gripper16_mae": 0.07498280920491251,
+                    "active16_l1": 0.07306432693832204,
+                    "delta16_l1": 0.009357052771947256,
+                    "motion16_mean": 0.005632822150554516,
+                    "active16_fraction": 0.2488845038483558
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 146,
+                      "fp": 1142,
+                      "fn": 873,
+                      "precision": 0.11335403726708075,
+                      "recall": 0.14327772325809618,
+                      "f1": 0.12657130472475075,
+                      "mean_abs_timing_error": 0.5205479452054794
+                    },
+                    "right": {
+                      "tp": 94,
+                      "fp": 1104,
+                      "fn": 1207,
+                      "precision": 0.07846410684474124,
+                      "recall": 0.0722521137586472,
+                      "f1": 0.07523009203681473,
+                      "mean_abs_timing_error": 0.7553191489361702
+                    },
+                    "overall": {
+                      "tp": 240,
+                      "fp": 2246,
+                      "fn": 2080,
+                      "precision": 0.09654062751407884,
+                      "recall": 0.10344827586206896,
+                      "f1": 0.09987515605493133,
+                      "mean_abs_timing_error": 0.6125
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8566114305038891,
+                    "count": 2957
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": 2.8855137833380353,
+                "active16_l1": 4.315550535330963,
+                "delta16_l1": 6.750776750890203,
+                "prefix1_l1": 3.98881763465683,
+                "full32_l1": 5.625215945256129,
+                "gripper16_mae": 10.587164594854002,
+                "arm_left16_mae": 9.16032253771335,
+                "arm_right16_mae": -1.93571755220093
+              }
+            },
+            "V2_same_task_other_episode": {
+              "frames": 11346,
+              "elapsed_seconds": 146.44,
+              "frame_weighted": {
+                "frames": 11346,
+                "metrics": {
+                  "exec16_l1": 0.05715948613284135,
+                  "prefix1_l1": 0.010295999655428488,
+                  "full32_l1": 0.09378956274847879,
+                  "raw16_mae": 0.06255154030794983,
+                  "arm_left16_mae": 0.06019391043878727,
+                  "arm_right16_mae": 0.06522031196596022,
+                  "gripper16_mae": 0.06161811612620114,
+                  "active16_l1": 0.08223076744370006,
+                  "delta16_l1": 0.008512011688085056,
+                  "motion16_mean": 0.005380829020184427,
+                  "active16_fraction": 0.2160430271845004
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 274,
+                    "fp": 1490,
+                    "fn": 1678,
+                    "precision": 0.15532879818594103,
+                    "recall": 0.1403688524590164,
+                    "f1": 0.147470398277718,
+                    "mean_abs_timing_error": 0.5985401459854015
+                  },
+                  "right": {
+                    "tp": 248,
+                    "fp": 2588,
+                    "fn": 2413,
+                    "precision": 0.08744710860366714,
+                    "recall": 0.09319804584742578,
+                    "f1": 0.09023103511006003,
+                    "mean_abs_timing_error": 0.625
+                  },
+                  "overall": {
+                    "tp": 522,
+                    "fp": 4078,
+                    "fn": 4091,
+                    "precision": 0.11347826086956522,
+                    "recall": 0.11315846520702363,
+                    "f1": 0.11331813741452296,
+                    "mean_abs_timing_error": 0.6111111111111112
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.8880402989925252,
+                  "count": 6154
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.0530319677059141,
+                "prefix1_l1": 0.00965814808637048,
+                "full32_l1": 0.08540122491143182,
+                "raw16_mae": 0.05928794151160164,
+                "arm_left16_mae": 0.055368176377837475,
+                "arm_right16_mae": 0.06360433723662977,
+                "gripper16_mae": 0.05809805108564875,
+                "active16_l1": 0.07754159460044864,
+                "delta16_l1": 0.008010718360382077,
+                "motion16_mean": 0.005378039446512114,
+                "active16_fraction": 0.20944877277895144
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "frames": 2147,
+                  "metrics": {
+                    "exec16_l1": 0.048401574059821144,
+                    "prefix1_l1": 0.009054476840414617,
+                    "full32_l1": 0.07211772720561535,
+                    "raw16_mae": 0.057350545067298496,
+                    "arm_left16_mae": 0.05258573967158039,
+                    "arm_right16_mae": 0.06315489535213027,
+                    "gripper16_mae": 0.054231912558358276,
+                    "active16_l1": 0.07393525235051121,
+                    "delta16_l1": 0.007641640557501071,
+                    "motion16_mean": 0.005690375968550064,
+                    "active16_fraction": 0.2106136469492315
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 1,
+                      "fp": 207,
+                      "fn": 341,
+                      "precision": 0.004807692307692308,
+                      "recall": 0.0029239766081871343,
+                      "f1": 0.0036363636363636364,
+                      "mean_abs_timing_error": 0.0
+                    },
+                    "right": {
+                      "tp": 21,
+                      "fp": 342,
+                      "fn": 414,
+                      "precision": 0.05785123966942149,
+                      "recall": 0.04827586206896552,
+                      "f1": 0.05263157894736842,
+                      "mean_abs_timing_error": 0.5238095238095238
+                    },
+                    "overall": {
+                      "tp": 22,
+                      "fp": 549,
+                      "fn": 755,
+                      "precision": 0.03852889667250438,
+                      "recall": 0.028314028314028315,
+                      "f1": 0.032640949554896145,
+                      "mean_abs_timing_error": 0.5
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8962510897994769,
+                    "count": 1147
+                  }
+                },
+                "place_a2b_right": {
+                  "frames": 3629,
+                  "metrics": {
+                    "exec16_l1": 0.037070614474929944,
+                    "prefix1_l1": 0.0069942133992889665,
+                    "full32_l1": 0.05979346166973936,
+                    "raw16_mae": 0.043627413992530575,
+                    "arm_left16_mae": 0.03206652887138801,
+                    "arm_right16_mae": 0.054950854646036426,
+                    "gripper16_mae": 0.044339748266899584,
+                    "active16_l1": 0.06971521140665168,
+                    "delta16_l1": 0.005731315590234573,
+                    "motion16_mean": 0.004810920220431764,
+                    "active16_fraction": 0.168848167539267
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 129,
+                      "fp": 364,
+                      "fn": 462,
+                      "precision": 0.2616632860040568,
+                      "recall": 0.2182741116751269,
+                      "f1": 0.23800738007380073,
+                      "mean_abs_timing_error": 0.5891472868217055
+                    },
+                    "right": {
+                      "tp": 141,
+                      "fp": 790,
+                      "fn": 784,
+                      "precision": 0.1514500537056928,
+                      "recall": 0.15243243243243243,
+                      "f1": 0.15193965517241378,
+                      "mean_abs_timing_error": 0.5957446808510638
+                    },
+                    "overall": {
+                      "tp": 270,
+                      "fp": 1154,
+                      "fn": 1246,
+                      "precision": 0.1896067415730337,
+                      "recall": 0.17810026385224276,
+                      "f1": 0.1836734693877551,
+                      "mean_abs_timing_error": 0.5925925925925926
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9234146341463415,
+                    "count": 2050
+                  }
+                },
+                "handover_mic": {
+                  "frames": 5570,
+                  "metrics": {
+                    "exec16_l1": 0.07362371458299123,
+                    "prefix1_l1": 0.01292575401940786,
+                    "full32_l1": 0.12429248585894075,
+                    "raw16_mae": 0.07688586547497586,
+                    "arm_left16_mae": 0.08145226059054402,
+                    "arm_right16_mae": 0.07270726171172259,
+                    "gripper16_mae": 0.0757224924316884,
+                    "active16_l1": 0.08897432004418303,
+                    "delta16_l1": 0.010659198933410587,
+                    "motion16_mean": 0.005632822150554516,
+                    "active16_fraction": 0.2488845038483558
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 144,
+                      "fp": 919,
+                      "fn": 875,
+                      "precision": 0.1354656632173095,
+                      "recall": 0.14131501472031405,
+                      "f1": 0.138328530259366,
+                      "mean_abs_timing_error": 0.6111111111111112
+                    },
+                    "right": {
+                      "tp": 86,
+                      "fp": 1456,
+                      "fn": 1215,
+                      "precision": 0.055771725032425425,
+                      "recall": 0.06610299769408147,
+                      "f1": 0.06049947238832219,
+                      "mean_abs_timing_error": 0.6976744186046512
+                    },
+                    "overall": {
+                      "tp": 230,
+                      "fp": 2375,
+                      "fn": 2090,
+                      "precision": 0.08829174664107485,
+                      "recall": 0.09913793103448276,
+                      "f1": 0.09340101522842639,
+                      "mean_abs_timing_error": 0.6434782608695652
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8603314169766655,
+                    "count": 2957
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": 14.305354669059913,
+                "active16_l1": 26.942282994557935,
+                "delta16_l1": 14.011234470737762,
+                "prefix1_l1": 8.11695074239403,
+                "full32_l1": 16.92163233546087,
+                "gripper16_mae": 4.872106339360506,
+                "arm_left16_mae": 17.34602295977303,
+                "arm_right16_mae": 15.32090825274148
+              }
+            },
+            "V3_same_episode_wrong_time": {
+              "frames": 11346,
+              "elapsed_seconds": 118.04,
+              "frame_weighted": {
+                "frames": 11346,
+                "metrics": {
+                  "exec16_l1": 0.053033941033392,
+                  "prefix1_l1": 0.01081375514963015,
+                  "full32_l1": 0.08722062570489608,
+                  "raw16_mae": 0.06044163377884964,
+                  "arm_left16_mae": 0.05122485054208578,
+                  "arm_right16_mae": 0.06164488760725334,
+                  "gripper16_mae": 0.08448222280933809,
+                  "active16_l1": 0.06822203811864115,
+                  "delta16_l1": 0.008286999300395271,
+                  "motion16_mean": 0.005380829020184427,
+                  "active16_fraction": 0.2160430271845004
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 98,
+                    "fp": 1759,
+                    "fn": 1854,
+                    "precision": 0.05277329025309639,
+                    "recall": 0.050204918032786885,
+                    "f1": 0.05145707534786033,
+                    "mean_abs_timing_error": 0.6836734693877551
+                  },
+                  "right": {
+                    "tp": 188,
+                    "fp": 4001,
+                    "fn": 2473,
+                    "precision": 0.044879446168536646,
+                    "recall": 0.07065013152950018,
+                    "f1": 0.05489051094890511,
+                    "mean_abs_timing_error": 0.6329787234042553
+                  },
+                  "overall": {
+                    "tp": 286,
+                    "fp": 5760,
+                    "fn": 4327,
+                    "precision": 0.04730400264637777,
+                    "recall": 0.06199869932798613,
+                    "f1": 0.053663570691434466,
+                    "mean_abs_timing_error": 0.6503496503496503
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.9208644783880403,
+                  "count": 6154
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.048407180922873605,
+                "prefix1_l1": 0.009982999804955659,
+                "full32_l1": 0.07771553850006029,
+                "raw16_mae": 0.056401222836430544,
+                "arm_left16_mae": 0.04672978286201209,
+                "arm_right16_mae": 0.05812750141453088,
+                "gripper16_mae": 0.0802367079090068,
+                "active16_l1": 0.05915559028293691,
+                "delta16_l1": 0.007652596596148825,
+                "motion16_mean": 0.005378039446512114,
+                "active16_fraction": 0.20944877277895144
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "frames": 2147,
+                  "metrics": {
+                    "exec16_l1": 0.03775179392331105,
+                    "prefix1_l1": 0.008343467385970962,
+                    "full32_l1": 0.054328564243759,
+                    "raw16_mae": 0.04606122320060695,
+                    "arm_left16_mae": 0.04199011402926495,
+                    "arm_right16_mae": 0.046920548224876776,
+                    "gripper16_mae": 0.05569657641979178,
+                    "active16_l1": 0.0417142837183105,
+                    "delta16_l1": 0.006412182341823827,
+                    "motion16_mean": 0.005690375968550064,
+                    "active16_fraction": 0.2106136469492315
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 135,
+                      "fn": 342,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 22,
+                      "fp": 310,
+                      "fn": 413,
+                      "precision": 0.06626506024096386,
+                      "recall": 0.05057471264367816,
+                      "f1": 0.05736636245110821,
+                      "mean_abs_timing_error": 0.5909090909090909
+                    },
+                    "overall": {
+                      "tp": 22,
+                      "fp": 445,
+                      "fn": 755,
+                      "precision": 0.047109207708779445,
+                      "recall": 0.028314028314028315,
+                      "f1": 0.03536977491961415,
+                      "mean_abs_timing_error": 0.5909090909090909
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.997384481255449,
+                    "count": 1147
+                  }
+                },
+                "place_a2b_right": {
+                  "frames": 3629,
+                  "metrics": {
+                    "exec16_l1": 0.040152760255980705,
+                    "prefix1_l1": 0.00801822357080206,
+                    "full32_l1": 0.0633976062245592,
+                    "raw16_mae": 0.051018078169113315,
+                    "arm_left16_mae": 0.028812651752469286,
+                    "arm_right16_mae": 0.05733056016030989,
+                    "gripper16_mae": 0.09869691297259478,
+                    "active16_l1": 0.057210905008405935,
+                    "delta16_l1": 0.006131733592632223,
+                    "motion16_mean": 0.004810920220431764,
+                    "active16_fraction": 0.168848167539267
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 10,
+                      "fp": 335,
+                      "fn": 581,
+                      "precision": 0.028985507246376812,
+                      "recall": 0.01692047377326565,
+                      "f1": 0.021367521367521368,
+                      "mean_abs_timing_error": 0.4
+                    },
+                    "right": {
+                      "tp": 39,
+                      "fp": 1200,
+                      "fn": 886,
+                      "precision": 0.031476997578692496,
+                      "recall": 0.04216216216216216,
+                      "f1": 0.036044362292051754,
+                      "mean_abs_timing_error": 0.5641025641025641
+                    },
+                    "overall": {
+                      "tp": 49,
+                      "fp": 1535,
+                      "fn": 1467,
+                      "precision": 0.030934343434343436,
+                      "recall": 0.032321899736147755,
+                      "f1": 0.031612903225806455,
+                      "mean_abs_timing_error": 0.5306122448979592
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9697560975609756,
+                    "count": 2050
+                  }
+                },
+                "handover_mic": {
+                  "frames": 5570,
+                  "metrics": {
+                    "exec16_l1": 0.06731698858932905,
+                    "prefix1_l1": 0.013587308458093958,
+                    "full32_l1": 0.11542044503186266,
+                    "raw16_mae": 0.07212436713957139,
+                    "arm_left16_mae": 0.06938658280430204,
+                    "arm_right16_mae": 0.07013139585840598,
+                    "gripper16_mae": 0.08631663433463385,
+                    "active16_l1": 0.0785415821220943,
+                    "delta16_l1": 0.010413873853990424,
+                    "motion16_mean": 0.005632822150554516,
+                    "active16_fraction": 0.2488845038483558
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 88,
+                      "fp": 1289,
+                      "fn": 931,
+                      "precision": 0.06390704429920116,
+                      "recall": 0.08635917566241413,
+                      "f1": 0.07345575959933222,
+                      "mean_abs_timing_error": 0.7159090909090909
+                    },
+                    "right": {
+                      "tp": 127,
+                      "fp": 2491,
+                      "fn": 1174,
+                      "precision": 0.04851031321619557,
+                      "recall": 0.09761721752498079,
+                      "f1": 0.06481245215616228,
+                      "mean_abs_timing_error": 0.6614173228346457
+                    },
+                    "overall": {
+                      "tp": 215,
+                      "fp": 3780,
+                      "fn": 2105,
+                      "precision": 0.05381727158948686,
+                      "recall": 0.09267241379310345,
+                      "f1": 0.06809184481393507,
+                      "mean_abs_timing_error": 0.6837209302325581
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8572877916807575,
+                    "count": 2957
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": 6.055247334298278,
+                "active16_l1": 5.316556546202488,
+                "delta16_l1": 10.997382865290543,
+                "prefix1_l1": 13.553833719919279,
+                "full32_l1": 8.7325458386585,
+                "gripper16_mae": 43.786100764594664,
+                "arm_left16_mae": -0.1388604926188787,
+                "arm_right16_mae": 8.99893321143454
+              }
+            },
+            "V4_cross_task": {
+              "frames": 11346,
+              "elapsed_seconds": 70.99,
+              "frame_weighted": {
+                "frames": 11346,
+                "metrics": {
+                  "exec16_l1": 0.05863956000413578,
+                  "prefix1_l1": 0.011007745785672714,
+                  "full32_l1": 0.09574900931896357,
+                  "raw16_mae": 0.06568126913899906,
+                  "arm_left16_mae": 0.05820093379893662,
+                  "arm_right16_mae": 0.06946123316810833,
+                  "gripper16_mae": 0.07678238432071335,
+                  "active16_l1": 0.08214484552562454,
+                  "delta16_l1": 0.008851783201117732,
+                  "motion16_mean": 0.005380829020184427,
+                  "active16_fraction": 0.2160430271845004
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 160,
+                    "fp": 1567,
+                    "fn": 1792,
+                    "precision": 0.09264620729588882,
+                    "recall": 0.08196721311475409,
+                    "f1": 0.08698015765153574,
+                    "mean_abs_timing_error": 0.64375
+                  },
+                  "right": {
+                    "tp": 141,
+                    "fp": 3359,
+                    "fn": 2520,
+                    "precision": 0.040285714285714286,
+                    "recall": 0.05298759864712514,
+                    "f1": 0.045771790293783476,
+                    "mean_abs_timing_error": 0.6099290780141844
+                  },
+                  "overall": {
+                    "tp": 301,
+                    "fp": 4926,
+                    "fn": 4312,
+                    "precision": 0.057585613162425865,
+                    "recall": 0.06525037936267071,
+                    "f1": 0.06117886178861789,
+                    "mean_abs_timing_error": 0.627906976744186
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.9026649333766655,
+                  "count": 6154
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.054815599252294935,
+                "prefix1_l1": 0.010354237124608687,
+                "full32_l1": 0.08778506819889081,
+                "raw16_mae": 0.06294557540969355,
+                "arm_left16_mae": 0.0552037480430849,
+                "arm_right16_mae": 0.06655228208717524,
+                "gripper16_mae": 0.07535093869989666,
+                "active16_l1": 0.07665802980929803,
+                "delta16_l1": 0.008339296131928626,
+                "motion16_mean": 0.005378039446512114,
+                "active16_fraction": 0.20944877277895144
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "frames": 2147,
+                  "metrics": {
+                    "exec16_l1": 0.049418037752343255,
+                    "prefix1_l1": 0.00958251150461147,
+                    "full32_l1": 0.0731435781297598,
+                    "raw16_mae": 0.06033738834144045,
+                    "arm_left16_mae": 0.05545044942744961,
+                    "arm_right16_mae": 0.06123222654230615,
+                    "gripper16_mae": 0.07231369172081935,
+                    "active16_l1": 0.06983436198201622,
+                    "delta16_l1": 0.007743722213222678,
+                    "motion16_mean": 0.005690375968550064,
+                    "active16_fraction": 0.2106136469492315
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 233,
+                      "fn": 342,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 15,
+                      "fp": 447,
+                      "fn": 420,
+                      "precision": 0.032467532467532464,
+                      "recall": 0.034482758620689655,
+                      "f1": 0.033444816053511704,
+                      "mean_abs_timing_error": 0.6666666666666666
+                    },
+                    "overall": {
+                      "tp": 15,
+                      "fp": 680,
+                      "fn": 762,
+                      "precision": 0.02158273381294964,
+                      "recall": 0.019305019305019305,
+                      "f1": 0.020380434782608696,
+                      "mean_abs_timing_error": 0.6666666666666666
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9006102877070619,
+                    "count": 1147
+                  }
+                },
+                "place_a2b_right": {
+                  "frames": 3629,
+                  "metrics": {
+                    "exec16_l1": 0.04198159323681246,
+                    "prefix1_l1": 0.007895147752541727,
+                    "full32_l1": 0.0670529427781232,
+                    "raw16_mae": 0.05155384088209431,
+                    "arm_left16_mae": 0.037248813254535704,
+                    "arm_right16_mae": 0.05893022704638186,
+                    "gripper16_mae": 0.07233976631225916,
+                    "active16_l1": 0.07078054334267873,
+                    "delta16_l1": 0.00639389233837419,
+                    "motion16_mean": 0.004810920220431764,
+                    "active16_fraction": 0.168848167539267
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 50,
+                      "fp": 307,
+                      "fn": 541,
+                      "precision": 0.1400560224089636,
+                      "recall": 0.08460236886632826,
+                      "f1": 0.10548523206751055,
+                      "mean_abs_timing_error": 0.64
+                    },
+                    "right": {
+                      "tp": 61,
+                      "fp": 684,
+                      "fn": 864,
+                      "precision": 0.08187919463087248,
+                      "recall": 0.06594594594594595,
+                      "f1": 0.07305389221556886,
+                      "mean_abs_timing_error": 0.7213114754098361
+                    },
+                    "overall": {
+                      "tp": 111,
+                      "fp": 991,
+                      "fn": 1405,
+                      "precision": 0.10072595281306715,
+                      "recall": 0.07321899736147758,
+                      "f1": 0.08479755538579067,
+                      "mean_abs_timing_error": 0.6846846846846847
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9263414634146342,
+                    "count": 2050
+                  }
+                },
+                "handover_mic": {
+                  "frames": 5570,
+                  "metrics": {
+                    "exec16_l1": 0.07304716676772911,
+                    "prefix1_l1": 0.013585052116672864,
+                    "full32_l1": 0.12315868368878947,
+                    "raw16_mae": 0.07694549700554587,
+                    "arm_left16_mae": 0.07291198144726939,
+                    "arm_right16_mae": 0.0794943926728377,
+                    "gripper16_mae": 0.08139935806661149,
+                    "active16_l1": 0.08935918410319917,
+                    "delta16_l1": 0.010880273844189006,
+                    "motion16_mean": 0.005632822150554516,
+                    "active16_fraction": 0.2488845038483558
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 110,
+                      "fp": 1027,
+                      "fn": 909,
+                      "precision": 0.09674582233948989,
+                      "recall": 0.10794896957801767,
+                      "f1": 0.10204081632653061,
+                      "mean_abs_timing_error": 0.6454545454545455
+                    },
+                    "right": {
+                      "tp": 65,
+                      "fp": 2228,
+                      "fn": 1236,
+                      "precision": 0.028347143480157,
+                      "recall": 0.04996156802459646,
+                      "f1": 0.036171396772398445,
+                      "mean_abs_timing_error": 0.49230769230769234
+                    },
+                    "overall": {
+                      "tp": 175,
+                      "fp": 3255,
+                      "fn": 2145,
+                      "precision": 0.05102040816326531,
+                      "recall": 0.07543103448275862,
+                      "f1": 0.06086956521739131,
+                      "mean_abs_timing_error": 0.5885714285714285
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.8870476834629692,
+                    "count": 2957
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": 17.26514980090444,
+                "active16_l1": 26.80964256350218,
+                "delta16_l1": 18.562188000685346,
+                "prefix1_l1": 15.590904110693948,
+                "full32_l1": 19.364352876866935,
+                "gripper16_mae": 30.681216494502678,
+                "arm_left16_mae": 13.460781399066795,
+                "arm_right16_mae": 22.81959800318736
+              }
+            },
+            "V5_fixed_initial": {
+              "frames": 11346,
+              "elapsed_seconds": 71.16,
+              "frame_weighted": {
+                "frames": 11346,
+                "metrics": {
+                  "exec16_l1": 0.048004701566651285,
+                  "prefix1_l1": 0.011233910976217709,
+                  "full32_l1": 0.07907442093048102,
+                  "raw16_mae": 0.0566081814031016,
+                  "arm_left16_mae": 0.044772404915422906,
+                  "arm_right16_mae": 0.052373447845256015,
+                  "gripper16_mae": 0.10481971302062747,
+                  "active16_l1": 0.058301318515428434,
+                  "delta16_l1": 0.008211367978741002,
+                  "motion16_mean": 0.005380829020184427,
+                  "active16_fraction": 0.2160430271845004
+                },
+                "gripper_events": {
+                  "left": {
+                    "tp": 121,
+                    "fp": 3208,
+                    "fn": 1831,
+                    "precision": 0.03634725142685491,
+                    "recall": 0.061987704918032786,
+                    "f1": 0.045824654421511075,
+                    "mean_abs_timing_error": 0.5950413223140496
+                  },
+                  "right": {
+                    "tp": 81,
+                    "fp": 7040,
+                    "fn": 2580,
+                    "precision": 0.011374806909141975,
+                    "recall": 0.030439684329199548,
+                    "f1": 0.016561030464117766,
+                    "mean_abs_timing_error": 0.691358024691358
+                  },
+                  "overall": {
+                    "tp": 202,
+                    "fp": 10248,
+                    "fn": 4411,
+                    "precision": 0.019330143540669857,
+                    "recall": 0.04378929113375244,
+                    "f1": 0.026820686450242315,
+                    "mean_abs_timing_error": 0.6336633663366337
+                  }
+                },
+                "arm_dominance": {
+                  "accuracy": 0.9441013974650634,
+                  "count": 6154
+                }
+              },
+              "task_equal_metrics": {
+                "exec16_l1": 0.04456855569873434,
+                "prefix1_l1": 0.010288111731107176,
+                "full32_l1": 0.07090234579814428,
+                "raw16_mae": 0.053340549974676695,
+                "arm_left16_mae": 0.04269259996406299,
+                "arm_right16_mae": 0.05052952123628479,
+                "gripper16_mae": 0.09371748771690547,
+                "active16_l1": 0.051309561542594695,
+                "delta16_l1": 0.007581570210731771,
+                "motion16_mean": 0.005378039446512114,
+                "active16_fraction": 0.20944877277895144
+              },
+              "by_task": {
+                "click_alarmclock": {
+                  "frames": 2147,
+                  "metrics": {
+                    "exec16_l1": 0.03610049989456194,
+                    "prefix1_l1": 0.008105892155301667,
+                    "full32_l1": 0.049035057204705676,
+                    "raw16_mae": 0.044852414796745704,
+                    "arm_left16_mae": 0.04303306251326235,
+                    "arm_right16_mae": 0.040680842695709596,
+                    "gripper16_mae": 0.06282518952458135,
+                    "active16_l1": 0.032389309265263094,
+                    "delta16_l1": 0.0061753696641001134,
+                    "motion16_mean": 0.005690375968550064,
+                    "active16_fraction": 0.2106136469492315
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 0,
+                      "fp": 162,
+                      "fn": 342,
+                      "precision": 0.0,
+                      "recall": 0.0,
+                      "f1": 0.0,
+                      "mean_abs_timing_error": null
+                    },
+                    "right": {
+                      "tp": 3,
+                      "fp": 254,
+                      "fn": 432,
+                      "precision": 0.011673151750972763,
+                      "recall": 0.006896551724137931,
+                      "f1": 0.008670520231213872,
+                      "mean_abs_timing_error": 0.6666666666666666
+                    },
+                    "overall": {
+                      "tp": 3,
+                      "fp": 416,
+                      "fn": 774,
+                      "precision": 0.007159904534606206,
+                      "recall": 0.003861003861003861,
+                      "f1": 0.005016722408026756,
+                      "mean_abs_timing_error": 0.6666666666666666
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 1.0,
+                    "count": 1147
+                  }
+                },
+                "place_a2b_right": {
+                  "frames": 3629,
+                  "metrics": {
+                    "exec16_l1": 0.039416388774621225,
+                    "prefix1_l1": 0.00860789502474866,
+                    "full32_l1": 0.06169645419785972,
+                    "raw16_mae": 0.049208834635752846,
+                    "arm_left16_mae": 0.029934810018653862,
+                    "arm_right16_mae": 0.05711933851552303,
+                    "gripper16_mae": 0.0832993982868671,
+                    "active16_l1": 0.05670071135135289,
+                    "delta16_l1": 0.006379993186150333,
+                    "motion16_mean": 0.004810920220431764,
+                    "active16_fraction": 0.168848167539267
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 13,
+                      "fp": 480,
+                      "fn": 578,
+                      "precision": 0.02636916835699797,
+                      "recall": 0.021996615905245348,
+                      "f1": 0.023985239852398525,
+                      "mean_abs_timing_error": 0.6153846153846154
+                    },
+                    "right": {
+                      "tp": 68,
+                      "fp": 1881,
+                      "fn": 857,
+                      "precision": 0.034889687018984095,
+                      "recall": 0.07351351351351351,
+                      "f1": 0.04732080723729993,
+                      "mean_abs_timing_error": 0.6911764705882353
+                    },
+                    "overall": {
+                      "tp": 81,
+                      "fp": 2361,
+                      "fn": 1435,
+                      "precision": 0.033169533169533166,
+                      "recall": 0.05343007915567282,
+                      "f1": 0.040929762506316324,
+                      "mean_abs_timing_error": 0.6790123456790124
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9697560975609756,
+                    "count": 2050
+                  }
+                },
+                "handover_mic": {
+                  "frames": 5570,
+                  "metrics": {
+                    "exec16_l1": 0.05818877842701985,
+                    "prefix1_l1": 0.014150548013271196,
+                    "full32_l1": 0.10197552599186743,
+                    "raw16_mae": 0.06596040049153154,
+                    "arm_left16_mae": 0.05510992736027273,
+                    "arm_right16_mae": 0.05378838249762175,
+                    "gripper16_mae": 0.13502787533926794,
+                    "active16_l1": 0.06483866401116811,
+                    "delta16_l1": 0.010189347781944866,
+                    "motion16_mean": 0.005632822150554516,
+                    "active16_fraction": 0.2488845038483558
+                  },
+                  "gripper_events": {
+                    "left": {
+                      "tp": 108,
+                      "fp": 2566,
+                      "fn": 911,
+                      "precision": 0.04038893044128646,
+                      "recall": 0.10598626104023552,
+                      "f1": 0.05848903330625508,
+                      "mean_abs_timing_error": 0.5925925925925926
+                    },
+                    "right": {
+                      "tp": 10,
+                      "fp": 4905,
+                      "fn": 1291,
+                      "precision": 0.002034587995930824,
+                      "recall": 0.007686395080707148,
+                      "f1": 0.0032175032175032173,
+                      "mean_abs_timing_error": 0.7
+                    },
+                    "overall": {
+                      "tp": 118,
+                      "fp": 7471,
+                      "fn": 2202,
+                      "precision": 0.015548820661483727,
+                      "recall": 0.05086206896551724,
+                      "f1": 0.023816732263598747,
+                      "mean_abs_timing_error": 0.6016949152542372
+                    }
+                  },
+                  "arm_dominance": {
+                    "accuracy": 0.9046330740615489,
+                    "count": 2957
+                  }
+                }
+              },
+              "relative_to_V0": {
+                "exec16_l1": -4.002033440154595,
+                "active16_l1": -9.998377687421407,
+                "delta16_l1": 9.9843649486767,
+                "prefix1_l1": 17.96583530573387,
+                "full32_l1": -1.4228225376481953,
+                "gripper16_mae": 78.39987298291021,
+                "arm_left16_mae": -12.717688269941192,
+                "arm_right16_mae": -7.394592393320998
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

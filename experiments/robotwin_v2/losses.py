@@ -73,9 +73,12 @@ def grouped_action_loss(
 
     ``L_arm`` is the masked mean L1 over the 12 arm coordinates and ``L_grip``
     the masked mean L1 over the 2 gripper coordinates; the returned ``loss`` is
-    ``L_arm + gripper_loss_weight * L_grip``.  This replaces the implicit
-    2 * 0.2 / 12.4 = 3.23% gripper share of the shared weighted loss with an
-    explicit gripper term.
+    ``L_arm + gripper_loss_weight * L_grip``.  With the default weight 1.0 the
+    gripper mean has a nominal 50% share at equal per-dimension errors.  This
+    is a 6x per-dimension gripper/arm coefficient, i.e. 30x the relative
+    gripper weight 0.2 of the shared weighted loss (whose nominal equal-error
+    share is 2 * 0.2 / 12.4 = 3.23%).  "Share" here refers to the mean-based
+    loss, not to 2/(12+2) of a summed 14-dimension loss.
     """
     if prediction.shape != target.shape:
         raise ValueError(

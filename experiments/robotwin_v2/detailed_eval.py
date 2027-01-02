@@ -382,6 +382,37 @@ def evaluate_task(
         for key, value in summary["metrics"].items()
     }
     compact["gripper_events"] = summary["gripper_events"]
+    # Per-episode aggregates for paired bootstrap / multi-seed reporting.
+    by_episode: dict[str, Any] = {}
+    episode_ids_local = sorted({int(record["episode"]) for record in records})
+    for episode_id in episode_ids_local:
+        episode_records = [
+            record for record in records if int(record["episode"]) == episode_id
+        ]
+        exec_values = [
+            float(record["prefix_16_l1"])
+            for record in episode_records
+            if record.get("prefix_16_l1") is not None
+        ]
+        full_values = [float(record["l1"]) for record in episode_records]
+        event_counts = {
+            name: {"tp": 0.0, "fp": 0.0, "fn": 0.0, "matched": 0.0, "timing_abs": 0.0}
+            for name in ("left", "right")
+        }
+        for record in episode_records:
+            for name in ("left", "right"):
+                for key in ("tp", "fp", "fn", "matched", "timing_abs"):
+                    event_counts[name][key] += float(
+                        (record.get("events") or {}).get(name, {}).get(key, 0.0) or 0.0
+                    )
+        by_episode[str(episode_id)] = {
+            "episode": episode_id,
+            "frames": len(episode_records),
+            "exec16_l1": _mean(exec_values),
+            "l1": _mean(full_values),
+            "events": event_counts,
+        }
+    compact["by_episode"] = by_episode
     return compact
 
 
@@ -451,6 +482,15 @@ def main() -> None:
     parser.add_argument("--num_workers", type=int, default=4)
     parser.add_argument("--max_batches", type=int, default=0)
     parser.add_argument(
+        "--checkpoint_epoch",
+        type=int,
+        default=None,
+        help=(
+            "Evaluate checkpoint_epoch_{N}.pt instead of best.pt (for same-epoch "
+            "decoupling controls). Results are written as {variant}__ep{N}.json."
+        ),
+    )
+    parser.add_argument(
         "--output_dir", default="experiments/robotwin_v2/results/mini_ablations/v21/detailed"
     )
     args = parser.parse_args()
@@ -459,7 +499,14 @@ def main() -> None:
     device = torch.device(args.device)
     all_results: dict[str, Any] = {"variants": {}}
     for variant in args.variants:
-        checkpoint = Path(args.save_dir) / variant / "best.pt"
+        if args.checkpoint_epoch is None:
+            checkpoint = Path(args.save_dir) / variant / "best.pt"
+            result_name = variant
+        else:
+            checkpoint = (
+                Path(args.save_dir) / variant / f"checkpoint_epoch_{args.checkpoint_epoch}.pt"
+            )
+            result_name = f"{variant}__ep{args.checkpoint_epoch}"
         print(f"[detailed] loading {variant} from {checkpoint}", flush=True)
         result = evaluate_variant(
             variant,
@@ -470,8 +517,8 @@ def main() -> None:
             num_workers=args.num_workers,
             max_batches=args.max_batches,
         )
-        all_results["variants"][variant] = result
-        (output_dir / f"{variant}.json").write_text(
+        all_results["variants"][result_name] = result
+        (output_dir / f"{result_name}.json").write_text(
             json.dumps(result, indent=2) + "\n", encoding="utf-8"
         )
     (output_dir / "all_variants.json").write_text(
